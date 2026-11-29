@@ -8,7 +8,7 @@ import { toast } from "sonner";
 
 function safeNext(v: unknown): string | null {
   if (typeof v !== "string") return null;
-  return v.startsWith("/") && !v.startsWith("//") ? v : null;
+  return /^\/(?![\/\\])[^\\\s]*$/.test(v) ? v : null;
 }
 
 export const Route = createFileRoute("/signup")({

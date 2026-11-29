@@ -33,7 +33,7 @@ export async function initializePaddle() {
   });
 }
 
-export async function getPaddlePriceId(priceId: string): Promise<string> {
+export async function getPaddleCheckout(priceId: string) {
   const environment = getPaddleEnvironment();
   return resolvePaddlePrice({ data: { priceId, environment } });
 }

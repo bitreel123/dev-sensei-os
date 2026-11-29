@@ -24,3 +24,6 @@ Cache licensed article blocks and media only in the authenticated hourly ingesti
 Keep article media storage private with no client SELECT policy; server signing must first verify the exact figure path against a complete supported article read through the public catalogue, so unrelated files cannot be exposed.
 Parse article XML and approved CDC syndication separately from presentation; preserve original structure and require CC BY, CC BY-SA or public-domain reproduction terms, excluding NC/ND restrictions without implying commercial AI-training rights.
 Use deterministic citation-backed mention extraction with block indices for structured evidence and anatomy; keep extraction unreviewed and training rights unassessed, and export full text, tables and figure references with provenance rather than binary images.
+
+Payment checkout carries a server-signed userId (checkoutSig) verified by the webhook, so plans are only credited to the account that started checkout.
+GitHub push webhooks require a per-repo webhook_secret; unsigned deliveries are rejected.

@@ -1,4 +1,5 @@
 import { Environment, Paddle, EventName } from "@paddle/paddle-node-sdk";
+import { createHmac, timingSafeEqual } from "crypto";
 
 const getEnv = (key: string): string => {
   const value = process.env[key];
@@ -60,4 +61,21 @@ export async function verifyWebhook(req: Request, env: PaddleEnv) {
   if (!signature || !body) throw new Error("Missing signature or body");
   const paddle = getPaddleClient(env);
   return await paddle.webhooks.unmarshal(body, secret, signature);
+}
+
+function checkoutKey(env: PaddleEnv) {
+  return env === "sandbox"
+    ? getEnv("PAYMENTS_SANDBOX_WEBHOOK_SECRET")
+    : getEnv("PAYMENTS_LIVE_WEBHOOK_SECRET");
+}
+
+export function signCheckoutUser(env: PaddleEnv, userId: string): string {
+  return createHmac("sha256", checkoutKey(env)).update(`checkout:${userId}`).digest("hex");
+}
+
+export function verifyCheckoutUser(env: PaddleEnv, userId: unknown, sig: unknown): boolean {
+  if (typeof userId !== "string" || typeof sig !== "string") return false;
+  const a = Buffer.from(sig);
+  const b = Buffer.from(signCheckoutUser(env, userId));
+  return a.length === b.length && timingSafeEqual(a, b);
 }

@@ -12,6 +12,8 @@ const APP_URL = process.env.JERADIN_DEV_URL || null;
 let mainWindow = null;
 let tray = null;
 const tailers = new Map();
+// Only files the user explicitly picked in the native dialog may be tailed.
+const pickedLogFiles = new Set();
 
 function trayIconPath() {
   return path.join(__dirname, "tray-icon.png");
@@ -115,17 +117,19 @@ ipcMain.handle("monitor:pick-log-file", async () => {
     ],
   });
   if (res.canceled || !res.filePaths[0]) return null;
+  pickedLogFiles.add(path.resolve(res.filePaths[0]));
   return res.filePaths[0];
 });
 
 ipcMain.handle("monitor:tail-start", (_evt, filePath) => {
   if (!filePath || typeof filePath !== "string") return { ok: false, error: "invalid path" };
+  if (!pickedLogFiles.has(path.resolve(filePath))) return { ok: false, error: "pick the file first" };
   if (!fs.existsSync(filePath)) return { ok: false, error: "file not found" };
   if (tailers.has(filePath)) return { ok: true, alreadyTailing: true };
 
   const isWin = process.platform === "win32";
   const child = isWin
-    ? spawn("powershell.exe", ["-NoProfile", "-Command", `Get-Content -Path "${filePath}" -Tail 200 -Wait`])
+    ? spawn("powershell.exe", ["-NoProfile", "-Command", "Get-Content -LiteralPath $env:JERADIN_TAIL_PATH -Tail 200 -Wait"], { env: { ...process.env, JERADIN_TAIL_PATH: filePath } })
     : spawn("tail", ["-n", "200", "-F", filePath]);
 
   child.stdout.on("data", (buf) => {

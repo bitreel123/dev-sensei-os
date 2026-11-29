@@ -60,9 +60,23 @@ export const cancelSubscription = createServerFn({ method: "POST" })
 // The cron sweep runs every 15 min; this makes a returning user see Free immediately.
 export const reconcileExpiredCanceled = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .handler(async () => {
+  .handler(async ({ context }) => {
+    // Only the caller's own account is reconciled; the cron sweep handles everyone else.
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    // Cast: RPC not in generated types.
-    const { data } = await (supabaseAdmin.rpc as any)("expire_canceled_subscriptions");
-    return { updated: (data as number) ?? 0 };
+    const { data: subs } = await supabaseAdmin
+      .from("subscriptions")
+      .select("environment")
+      .eq("user_id", context.userId)
+      .eq("status", "canceled")
+      .lt("current_period_end", new Date().toISOString());
+    const envs = Array.from(new Set((subs ?? []).map((s) => s.environment)));
+    if (!envs.length) return { updated: 0 };
+    const { data: rows } = await supabaseAdmin
+      .from("user_credits")
+      .update({ plan: "free", monthly_credits: 5, balance: 5, updated_at: new Date().toISOString() })
+      .eq("user_id", context.userId)
+      .in("environment", envs)
+      .neq("plan", "free")
+      .select("user_id");
+    return { updated: rows?.length ?? 0 };
   });

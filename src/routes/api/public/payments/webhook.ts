@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
-import { verifyWebhook, EventName, type PaddleEnv } from "@/lib/paddle.server";
+import { verifyWebhook, verifyCheckoutUser, EventName, type PaddleEnv } from "@/lib/paddle.server";
 import { getPlanEntry } from "@/lib/plan-map";
 
 let _supabase: ReturnType<typeof createClient<Database>> | null = null;
@@ -52,8 +52,8 @@ async function setPlanCredits(
 async function handleSubscriptionCreated(data: any, env: PaddleEnv) {
   const { id, customerId, items, status, currentBillingPeriod, customData } = data;
   const userId = customData?.userId;
-  if (!userId) {
-    console.error("[webhook] subscription.created missing customData.userId");
+  if (!userId || !verifyCheckoutUser(env, userId, customData?.checkoutSig)) {
+    console.error("[webhook] subscription.created missing or unverified checkout user");
     return;
   }
   const item = items?.[0];

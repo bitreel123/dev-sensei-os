@@ -102,33 +102,38 @@ export async function impactOf(
   if (!fileId) return { direct: [], transitive: [] };
 
   const seen = new Set<string>([fileId]);
-  const direct: string[] = [];
+  const directIds: string[] = [];
   let frontier: string[] = [fileId];
 
   for (let depth = 0; depth < 3 && frontier.length; depth++) {
     const { data } = await supabaseAdmin
       .from("code_edges")
-      .select("src_file_id, code_files!code_edges_src_file_id_fkey(path)")
+      .select("src_file_id")
       .eq("repo_id", repoId).eq("user_id", userId)
       .eq("kind", "imports")
       .in("dst_file_id", frontier);
     const next: string[] = [];
-    for (const r of (data ?? []) as Array<{ src_file_id: string; code_files: { path: string } }>) {
-      if (seen.has(r.src_file_id)) continue;
+    for (const r of (data ?? []) as Array<{ src_file_id: string | null }>) {
+      if (!r.src_file_id || seen.has(r.src_file_id)) continue;
       seen.add(r.src_file_id);
       next.push(r.src_file_id);
-      if (depth === 0) direct.push(r.code_files.path);
+      if (depth === 0) directIds.push(r.src_file_id);
     }
     frontier = next;
   }
 
-  // Resolve remaining ids to paths for transitive list
-  const transitiveIds = Array.from(seen).filter((id) => id !== fileId);
-  const { data: pathRows } = await supabaseAdmin
-    .from("code_files").select("id, path").in("id", transitiveIds);
-  const transitive = ((pathRows ?? []) as Array<{ id: string; path: string }>)
-    .map((r) => r.path)
-    .filter((p) => !direct.includes(p));
+  // Resolve ids to paths, only for files the caller owns in this repo.
+  const ids = Array.from(seen).filter((id) => id !== fileId);
+  const { data: pathRows } = ids.length
+    ? await supabaseAdmin
+        .from("code_files").select("id, path").eq("repo_id", repoId).eq("user_id", userId).in("id", ids)
+    : { data: [] };
+  const pathById = new Map(((pathRows ?? []) as Array<{ id: string; path: string }>).map((r) => [r.id, r.path]));
+  const direct = directIds.map((id) => pathById.get(id)).filter((p): p is string => !!p);
+  const transitive = ids
+    .filter((id) => !directIds.includes(id))
+    .map((id) => pathById.get(id))
+    .filter((p): p is string => !!p);
 
   return { direct, transitive };
 }

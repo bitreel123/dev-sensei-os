@@ -35,13 +35,13 @@ export const Route = createFileRoute("/api/public/github/webhook")({
         const row = repo as { id: string; user_id: string; webhook_secret: string | null } | null;
         if (!row) return json({ error: "unknown repo" }, 404);
 
-        if (row.webhook_secret) {
-          const expected = "sha256=" + createHmac("sha256", row.webhook_secret).update(raw).digest("hex");
-          const a = Buffer.from(sig);
-          const b = Buffer.from(expected);
-          if (a.length !== b.length || !timingSafeEqual(a, b)) {
-            return json({ error: "bad signature" }, 401);
-          }
+        // A webhook secret is mandatory: unsigned deliveries are always rejected.
+        if (!row.webhook_secret) return json({ error: "webhook not configured" }, 401);
+        const expected = "sha256=" + createHmac("sha256", row.webhook_secret).update(raw).digest("hex");
+        const a = Buffer.from(sig);
+        const b = Buffer.from(expected);
+        if (a.length !== b.length || !timingSafeEqual(a, b)) {
+          return json({ error: "bad signature" }, 401);
         }
 
         if (event === "ping") return json({ ok: true, pong: true });

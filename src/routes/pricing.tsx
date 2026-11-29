@@ -226,7 +226,6 @@ function PricingPage() {
     try {
       await openCheckout({
         priceId,
-        userId: user.id,
         customerEmail: user.email ?? undefined,
       });
     } catch (e) {

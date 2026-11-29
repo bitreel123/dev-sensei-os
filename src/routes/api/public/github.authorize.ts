@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { randomBytes } from "crypto";
+import { createHmac, randomBytes } from "crypto";
 
 // Initiates the GitHub OAuth flow.
 // Query params:
@@ -40,7 +40,11 @@ async function createAuthorization(request: Request, userId: string | null, json
 
         const state = randomBytes(24).toString("hex");
         const payload = JSON.stringify({ state, mode, returnTo, userId });
-        const cookieValue = Buffer.from(payload).toString("base64url");
+        const body = Buffer.from(payload).toString("base64url");
+        const secret = process.env.GITHUB_OAUTH_CLIENT_SECRET;
+        if (!secret) return new Response("GitHub OAuth is not configured", { status: 500 });
+        const sig = createHmac("sha256", secret).update(body).digest("base64url");
+        const cookieValue = `${body}.${sig}`;
 
         const origin = `${url.protocol}//${url.host}`;
         const redirectUri = `${origin}/api/public/github/callback`;

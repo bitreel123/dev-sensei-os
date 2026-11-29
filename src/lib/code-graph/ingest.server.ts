@@ -307,6 +307,7 @@ export async function runIncrementalSync(
     .from("code_repos")
     .select("full_name, default_branch, last_scanned_sha")
     .eq("id", repoId)
+    .eq("user_id", userId)
     .maybeSingle();
   const row = repoRow as { full_name: string; default_branch: string; last_scanned_sha: string | null } | null;
   if (!row) throw new Error("Repo not found");

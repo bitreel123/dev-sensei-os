@@ -26,8 +26,17 @@ export const Route = createFileRoute("/api/public/github/callback")({
         }
 
         let parsed: { state: string; mode: "login" | "connect"; returnTo: string; userId?: string | null };
+        const cookieSecret = process.env.GITHUB_OAUTH_CLIENT_SECRET;
+        const [body, sig] = raw.split(".");
+        if (!cookieSecret || !body || !sig) return htmlError("Invalid OAuth state.");
+        const { createHmac, timingSafeEqual } = await import("crypto");
+        const expected = Buffer.from(createHmac("sha256", cookieSecret).update(body).digest("base64url"));
+        const given = Buffer.from(sig);
+        if (expected.length !== given.length || !timingSafeEqual(expected, given)) {
+          return htmlError("Invalid OAuth state.");
+        }
         try {
-          parsed = JSON.parse(Buffer.from(raw, "base64url").toString("utf8"));
+          parsed = JSON.parse(Buffer.from(body, "base64url").toString("utf8"));
         } catch {
           return htmlError("Invalid OAuth state.");
         }

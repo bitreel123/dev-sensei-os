@@ -63,3 +63,10 @@
 - [x] Build a fine-grain enterprise landing page with new health intelligence copy.
 - [x] Add browser-only Three.js typography, motion, and interactive evidence and anatomy previews.
 - [x] Check desktop/mobile rendering, links, controls, and reduced-motion behavior.
+## Next: usable structured intelligence
+- [ ] Gemini schema extraction (pathogen, cases, organs, mechanisms, treatments) on each ingested report
+- [ ] Saved searches, collections and account-saved work
+- [ ] Cross-report comparison table per pathogen/topic
+- [ ] Dataset builder: pick reports → filter fields → export JSONL/CSV/Parquet
+- [ ] Connect AI Assistant to cached evidence with citations
+- [ ] Move pricing/account/login pages to white theme

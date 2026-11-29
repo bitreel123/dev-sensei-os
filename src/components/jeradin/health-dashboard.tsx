@@ -20,26 +20,6 @@ const pathogenUpdates = [
 ];
 const nav = [{ id: "search" as View, label: "Search Explorer", icon: Search, to: "/app" as const }, { id: "pathogen" as View, label: "Pathogen Mapping", icon: Bug, to: "/pathogen" as const }, { id: "datasets" as View, label: "Datasets", icon: Database, to: "/datasets" as const }, { id: "assistant" as View, label: "AI Assistant", icon: Bot, to: "/assistant" as const }];
 
-function PathogenView() {
-  return <>
-    <div className="jd-section-head"><h2>Pathogen report</h2></div>
-    <article className="jd-report jd-path-report">
-      <div className="jd-report-body">
-        <div className="jd-chips"><span>Malaria</span><span>Parasite</span><span>Educational brief</span></div>
-        <h3>Plasmodium falciparum: entry, spread and impact</h3>
-        <p>Malaria parasites move through distinct stages in the liver and blood. The body illustration follows that sequence automatically.</p>
-        <dl className="jd-facts"><div><dt>Transmission</dt><dd>Infected Anopheles mosquito</dd></div><div><dt>Early multiplication</dt><dd>Liver cells</dd></div><div><dt>Blood stage</dt><dd>Red blood cells</dd></div></dl>
-        <h4>Disease progression</h4>
-        <ol className="jd-timeline">{[["Entry", "Mosquito bite"], ["Liver stage", "Parasites multiply"], ["Blood stage", "Red blood cells infected"], ["Response", "Immune defence"]].map(([a, b]) => <li key={a}><strong>{a}</strong><small>{b}</small></li>)}</ol>
-        <h4>Organ connections</h4><ul className="jd-findings"><li><Droplet />Red blood cell infection can contribute to fever and anaemia.</li><li><Dna />The spleen helps filter infected cells from the blood.</li><li><Microscope />Severe infection may affect several organs; individual risk is not shown here.</li></ul>
-        <h4>Research focus</h4><p>Vaccine development, parasite biology and treatment resistance are distinct research questions. No live outbreak counts or measured organ-risk scores are included.</p>
-        <ReadFullReportLink kind="pathogen" />
-      </div>
-      <div className="jd-report-anatomy"><DashboardAnatomy stages={pathogenTour} /></div>
-    </article>
-    <section className="jd-pathways-band"><h2>Biological pathways</h2><div><span>Parasite replication</span><span>Red blood cell invasion</span><span>Immune response</span></div></section>
-  </>;
-}
 
 export function HealthDashboard({ view = "search", children }: { view?: View; children?: ReactNode }) {
   const { user } = useAuth();
@@ -68,7 +48,6 @@ export function HealthDashboard({ view = "search", children }: { view?: View; ch
       <div className="jd-side-heading"><Link to="/" className="jd-brand"><LogoMark className="h-9 w-9 shrink-0 object-contain" /><span className="jd-copy"><strong>Jeradin</strong><small>Health Intelligence</small></span></Link><Button className="jd-mobile-close" variant="ghost" size="icon" onClick={() => setMobileNav(false)} aria-label="Close menu"><X /></Button></div>
       <nav aria-label="Dashboard pages">{nav.map(n => <Button asChild variant="ghost" key={n.id} className={view === n.id ? "is-active" : ""}><Link to={n.to} title={n.label} aria-current={view === n.id ? "page" : undefined} onClick={() => setMobileNav(false)}><n.icon /><span className="jd-copy">{n.label}</span></Link></Button>)}
         </nav>
-      <div className="jd-side-note jd-copy">Public evidence.<br />Human understanding.</div>
       <Link to={user ? "/account" : "/login"} className="jd-profile"><span className="jd-avatar"><UserRound /></span><span className="jd-copy"><strong>{name}</strong><small>{user ? (credits?.plan ?? "Member") : "Sign in"}</small></span><ChevronDown className="jd-copy" /></Link>
     </aside>
     <div className="jd-main">
@@ -76,7 +55,7 @@ export function HealthDashboard({ view = "search", children }: { view?: View; ch
         <div className="jd-ticker"><span className="jd-live"><Radio />{view === "search" ? "Health evidence" : "Educational briefs"}</span>{view === "search" ? <span className="je-ticker-label">Health news · Biomedical research</span> : <div className="jd-ticker-track"><div>{[...updates, ...updates].map((t, i) => <span key={i}>{t.title}</span>)}</div></div>}</div>
       </header>
       <main className="jd-content">{children ?? <><div className="jd-page-title"><div><small>Jeradin / {view === "search" ? "Research" : "Pathogens"}</small><h1>{view === "search" ? "Search Explorer" : "Pathogen Mapping"}</h1></div></div>
-        {view === "search" ? <Suspense fallback={<p role="status">Loading health sources…</p>}><SearchExplorer /></Suspense> : <><PathogenExplorer /><PathogenView /></>}
+        {view === "search" ? <Suspense fallback={<p role="status">Loading health sources…</p>}><SearchExplorer /></Suspense> : <PathogenExplorer />}
         <form className="jd-ask" onSubmit={e => { e.preventDefault(); openAssistant(); }}><div><Microscope /><span><strong>Ask Jeradin AI</strong><small>Research and education only. Not medical advice.</small></span></div><div className="jd-ask-input"><input value={ask} onChange={e => setAsk(e.target.value)} placeholder="Ask about this research…" aria-label="Ask Jeradin" /><Button type="submit" size="icon" aria-label="Send" disabled={!ask.trim()}><Send /></Button></div></form></>}
       </main>
     </div>

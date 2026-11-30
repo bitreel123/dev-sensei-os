@@ -25,15 +25,6 @@ export function PathogenExplorer() {
   const isFetching = results.some(result => result.isFetching);
   const failed = results.some(result => result.isError);
   const mentions = useMemo(() => items.flatMap(entry => entry.mentions ?? []), [items]);
-  const groups = useMemo(() => {
-    const grouped = new Map<string, Map<string, number>>();
-    for (const mention of mentions) {
-      const group = grouped.get(mention.category) ?? new Map<string, number>();
-      group.set(mention.name, (group.get(mention.name) ?? 0) + 1);
-      grouped.set(mention.category, group);
-    }
-    return [...grouped.entries()].map(([category, names]) => ({ category, names: [...names.entries()].sort((a, b) => b[1] - a[1]) }));
-  }, [mentions]);
   const stages = useMemo(() => evidenceAnatomy(dedupe(mentions)), [mentions]);
   const search = (value: string) => {
     const next = value.trim();
@@ -49,9 +40,10 @@ export function PathogenExplorer() {
     <div className="jd-section-head"><h2>{heading}</h2><small>{items.length} complete reports</small></div>
     <article className="jd-report jd-path-report">
       <div className="jd-report-body">
-        <h3>Structured findings across reports</h3>
-        {isFetching && !items.length ? <p role="status">Building report…</p> : groups.length ? <dl className="jd-facts">{groups.map(group => <div key={group.category}><dt>{group.category}</dt><dd>{group.names.slice(0, 6).map(([name, count]) => `${name} (${count})`).join(', ')}</dd></div>)}</dl> : <p>No structured mentions found yet.</p>}
-        <p className="text-sm">Counts are automated mentions in these reports, not expert-reviewed findings. Not medical advice.</p>
+        {items[0] ? <>
+          <EvidenceRow entry={items[0]} index={0} />
+          <Link to="/evidence/$id" params={{ id: items[0].id }} className="jd-read-report">Read full report <ArrowUpRight /></Link>
+        </> : <p role="status">{isFetching ? 'Building report…' : 'No reports found yet.'}</p>}
       </div>
       <div className="jd-report-anatomy"><DashboardAnatomy stages={stages} /></div>
       <aside className="jd-path-posts" aria-label="Reports beside the virtual human"><h3>Posts to read</h3>{items.slice(0, 4).map(entry => <Link key={entry.id} to="/evidence/$id" params={{ id: entry.id }}><span>{entry.title}</span><ArrowUpRight /></Link>)}</aside>

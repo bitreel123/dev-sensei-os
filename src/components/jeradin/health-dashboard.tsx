@@ -5,12 +5,12 @@ import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { LogoMark } from "./logo";
 import { useAuth } from "@/hooks/use-auth";
-import { useUserData } from "@/hooks/use-user-data";
 import { DashboardAnatomy } from "./dashboard-anatomy";
 import { pathogenTour } from "./dashboard-tour-data";
 import { ReadFullReportLink } from "./report-article-page";
 import { SearchExplorer } from "./search-explorer";
 import { PathogenExplorer } from "./pathogen-explorer";
+import askBackground from "@/assets/ask-jeradin-background.jpeg.asset.json";
 
 type View = "search" | "pathogen" | "datasets" | "assistant";
 const pathogenUpdates = [
@@ -23,12 +23,12 @@ const nav = [{ id: "search" as View, label: "Search Explorer", icon: Search, to:
 
 export function HealthDashboard({ view = "search", children }: { view?: View; children?: ReactNode }) {
   const { user } = useAuth();
-  const { credits } = useUserData(user?.id ?? null);
   const navigate = useNavigate();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileNav, setMobileNav] = useState(false);
   const [ask, setAsk] = useState("");
-  const name = typeof user?.user_metadata?.full_name === "string" ? user.user_metadata.full_name : "Your account";
+  const meta = user?.user_metadata ?? {};
+  const name = [meta.username, meta.user_name, meta.full_name, meta.name].find((v): v is string => typeof v === "string" && v.trim().length > 0) ?? user?.email?.split("@")[0] ?? "Account";
   const updates = pathogenUpdates;
   useEffect(() => {
     if (!mobileNav) return;
@@ -46,13 +46,12 @@ export function HealthDashboard({ view = "search", children }: { view?: View; ch
     <div className="jd-main">
       <header className="jd-top">
         <Link to="/" className="jd-top-brand"><LogoMark className="h-7 w-7 object-contain" /><strong>Jeradin</strong></Link>
-        <nav className="jd-mobile-tabs" aria-label="Dashboard pages">{nav.map(n => <Link key={n.id} to={n.to} aria-current={view === n.id ? "page" : undefined} className={view === n.id ? "is-active" : ""}><n.icon /><span>{n.label}</span></Link>)}</nav>
-        {user ? <Link to="/account" className="jd-account" title={name}><span className="jd-avatar"><UserRound /></span><span className="jd-account-name">{name}</span><small>{credits?.plan ?? "Member"}</small></Link>
-          : <div className="jd-auth"><Link to="/login" className="jd-signin"><UserRound />Sign in</Link><Link to="/signup" className="jd-signup">Sign up</Link></div>}
+        <nav className="jd-mobile-tabs" aria-label="Dashboard pages">{nav.map(n => <Link key={n.id} to={n.to} aria-current={view === n.id ? "page" : undefined} className={view === n.id ? "is-active" : ""}><span>{n.label}</span></Link>)}</nav>
+        {user ? <Link to="/account" className="jd-account" title={name}><span className="jd-avatar">{typeof meta.avatar_url === "string" ? <img src={meta.avatar_url} alt="" /> : <UserRound />}</span><span className="jd-account-name">{name}</span></Link>
+          : <div className="jd-auth"><Link to="/login" className="jd-signin">Sign in</Link><Link to="/signup" className="jd-signup">Sign up</Link></div>}
       </header>
-      <main className="jd-content">{children ?? <>{view === "pathogen" && <div className="jd-page-title"><div><h1>Pathogen Mapping</h1></div></div>}
-        {view === "search" ? <Suspense fallback={<p role="status">Loading health sources…</p>}><SearchExplorer /></Suspense> : <PathogenExplorer />}
-        <form className="jd-ask" onSubmit={e => { e.preventDefault(); openAssistant(); }}><div><Microscope /><span><strong>Ask Jeradin AI</strong><small>Research and education only. Not medical advice.</small></span></div><div className="jd-ask-input"><input value={ask} onChange={e => setAsk(e.target.value)} placeholder="Ask about this research…" aria-label="Ask Jeradin" /><Button type="submit" size="icon" aria-label="Send" disabled={!ask.trim()}><Send /></Button></div></form></>}
+      <main className="jd-content">{children ?? <>        {view === "search" ? <Suspense fallback={<p role="status">Loading health sources…</p>}><SearchExplorer /></Suspense> : <PathogenExplorer />}
+        <form className="jd-ask jd-ask-hero" style={{ backgroundImage: `url(${askBackground.url})` }} onSubmit={e => { e.preventDefault(); openAssistant(); }}><div><Microscope /><span><strong>Ask Jeradin AI</strong><small>Research and education only. Not medical advice.</small></span></div><div className="jd-ask-input"><input value={ask} onChange={e => setAsk(e.target.value)} placeholder="Ask about this research…" aria-label="Ask Jeradin" /><Button type="submit" size="icon" aria-label="Send" disabled={!ask.trim()}><Send /></Button></div></form></>}
       </main>
     </div>
   </div>;

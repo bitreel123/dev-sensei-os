@@ -29,3 +29,5 @@ Payment checkout carries a server-signed userId (checkoutSig) verified by the we
 GitHub push webhooks require a per-repo webhook_secret; unsigned deliveries are rejected.
 
 Use the shared BingSearch component (health-only suggestion list, wallpaper hero) for Search Explorer and Pathogen Mapping search; the dashboard has no sidebar: page links and sign in/sign up sit in a Bing-style top bar at every width.
+Post cards without a publisher figure use openly licensed Wikimedia Commons photos from topic-photos.ts, rotated per card within the post's topic and shown with their licence credit; never AI-generated images.
+Search Explorer topic tabs filter posts client-side by evidenceTopic so each tab only shows its own category.

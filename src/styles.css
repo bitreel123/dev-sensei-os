@@ -703,3 +703,22 @@
 .jd-topnav .jd-content{max-width:1400px;padding-top:0}
 .jd-topnav .bs-hero{aspect-ratio:16/9;max-height:min(560px,62vh);min-height:300px;border-radius:0;margin-inline:-24px;background-position:center 35%}
 @media(max-width:760px){.jd-topnav .jd-top{flex-wrap:wrap;padding:8px 12px;gap:6px}.jd-topnav .jd-mobile-tabs{order:3;flex-basis:100%}.jd-topnav .jd-auth,.jd-topnav .jd-account{margin-left:auto}.jd-account-name,.jd-account small{display:none}.jd-topnav .bs-hero{min-height:220px;margin-inline:-16px}}
+
+/* Dashboard typography matches the landing hero: Manrope body, Instrument Serif display. */
+.jd-dash{font-family:"Manrope",Arial,sans-serif}
+.jd-topnav .jd-top-brand strong{font-family:"Instrument Serif",Georgia,serif;font-size:26px;font-weight:400;letter-spacing:-0.01em}
+.jd-topnav .jd-mobile-tabs a{font-size:14px;font-weight:500;letter-spacing:-0.01em}
+.jd-topnav .jd-mobile-tabs a.is-active{font-weight:600}
+.jd-dash h1,.jd-dash h2,.jd-dash .je-post h3,.jd-dash .bs-results-head span{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-0.01em}
+.jd-dash .bs-grid .je-post h3{font-size:20px;line-height:1.15}
+.jd-dash .bs-results-head span{font-size:26px}
+.je-topics>button{padding:0 14px;background:none}.je-topics>button.is-selected,.je-topics button.is-selected{color:var(--foreground);font-weight:600}
+.jd-avatar{overflow:hidden}.jd-avatar img{width:100%;height:100%;object-fit:cover}
+.jd-topnav .jd-account-name{display:inline!important;font-weight:600;font-size:13px;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jd-ask-hero{position:relative;overflow:hidden;min-height:320px;justify-content:flex-end;padding:32px;border:0;background-size:cover;background-position:center 30%;color:oklch(0.98 0 0);isolation:isolate}
+.jd-ask-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,oklch(0 0 0/0.1),oklch(0 0 0/0.72))}
+.jd-ask-hero strong{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:38px;line-height:1}
+.jd-ask-hero small{color:oklch(0.9 0 0)!important}
+.jd-ask-hero .jd-ask-input{max-width:640px;width:100%;color:var(--foreground)}
+.bs-dataset-post{display:flex;flex-direction:column;overflow:hidden}.bs-dataset-post .bs-card{border:0;box-shadow:none;border-radius:0}
+@media(max-width:640px){.jd-ask-hero{min-height:260px;padding:20px}.jd-ask-hero strong{font-size:30px}.jd-topnav .jd-account-name{max-width:90px}}

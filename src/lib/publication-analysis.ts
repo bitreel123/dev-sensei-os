@@ -10,13 +10,18 @@ export type MolecularItem = Grounded & { category: string; name: string; value: 
 export type BiotechItem = Grounded & { technology: string; application: string };
 export type DrugItem = Grounded & { name: string; drug_class: string; mechanism: string; stage: string; outcome: string; comparator: string; adverse_effects: string };
 export type FindingItem = Grounded & { finding: string };
+export type OverviewSection = Grounded & { heading: string; text: string };
 export type TripleItem = Grounded & { subject: string; relation: string; object: string; evidence_type: string };
 export type PublicationAnalysis = {
   headline: string; findings: FindingItem[]; anatomy: AnatomyItem[]; pathogens: PathogenItem[]; mechanism: StepItem[]; cases: CaseItem[];
   molecular: MolecularItem[]; biotech: BiotechItem[]; drugs: DrugItem[]; triples: TripleItem[];
+  overview: OverviewSection[]; training_suitable: string; training_reason: string;
 };
 export type AnalysisResult = { analysis: PublicationAnalysis | null; model: string | null; generated_at: string; discarded: number; passages: string[]; error: string | null };
-export const LIST_KEYS = ['findings', 'anatomy', 'pathogens', 'mechanism', 'cases', 'molecular', 'biotech', 'drugs', 'triples'] as const;
+export const LIST_KEYS = ['findings', 'anatomy', 'pathogens', 'mechanism', 'cases', 'molecular', 'biotech', 'drugs', 'triples', 'overview'] as const;
+// Public name for the analysis engine; provider model names are never exposed to users.
+export const ENGINE_NAME = 'Jeradin Evidence Engine';
+export const isTrainingSuitable = (a: PublicationAnalysis) => /^yes$/i.test((a.training_suitable ?? '').trim()) && a.triples.length + a.findings.length >= 3;
 
 export function publicationPassages(summary: string, content: ArticleContent | null | undefined): string[] {
   const fromContent = (content?.blocks ?? []).map(b => b.type === 'table' ? `${b.text} ${b.rows.map(r => r.map(c => c.text).join(' | ')).join(' ; ')}` : b.text);
@@ -36,7 +41,7 @@ export function groundAnalysis(raw: PublicationAnalysis, passages: string[]): { 
     if (found >= 0) return [{ ...item, block: found }];
     discarded++; return [];
   });
-  const analysis: PublicationAnalysis = { ...raw, headline: raw.headline ?? '' };
+  const analysis: PublicationAnalysis = { ...raw, headline: raw.headline ?? '', training_suitable: raw.training_suitable ?? 'no', training_reason: raw.training_reason ?? '' };
   for (const key of LIST_KEYS) (analysis as Record<string, unknown>)[key] = keep(raw[key] as Grounded[]);
   return { analysis, discarded };
 }

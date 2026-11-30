@@ -1,4 +1,4 @@
-import { groundAnalysis, publicationPassages, type AnalysisResult, type PublicationAnalysis } from './publication-analysis';
+import { ENGINE_NAME, groundAnalysis, publicationPassages, type AnalysisResult, type PublicationAnalysis } from './publication-analysis';
 import type { EvidenceEntry } from './health-evidence';
 import type { ArticleContent } from './health-article';
 
@@ -18,8 +18,11 @@ const schema = {
     biotech: obj(['technology', 'application']),
     drugs: obj(['name', 'drug_class', 'mechanism', 'stage', 'outcome', 'comparator', 'adverse_effects']),
     triples: obj(['subject', 'relation', 'object', 'evidence_type']),
+    overview: obj(['heading', 'text']),
+    training_suitable: S,
+    training_reason: S,
   },
-  required: ['headline', 'findings', 'anatomy', 'pathogens', 'mechanism', 'cases', 'molecular', 'biotech', 'drugs', 'triples'],
+  required: ['headline', 'findings', 'anatomy', 'pathogens', 'mechanism', 'cases', 'molecular', 'biotech', 'drugs', 'triples', 'overview', 'training_suitable', 'training_reason'],
 };
 const SYSTEM = `You are a biomedical evidence extractor. You read ONE publication split into numbered passages and return structured records.
 Rules:
@@ -35,6 +38,8 @@ Rules:
 - drugs: every drug, vaccine, antibody or intervention; stage = trial phase or use status as stated; comparator = what it was compared with.
 - triples: subject-relation-object facts suitable for AI training (e.g. "remdesivir" "reduced" "time to recovery"); evidence_type is one of observation|trial_result|association|recommendation|definition.
 - findings: the key findings of the publication, 3-8 items. headline: one neutral sentence summarising the publication.
+- overview: an in-depth report of the publication written as 6-10 sections (e.g. Background, What was studied, Methods, Main results, Body and disease impact, Interventions, Limitations, Implications). Each "text" is 90-160 words of plain explanatory prose using ONLY facts stated in the passages; the whole overview must total at least 600 words when the passages contain enough material, otherwise as long as the material honestly allows. Each section carries one supporting verbatim quote.
+- training_suitable: "yes" only if the publication contains concrete empirical, clinical or mechanistic facts that yield reliable training records; "no" for opinion, editorials, announcements, very short notices or text with too few verifiable facts. training_reason: one sentence explaining the decision.
 Return empty arrays where nothing applies.`;
 
 export async function analyzePublication(entry: EvidenceEntry, content: ArticleContent | null): Promise<AnalysisResult> {
@@ -54,13 +59,13 @@ export async function analyzePublication(entry: EvidenceEntry, content: ArticleC
   for (const model of MODELS) {
     try {
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }, body });
-      if (!res.ok) { console.error(`Gemini ${model} failed`, res.status, (await res.text()).slice(0, 300)); continue; }
+      if (!res.ok) { console.error(`analysis model ${model} failed`, res.status, (await res.text()).slice(0, 300)); continue; }
       const json = await res.json() as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
       const text = json.candidates?.[0]?.content?.parts?.map(p => p.text ?? '').join('') ?? '';
       const raw = JSON.parse(text) as PublicationAnalysis;
       const { analysis, discarded } = groundAnalysis(raw, passages);
-      return { analysis, model, generated_at, discarded, passages, error: null };
-    } catch (error) { console.error(`Gemini ${model} error`, error); }
+      return { analysis, model: ENGINE_NAME, generated_at, discarded, passages, error: null };
+    } catch (error) { console.error(`analysis model ${model} error`, error); }
   }
   return empty('The analysis could not be generated right now. Please try again.');
 }

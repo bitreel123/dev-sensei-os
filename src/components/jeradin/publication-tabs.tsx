@@ -1,9 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
-import { Download, Loader2, RefreshCw, FileText, Printer } from 'lucide-react';
+import { Download, Loader2, RefreshCw, FileText, Printer, ShieldCheck, CheckCircle2, XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { getPublicationAnalysis } from '@/lib/publication-analysis.functions';
-import type { AnalysisResult } from '@/lib/publication-analysis';
+import { useState } from 'react';
+import { isTrainingSuitable, type AnalysisResult } from '@/lib/publication-analysis';
+import { validateTrainingRecords, type ValidationReport } from '@/lib/training-validation';
 import type { EvidenceEntry } from '@/lib/health-evidence';
 import { OrganIllustration, PathogenIllustration } from './publication-illustrations';
 
@@ -75,14 +77,26 @@ export function TrainingPanel({ r, entry }: { r: AnalysisResult & { analysis: No
     ...a.drugs.map(d => ({ task: 'entity_intervention', entity: d.name, outcome: d.outcome, comparator: d.comparator, quote: d.quote, block: d.block })),
   ].map(rec => ({ ...rec, evidence_passage: r.passages[rec.block] ?? '', provenance }));
   const slug = entry.id.replace(/[^a-zA-Z0-9-]/g, '_');
+  const [report, setReport] = useState<ValidationReport | null>(null);
+  if (!isTrainingSuitable(a)) return <div className="je-availability"><strong>No training data for this publication.</strong><p>{a.training_reason || 'It does not contain enough concrete, verifiable facts to produce reliable records for training AI models.'}</p></div>;
+  const tasks = Object.entries(records.reduce<Record<string, number>>((m, x) => ({ ...m, [x.task]: (m[x.task] ?? 0) + 1 }), {}));
+  const types = Object.entries(a.triples.reduce<Record<string, number>>((m, x) => ({ ...m, [x.evidence_type]: (m[x.evidence_type] ?? 0) + 1 }), {}));
+  const Bars = ({ title, rows }: { title: string; rows: [string, number][] }) => { const max = Math.max(1, ...rows.map(r => r[1])); return <figure className="pub-bars"><figcaption>{title}</figcaption>{rows.map(([k, v]) => <div key={k}><span>{k.replace(/_/g, ' ')}</span><i style={{ width: `${(v / max) * 100}%` }} /><b>{v}</b></div>)}</figure>; };
   return <>
-    <p className="pub-lead">Grounded records for training and evaluating biomedical models. Each record links its claim to the exact sentence and passage it came from, with full source details.</p>
+    <p className="pub-lead">Structured, grounded records for training and evaluating biomedical models. Each record links its claim to the exact sentence and passage it came from, with full source details.</p>
     <dl className="pub-stats"><div><dt>Records</dt><dd>{records.length}</dd></div><div><dt>Relation triples</dt><dd>{a.triples.length}</dd></div><div><dt>Entities</dt><dd>{a.anatomy.length + a.pathogens.length + a.drugs.length}</dd></div><div><dt>Rejected (not found in text)</dt><dd>{r.discarded}</dd></div></dl>
-    <div className="flex flex-wrap gap-2"><Button variant="outline" disabled={!records.length} onClick={() => download(`${slug}.jsonl`, records.map(x => JSON.stringify(x)).join('\n'), 'application/jsonl')}><Download />JSONL training set</Button><Button variant="outline" disabled={!a.triples.length} onClick={() => download(`${slug}-triples.csv`, ['subject,relation,object,evidence_type,quote,passage', ...a.triples.map(t => [t.subject, t.relation, t.object, t.evidence_type, t.quote, String(t.block + 1)].map(csvCell).join(','))].join('\n'), 'text/csv')}><Download />Triples CSV</Button></div>
+    <div className="pub-bars-row"><Bars title="Records by task" rows={tasks} />{types.length > 0 && <Bars title="Triples by evidence type" rows={types} />}</div>
+    <div className="flex flex-wrap gap-2"><Button onClick={() => setReport(validateTrainingRecords(records))}><ShieldCheck />Run data test</Button><Button variant="outline" disabled={!records.length} onClick={() => download(`${slug}.jsonl`, records.map(x => JSON.stringify(x)).join('\n'), 'application/jsonl')}><Download />JSONL training set</Button><Button variant="outline" disabled={!a.triples.length} onClick={() => download(`${slug}-triples.csv`, ['subject,relation,object,evidence_type,quote,passage', ...a.triples.map(t => [t.subject, t.relation, t.object, t.evidence_type, t.quote, String(t.block + 1)].map(csvCell).join(','))].join('\n'), 'text/csv')}><Download />Triples CSV</Button></div>
+    {report && <section className="pub-test" role="status" aria-label="Data test results"><h3 className="pub-h">Data test: {report.passed} of {report.total} records passed</h3><ul>{report.checks.map(c => <li key={c.label}>{c.passed === report.total ? <CheckCircle2 /> : <XCircle />}{c.label}<b>{c.passed}/{report.total}</b></li>)}</ul>{report.failures.length > 0 && <ol>{report.failures.slice(0, 20).map(f => <li key={f.index}>Record {f.index + 1}: {f.reason}</li>)}</ol>}</section>}
     <h3 className="pub-h">Knowledge triples</h3>
     {a.triples.length ? <div className="pub-table"><table><thead><tr><th>Subject</th><th>Relation</th><th>Object</th><th>Evidence type</th><th>Source</th></tr></thead><tbody>{a.triples.map((t, i) => <tr key={i}><td>{t.subject}</td><td>{t.relation}</td><td>{t.object}</td><td>{t.evidence_type}</td><td><a href={`#article-section-src-${t.block}`} title={t.quote}>Passage {t.block + 1}</a></td></tr>)}</tbody></table></div> : <Empty>No relations could be grounded in the text.</Empty>}
     <h3 className="pub-h">Sample record</h3>{records[0] ? <pre className="pub-pre">{JSON.stringify(records[0], null, 2)}</pre> : <Empty>No records.</Empty>}
   </>;
+}
+export function OverviewReport({ r }: { r: AnalysisResult & { analysis: NonNullable<AnalysisResult['analysis']> } }) {
+  const o = r.analysis.overview;
+  if (!o.length) return null;
+  return <section className="pub-overview"><p className="pub-lead">{r.analysis.headline}</p>{o.map((s, i) => <div key={i}><h3 className="pub-h">{s.heading}</h3><p>{s.text}</p><Cite block={s.block} quote={s.quote} /></div>)}</section>;
 }
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] ?? c));
 export function DossierPanel({ r, entry }: { r: AnalysisResult & { analysis: NonNullable<AnalysisResult['analysis']> }; entry: EvidenceEntry }) {

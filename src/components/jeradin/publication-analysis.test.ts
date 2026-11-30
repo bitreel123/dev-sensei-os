@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import { strict as assert } from 'node:assert';
 import { groundAnalysis, type PublicationAnalysis } from '../../lib/publication-analysis';
 
-const base: PublicationAnalysis = { headline: 'x', findings: [], anatomy: [], pathogens: [], mechanism: [], cases: [], molecular: [], biotech: [], drugs: [], triples: [] };
+const base: PublicationAnalysis = { headline: 'x', findings: [], anatomy: [], pathogens: [], mechanism: [], cases: [], molecular: [], biotech: [], drugs: [], triples: [], overview: [], training_suitable: 'yes', training_reason: '' };
 const passages = ['Influenza infected the alveolar epithelium in 12 patients.', 'Oseltamivir shortened illness by two days.'];
 test('keeps items quoted from the publication and fixes a wrong passage number', () => {
   const { analysis } = groundAnalysis({ ...base, drugs: [{ name: 'Oseltamivir', drug_class: 'Not stated', mechanism: 'Not stated', stage: 'Not stated', outcome: 'shortened illness', comparator: 'Not stated', adverse_effects: 'Not stated', quote: 'Oseltamivir shortened illness', block: 0 }] }, passages);

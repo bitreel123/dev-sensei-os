@@ -7,6 +7,8 @@ import { explorerQuery } from "@/lib/health-evidence.queries";
 import { evidenceAnatomy, type EvidenceMention } from "@/lib/evidence-intelligence";
 import { DashboardAnatomy } from "./dashboard-anatomy";
 import { evidenceDate } from "./search-explorer";
+import { BingSearch } from "./bing-search";
+import { EvidenceFeatured } from "./evidence-featured";
 
 const pathogens = ["Malaria", "Tuberculosis", "Influenza", "Cholera", "Dengue", "Mpox", "Antimicrobial resistance"];
 
@@ -29,8 +31,9 @@ export function PathogenExplorer() {
   const stages = useMemo(() => evidenceAnatomy(dedupe(mentions)), [mentions]);
   const search = (value: string) => { const v = value.trim(); if (!v) return; setInput(v); if (v === term) void refetch(); else setTerm(v); };
   return <section aria-label="Pathogen research">
-    <form className="jd-search" onSubmit={e => { e.preventDefault(); search(input); }}><Search /><input value={input} maxLength={160} onChange={e => setInput(e.target.value)} placeholder="Search a pathogen, e.g. cholera" aria-label="Search pathogens" /><Button type="submit" aria-label="Search">{isFetching ? <Loader2 className="animate-spin" /> : <><span className="jd-search-word">Search</span><ArrowRight /></>}</Button></form>
+    <BingSearch value={input} onChange={setInput} onSearch={search} loading={isFetching} placeholder="Search a pathogen, e.g. cholera" label="Search pathogens" />
     <div className="jd-chips" style={{ marginTop: 10 }}>{pathogens.map(p => <button key={p} type="button" onClick={() => search(p)} aria-pressed={term === p} style={term === p ? { background: "var(--foreground)", color: "var(--background)" } : undefined}>{p}</button>)}</div>
+    {items.length > 0 && <div style={{ marginTop: 14 }}><EvidenceFeatured entries={items.slice(0, 5)} /></div>}
     <div className="jd-section-head" style={{ marginTop: 16 }}><h2>Pathogen report: {term}</h2><small>{items.length} complete reports</small></div>
     <article className="jd-report jd-path-report">
       <div className="jd-report-body">
@@ -41,7 +44,7 @@ export function PathogenExplorer() {
       <div className="jd-report-anatomy"><DashboardAnatomy stages={stages} /></div>
     </article>
     <div className="jd-section-head" style={{ marginTop: 16 }}><h2>Reports on {term}</h2></div>
-    {isError ? <p role="alert">Sources could not be reached. Try again.</p> : isFetching && !items.length ? <p role="status">Searching…</p> : items.length ? <div className="jd-path-results">{items.map(e => <Link key={e.id} to="/evidence/$id" params={{ id: e.id }}><small>{e.kind === "news" ? "News" : "Research"} · {evidenceDate(e.published_at)}</small><h3 style={{ fontWeight: 700 }}>{e.title}</h3><p>{e.summary.slice(0, 200)}{e.summary.length > 200 ? "…" : ""}</p></Link>)}</div> : <p role="status">No results found for {term}.</p>}
+    {isError ? <p role="alert">Sources could not be reached. Try again.</p> : isFetching && !items.length ? <p role="status">Searching…</p> : items.length ? <div className="bs-grid">{items.map(e => <Link key={e.id} to="/evidence/$id" params={{ id: e.id }} className="bs-card"><small>{e.source} · {evidenceDate(e.published_at)}</small><h3 style={{ fontWeight: 700 }}>{e.title}</h3><p>{e.summary.slice(0, 200)}{e.summary.length > 200 ? "…" : ""}</p></Link>)}</div> : <p role="status">No results found for {term}.</p>}
   </section>;
 }
 

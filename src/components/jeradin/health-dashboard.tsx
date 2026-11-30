@@ -52,9 +52,9 @@ export function HealthDashboard({ view = "search", children }: { view?: View; ch
     </aside>
     <div className="jd-main">
       <header className="jd-top"><Button variant="outline" size="icon" className="jd-icon" onClick={toggle} aria-label="Toggle sidebar" aria-controls="dashboard-sidebar" aria-expanded={mobileNav || !collapsed}>{collapsed ? <PanelLeftOpen /> : <PanelLeftClose />}</Button>
-        <div className="jd-ticker"><span className="jd-live"><Radio />{view === "search" ? "Health evidence" : "Educational briefs"}</span>{view === "search" ? <span className="je-ticker-label">Health news · Biomedical research</span> : <div className="jd-ticker-track"><div>{[...updates, ...updates].map((t, i) => <span key={i}>{t.title}</span>)}</div></div>}</div>
+        <Link to="/" className="jd-top-brand"><LogoMark className="h-7 w-7 object-contain" /><strong>Jeradin</strong></Link><nav className="jd-mobile-tabs" aria-label="Dashboard pages mobile">{nav.map(n => <Link key={n.id} to={n.to} aria-current={view === n.id ? "page" : undefined} className={view === n.id ? "is-active" : ""}><n.icon /><span>{n.label}</span></Link>)}</nav>
       </header>
-      <main className="jd-content">{children ?? <><div className="jd-page-title"><div><small>Jeradin / {view === "search" ? "Research" : "Pathogens"}</small><h1>{view === "search" ? "Search Explorer" : "Pathogen Mapping"}</h1></div></div>
+      <main className="jd-content">{children ?? <><div className="jd-page-title"><div><h1>{view === "search" ? "Search Explorer" : "Pathogen Mapping"}</h1></div></div>
         {view === "search" ? <Suspense fallback={<p role="status">Loading health sources…</p>}><SearchExplorer /></Suspense> : <PathogenExplorer />}
         <form className="jd-ask" onSubmit={e => { e.preventDefault(); openAssistant(); }}><div><Microscope /><span><strong>Ask Jeradin AI</strong><small>Research and education only. Not medical advice.</small></span></div><div className="jd-ask-input"><input value={ask} onChange={e => setAsk(e.target.value)} placeholder="Ask about this research…" aria-label="Ask Jeradin" /><Button type="submit" size="icon" aria-label="Send" disabled={!ask.trim()}><Send /></Button></div></form></>}
       </main>

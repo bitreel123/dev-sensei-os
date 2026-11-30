@@ -63,6 +63,13 @@
 - [x] Build a fine-grain enterprise landing page with new health intelligence copy.
 - [x] Add browser-only Three.js typography, motion, and interactive evidence and anatomy previews.
 - [x] Check desktop/mobile rendering, links, controls, and reduced-motion behavior.
+## Current dashboard refinement
+- [x] Make search wallpapers full-width on Search Explorer, Pathogen Mapping and Datasets.
+- [x] Remove topic chips and listing source labels; keep attribution inside full reports.
+- [x] Use five-column gapless post grids and varied multi-disease pathogen reports.
+- [x] Add editable assistant chat history, new-chat flow and in-depth prompts.
+- [x] Verify desktop/mobile search, pathogen, dataset and assistant interactions.
+
 ## Next: usable structured intelligence
 - [ ] Gemini schema extraction (pathogen, cases, organs, mechanisms, treatments) on each ingested report
 - [ ] Saved searches, collections and account-saved work

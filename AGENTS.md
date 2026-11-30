@@ -14,7 +14,7 @@ Landing anatomy tour uses CSS keyed 10s cycles: organ label fades in, then its e
 Article anatomy highlights only citation-backed organ mentions; the atlas remains educational and never implies causal findings. Assistant and legacy report content remain unconnected.
 Keep Search Explorer on /app (also /chat overview) and Pathogen Mapping on /pathogen with independent feeds; share only the dashboard shell and anatomy renderer so reports are not mixed by navigation shortcuts.
 Render additional dashboard pages inside HealthDashboard's content slot with explicit active navigation; datasets use complete cached evidence records, not illustrative catalogue entries.
-Keep /assistant as a single-conversation UI preview composed from installed AI Elements, without model calls or persistence; leave the existing /chat?view=assistant processing unchanged until connection is requested.
+Keep /assistant as a temporary multi-chat UI composed from installed AI Elements: new chats, session history, renaming and message edits, without model calls or persistence; leave /chat?view=assistant processing unchanged.
 
 Keep report downloads out of overview actions; expose full organ explanations through Read full report and place unavailable dossier downloads only at the report end.
 - Full reports open at /reports/$kind as news-style articles inside the dashboard shell, reusing DashboardAnatomy; data lives in report-articles.ts until research is connected.
@@ -29,5 +29,5 @@ Payment checkout carries a server-signed userId (checkoutSig) verified by the we
 GitHub push webhooks require a per-repo webhook_secret; unsigned deliveries are rejected.
 
 Use the shared BingSearch component (health-only suggestion list, wallpaper hero) for Search Explorer and Pathogen Mapping search; the dashboard has no sidebar: page links and sign in/sign up sit in a Bing-style top bar at every width.
-Post cards without a publisher figure use openly licensed Wikimedia Commons photos from topic-photos.ts, rotated per card within the post's topic and shown with their licence credit; never AI-generated images.
-Search Explorer topic tabs filter posts client-side by evidenceTopic so each tab only shows its own category.
+Post cards without a publisher figure use openly licensed Wikimedia Commons photos from topic-photos.ts, rotated per card; never AI-generated images. Listing cards omit source and image-credit labels, while full reports retain attribution and reuse terms.
+Search Explorer has no topic chips; its five-column desktop listing is gapless and collapses to fewer columns on smaller screens.

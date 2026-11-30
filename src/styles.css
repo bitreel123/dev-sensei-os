@@ -722,3 +722,52 @@
 .jd-ask-hero .jd-ask-input{max-width:640px;width:100%;color:var(--foreground)}
 .bs-dataset-post{display:flex;flex-direction:column;overflow:hidden}.bs-dataset-post .bs-card{border:0;box-shadow:none;border-radius:0}
 @media(max-width:640px){.jd-ask-hero{min-height:260px;padding:20px}.jd-ask-hero strong{font-size:30px}.jd-topnav .jd-account-name{max-width:90px}}
+
+/* Full-width search surfaces and compact evidence listings. */
+.jd-topnav .jd-content{max-width:none;padding:0 24px 24px}
+.jd-topnav .bs-hero{width:calc(100% + 48px);margin-inline:-24px;aspect-ratio:auto;min-height:clamp(360px,45vw,620px);max-height:none;background-position:center;background-size:cover}
+.jd-topnav .bs-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:0;border-top:1px solid var(--jd-line);border-left:1px solid var(--jd-line)}
+.jd-topnav .bs-grid .je-post{border:0;border-right:1px solid var(--jd-line);border-bottom:1px solid var(--jd-line);border-radius:0;box-shadow:none}
+.jd-topnav .bs-grid .je-post:hover{box-shadow:inset 0 0 0 1px var(--foreground)}
+.jd-topnav .bs-grid .je-post-body{padding:14px}
+.jd-topnav .bs-grid .je-post h3{font-size:19px}
+.jd-path-report{grid-template-columns:minmax(0,1fr) minmax(280px,.85fr) minmax(220px,.65fr)}
+.jd-path-posts{padding:24px 0 24px 20px;border-left:1px solid var(--jd-line)}
+.jd-path-posts h3{font-size:18px;margin-bottom:12px}
+.jd-path-posts a{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:14px 0;border-top:1px solid var(--jd-line);font-size:12px;line-height:1.55}
+.jd-path-posts a:hover{text-decoration:underline}
+.jd-path-posts svg{width:15px;height:15px;margin-top:2px}
+
+/* Temporary assistant history and editable research prompts. */
+.jd-assistant-layout{display:grid;grid-template-columns:210px minmax(0,1fr) 250px;gap:20px;align-items:start}
+.jd-chat-history{min-width:0;border-right:1px solid var(--jd-line);padding-right:16px}
+.jd-chat-history-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.jd-chat-history-head h2{font-family:"Manrope",Arial,sans-serif!important;font-size:14px!important;font-weight:700!important}
+.jd-chat-history-head button{font-size:11px;padding:6px 9px;height:auto;white-space:nowrap}
+.jd-chat-history>small{display:block;font-size:10px;color:var(--muted-foreground);margin:7px 0 14px;line-height:1.5}
+.jd-chat-history-list{display:grid;gap:5px}
+.jd-chat-history-row{position:relative;border:1px solid transparent;border-radius:6px;min-width:0}
+.jd-chat-history-row.is-active{background:var(--jd-soft);border-color:var(--jd-line)}
+.jd-chat-select{display:grid;grid-template-columns:16px minmax(0,1fr);gap:4px 7px;width:100%;padding:10px 8px 28px;text-align:left;font-size:11px;line-height:1.4}
+.jd-chat-select>svg{width:14px;height:14px;margin-top:1px}
+.jd-chat-select>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.jd-chat-select>small{grid-column:2;color:var(--muted-foreground);font-size:9px}
+.jd-chat-row-actions{position:absolute;left:28px;bottom:2px;display:flex}
+.jd-chat-row-actions button{width:25px;height:25px}
+.jd-chat-row-actions svg{width:12px;height:12px}
+.jd-chat-history-row form{display:flex;align-items:center;gap:1px;padding:4px}
+.jd-chat-history-row form input{min-width:0;width:100%;border:1px solid var(--jd-line);background:var(--background);padding:7px;font-size:11px;outline:none}
+.jd-chat-history-row form button{width:26px;height:26px;flex-shrink:0}
+.jd-chat-history-row form svg{width:12px;height:12px}
+.jd-assistant-layout .jd-assistant-suggestions{grid-template-columns:repeat(2,minmax(0,1fr))}
+.jd-assistant-layout .jd-assistant-suggestions>button{min-height:100px;font-size:11px;line-height:1.6}
+.jd-assistant-layout .jd-assistant-conversation{min-height:170px}
+.jd-assistant-layout .jd-assistant-quick>button{grid-template-columns:minmax(0,1fr) 14px;min-height:0;font-size:11px;line-height:1.6}
+.jd-assistant-submit-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.jd-assistant-submit-actions>button{height:30px;font-size:10px}
+.jd-assistant-message-user .jd-assistant-actions{justify-content:flex-end}
+@media(max-width:1250px){.jd-assistant-layout{grid-template-columns:180px minmax(0,1fr) 210px;gap:16px}.jd-chat-history{padding-right:12px}.jd-chat-history-head{align-items:flex-start;flex-direction:column}.jd-topnav .bs-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.jd-path-report{grid-template-columns:minmax(0,1fr) minmax(260px,.9fr)}.jd-path-posts{grid-column:1/-1;border-left:0;border-top:1px solid var(--jd-line);padding:16px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}.jd-path-posts h3{grid-column:1/-1}}
+@media(max-width:1050px){.jd-assistant-layout{grid-template-columns:190px minmax(0,1fr)}.jd-assistant-rail{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;border-left:0;border-top:1px solid var(--jd-line);padding:22px 0 0}.jd-topnav .bs-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.jd-topnav .jd-content{padding:0 16px 18px}.jd-topnav .bs-hero{width:calc(100% + 32px);margin-inline:-16px;min-height:290px;max-height:none}.jd-topnav .jd-path-report{grid-template-columns:minmax(0,1fr)}.jd-topnav .jd-path-report .jd-report-anatomy{border-left:0;border-top:1px solid var(--jd-line);padding:20px 0}.jd-assistant-layout{grid-template-columns:minmax(0,1fr)}.jd-chat-history{border-right:0;border-bottom:1px solid var(--jd-line);padding:0 0 14px}.jd-chat-history-head{flex-direction:row;align-items:center}.jd-chat-history-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:230px;overflow-y:auto}.jd-assistant-rail{grid-column:auto}.jd-topnav .bs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.jd-path-posts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.jd-topnav .bs-hero{min-height:260px}.jd-path-posts{order:2}.jd-assistant-layout .jd-assistant-suggestions>button{min-height:0}.jd-assistant-rail{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.jd-topnav .bs-grid{grid-template-columns:minmax(0,1fr)}.jd-chat-history-list{grid-template-columns:minmax(0,1fr)}.jd-assistant-layout .jd-assistant-suggestions{grid-template-columns:minmax(0,1fr)}.jd-assistant-layout .jd-assistant-suggestions>button{min-height:0}.jd-topnav .bs-grid .je-post h3{font-size:22px}}

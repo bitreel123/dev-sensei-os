@@ -9,13 +9,13 @@ export const Route = createFileRoute("/assistant")({
       {
         name: "description",
         content:
-          "Preview Jeradin’s biomedical AI assistant with research prompts, educational explanations and anatomy connections.",
+          "Organize temporary biomedical research chats with in-depth prompts, editable questions and session history.",
       },
       { property: "og:title", content: "AI Research Assistant · Jeradin" },
       {
         property: "og:description",
         content:
-          "A preview of biomedical conversations, key findings and related research resources.",
+          "Create and edit temporary biomedical research conversations with detailed evidence prompts.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

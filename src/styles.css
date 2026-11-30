@@ -689,3 +689,17 @@
 @media(max-width:1023px){.jd-mobile-tabs a{flex-shrink:0;width:auto!important}.jd-mobile-tabs a span{display:inline!important}}
 .jd-mobile-tabs a{min-width:max-content!important}
 .bs-hero{overflow:visible;z-index:6}.bs-hero:before{border-radius:inherit}
+/* Bing-style top navigation (no sidebar) */
+.jd-topnav .jd-top{display:flex;flex-wrap:nowrap;align-items:center;gap:18px;padding:8px 24px;border-bottom:0;background:var(--background)}
+.jd-topnav .jd-top-brand{display:flex}
+.jd-topnav .jd-mobile-tabs{order:0;flex:1;flex-basis:auto;gap:2px}
+.jd-topnav .jd-mobile-tabs a{display:flex;align-items:center;gap:6px;padding:10px 10px;font-size:13px;white-space:nowrap;border-bottom:3px solid transparent;color:var(--muted-foreground)}
+.jd-topnav .jd-mobile-tabs a svg{width:15px;height:15px}
+.jd-topnav .jd-mobile-tabs a.is-active{border-color:oklch(0.08 0 0);color:var(--foreground);font-weight:700}
+.jd-auth{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.jd-signin{display:flex;align-items:center;gap:6px;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--jd-line)}.jd-signin svg{width:15px;height:15px}
+.jd-signup{font-size:13px;padding:7px 14px;border-radius:999px;background:oklch(0.08 0 0);color:oklch(0.99 0 0)}
+.jd-account{display:flex;align-items:center;gap:8px;font-size:13px;flex-shrink:0}.jd-account small{font-size:11px;color:var(--muted-foreground)}
+.jd-topnav .jd-content{max-width:1400px;padding-top:0}
+.jd-topnav .bs-hero{aspect-ratio:16/9;max-height:min(560px,62vh);min-height:300px;border-radius:0;margin-inline:-24px;background-position:center 35%}
+@media(max-width:760px){.jd-topnav .jd-top{flex-wrap:wrap;padding:8px 12px;gap:6px}.jd-topnav .jd-mobile-tabs{order:3;flex-basis:100%}.jd-topnav .jd-auth,.jd-topnav .jd-account{margin-left:auto}.jd-account-name,.jd-account small{display:none}.jd-topnav .bs-hero{min-height:220px;margin-inline:-16px}}

@@ -28,4 +28,4 @@ Use deterministic citation-backed mention extraction with block indices for stru
 Payment checkout carries a server-signed userId (checkoutSig) verified by the webhook, so plans are only credited to the account that started checkout.
 GitHub push webhooks require a per-repo webhook_secret; unsigned deliveries are rejected.
 
-Use the shared BingSearch component (health-only suggestion list, wallpaper hero) for Search Explorer and Pathogen Mapping search; below 1024px the dashboard uses a top tab bar instead of the sidebar drawer.
+Use the shared BingSearch component (health-only suggestion list, wallpaper hero) for Search Explorer and Pathogen Mapping search; the dashboard has no sidebar: page links and sign in/sign up sit in a Bing-style top bar at every width.

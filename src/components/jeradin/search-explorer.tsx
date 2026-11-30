@@ -11,6 +11,7 @@ import { evidenceAnatomy } from '@/lib/evidence-intelligence';
 import { EvidenceVisual, evidenceTopic } from './evidence-visual';
 import { EvidenceFeatured } from './evidence-featured';
 import { BingSearch } from './bing-search';
+import searchWallpaper from '@/assets/question-silhouette-landscape.jpg.asset.json';
 
 export function evidenceDate(value: string | null) {
   return value ? new Date(value).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : 'Date not supplied';
@@ -44,7 +45,7 @@ export function SearchExplorer() {
   const anatomyEntry = research[0] ?? news[0];
   const anatomyStages = evidenceAnatomy(anatomyEntry?.mentions ?? []);
   return <div className="je-explorer je-editorial">
-    <BingSearch value={input} onChange={setInput} onSearch={submit} loading={results.isFetching} />
+    <BingSearch value={input} onChange={setInput} onSearch={submit} loading={results.isFetching} image={searchWallpaper.url} />
     {!query && <EvidenceFeatured entries={featured} />}
     <div className="je-topics" aria-label="Health topics">{topics.map(t => <Button key={t.name} variant="ghost" aria-pressed={topic === t.name} className={topic === t.name ? 'is-selected' : ''} onClick={() => { setTopic(t.name); setQuery(t.query); setInput(t.query); setNewsLimit(12); }}><t.icon /><span>{t.name}</span></Button>)}</div>
     

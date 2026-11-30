@@ -20,13 +20,13 @@ export function matchSuggestions(input: string, limit = 8) {
   return healthSuggestions.filter(s => words.every(w => s.toLowerCase().includes(w))).slice(0, limit);
 }
 
-export function BingSearch({ value, onChange, onSearch, loading, placeholder = 'Search health topics', label = 'Search health topics' }: { value: string; onChange: (v: string) => void; onSearch: (v: string) => void; loading?: boolean; placeholder?: string; label?: string }) {
+export function BingSearch({ value, onChange, onSearch, loading, placeholder = 'Search health topics', label = 'Search health topics', image }: { value: string; onChange: (v: string) => void; onSearch: (v: string) => void; loading?: boolean; placeholder?: string; label?: string; image?: string }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const blurTimer = useRef<number | undefined>(undefined);
   const list = useMemo(() => matchSuggestions(value), [value]);
   const go = (v: string) => { onChange(v); setOpen(false); setActive(-1); if (v.trim()) onSearch(v.trim()); };
-  return <section className="bs-hero" style={{ backgroundImage: `url(${wallpaper.url})` }}>
+  return <section className="bs-hero" style={{ backgroundImage: `url(${image ?? wallpaper.url})` }}>
     <form role="search" className="bs-form" onSubmit={e => { e.preventDefault(); go(active >= 0 && list[active] ? list[active] : value); }}>
       <div className={`bs-box ${open && list.length ? 'is-open' : ''}`}>
         <Search className="bs-lead" aria-hidden />

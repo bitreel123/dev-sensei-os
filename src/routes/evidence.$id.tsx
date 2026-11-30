@@ -5,6 +5,7 @@ import { EvidenceArticlePage } from '@/components/jeradin/evidence-article-page'
 import { evidenceQuery } from '@/lib/health-evidence.queries';
 
 export const Route = createFileRoute('/evidence/$id')({
+  validateSearch: (s: Record<string, unknown>): { tab?: string } => typeof s['tab'] === 'string' ? { tab: s['tab'] } : {},
   loader: ({ context, params }) => context.queryClient.ensureQueryData(evidenceQuery(params.id)),
   head: ({ loaderData }) => {
     const entry = loaderData?.entry;
@@ -17,6 +18,7 @@ export const Route = createFileRoute('/evidence/$id')({
 });
 function EvidencePage() {
   const { id } = Route.useParams();
+  const { tab } = Route.useSearch();
   const { data } = useSuspenseQuery(evidenceQuery(id));
-  return <HealthDashboard view="search">{data.entry ? <EvidenceArticlePage entry={data.entry} /> : <p role="status">{data.unavailable ? 'This item could not be loaded. Please try again.' : 'This entry could not be found.'}</p>}</HealthDashboard>;
+  return <HealthDashboard view="search">{data.entry ? <EvidenceArticlePage key={data.entry.id} entry={data.entry} {...(tab ? { initialTab: tab } : {})} /> : <p role="status">{data.unavailable ? 'This item could not be loaded. Please try again.' : 'This entry could not be found.'}</p>}</HealthDashboard>;
 }

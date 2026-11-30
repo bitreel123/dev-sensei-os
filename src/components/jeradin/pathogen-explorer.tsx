@@ -42,11 +42,11 @@ export function PathogenExplorer() {
       <div className="jd-report-body">
         {items[0] ? <>
           <EvidenceRow entry={items[0]} index={0} />
-          <Link to="/evidence/$id" params={{ id: items[0].id }} className="jd-read-report">Read full report <ArrowUpRight /></Link>
+          <Link to="/evidence/$id" params={{ id: items[0].id }} search={{ tab: 'anatomy' }} className="jd-read-report">Read full report <ArrowUpRight /></Link>
         </> : <p role="status">{isFetching ? 'Building report…' : 'No reports found yet.'}</p>}
       </div>
       <div className="jd-report-anatomy"><DashboardAnatomy stages={stages} /></div>
-      <aside className="jd-path-posts" aria-label="Reports beside the virtual human"><h3>Posts to read</h3>{items.slice(0, 4).map(entry => <Link key={entry.id} to="/evidence/$id" params={{ id: entry.id }}><span>{entry.title}</span><ArrowUpRight /></Link>)}</aside>
+      <aside className="jd-path-posts" aria-label="Reports beside the body anatomy"><h3>Posts to read</h3>{items.slice(0, 4).map(entry => <Link key={entry.id} to="/evidence/$id" params={{ id: entry.id }} search={{ tab: 'anatomy' }}><span>{entry.title}</span><ArrowUpRight /></Link>)}</aside>
     </article>
     <div className="jd-section-head"><h2>{term ? `Reports on ${term}` : 'Latest disease, virus and infection reports'}</h2></div>
     {failed && !items.length ? <p role="alert">Sources could not be reached. Try again.</p> : isFetching && !items.length ? <p role="status">Searching…</p> : items.length ? <div className="bs-grid">{items.map((entry, index) => <EvidenceRow key={entry.id} entry={entry} index={index} />)}</div> : <p role="status">No results found. Try another disease or pathogen.</p>}

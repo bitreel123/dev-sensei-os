@@ -25,9 +25,9 @@ export function DashboardAnatomy({ stages }: { stages: AnatomyStage[] }) {
   }, [reduced, stages.length]);
   const currentStep = stages.length ? step % stages.length : 0;
   const stage = stages[currentStep];
-  if (!stage) return <figure className="jd-auto-anatomy"><div className="jd-anatomy-head"><strong>Virtual Human</strong><small>No mapped organ mentions</small></div><div className="jd-atlas"><img src={anatomyImage} alt="Jeradin human anatomy atlas" /></div><figcaption>No supported organ mentions were identified in this article. No condition or organ effects are inferred.</figcaption></figure>;
+  if (!stage) return <figure className="jd-auto-anatomy"><div className="jd-anatomy-head"><strong>Body Anatomy</strong><small>No mapped organ mentions</small></div><div className="jd-atlas"><img src={anatomyImage} alt="Jeradin human anatomy atlas" /></div><figcaption>No supported organ mentions were identified in this article. No condition or organ effects are inferred.</figcaption></figure>;
   return <figure className="jd-auto-anatomy" aria-label="Automatic educational anatomy walkthrough" data-organ={stage.organ}>
-    <div className="jd-anatomy-head"><strong>Virtual Human</strong><small>Educational illustration · Not clinical imaging</small></div>
+    <div className="jd-anatomy-head"><strong>Body Anatomy</strong><small>Educational illustration · Not clinical imaging</small></div>
     <div className="jd-atlas">
       <img src={anatomyImage} alt="Jeradin human anatomy atlas with natural organ colours" />
       <svg key={`route-${step}`} className="jd-anatomy-overlay" viewBox="0 0 100 100" aria-hidden="true">

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { DashboardAnatomy } from "./dashboard-anatomy";
 import type { ReportArticle } from "./report-articles";
 
-const tabs = [["overview", "Overview"], ["anatomy", "Virtual human"], ["journey", "How it affects the body"], ["organs", "Affected organs"], ["cases", "Past & recent"], ["effects", "Effects"], ["research", "Research & trials"], ["solutions", "Solutions"], ["data", "Data & reports"]] as const;
+const tabs = [["overview", "Overview"], ["anatomy", "Body anatomy"], ["journey", "How it affects the body"], ["organs", "Affected organs"], ["cases", "Past & recent"], ["effects", "Effects"], ["research", "Research & trials"], ["solutions", "Solutions"], ["data", "Data & reports"]] as const;
 
 export function ReportArticlePage({ article }: { article: ReportArticle }) {
   const [tab, setTab] = useState<string>("overview");

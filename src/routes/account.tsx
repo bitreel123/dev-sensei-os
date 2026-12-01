@@ -91,10 +91,10 @@ function AccountPage() {
 
   if (authLoading || !user) {
     return (
-      <div className="min-h-screen bg-black text-white">
+      <div className="min-h-screen bg-background text-foreground">
         <PaymentTestModeBanner />
         <SiteHeader variant="dark" />
-        <div className="pt-32 text-center font-mono text-[11px] uppercase tracking-[0.22em] text-white/50">
+        <div className="pt-32 text-center font-mono text-[11px] uppercase tracking-[0.22em] text-foreground/50">
           Loading…
         </div>
       </div>
@@ -102,7 +102,7 @@ function AccountPage() {
   }
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-background text-foreground">
       <PaymentTestModeBanner />
       <SiteHeader variant="dark" />
 
@@ -110,14 +110,14 @@ function AccountPage() {
         <Link
           to="/chat"
           search={{}}
-          className="font-mono text-[11px] tracking-[0.22em] uppercase text-white/60 hover:text-white"
+          className="font-mono text-[11px] tracking-[0.22em] uppercase text-foreground/60 hover:text-foreground"
         >
           ← Home
         </Link>
 
         <button
           onClick={handleSignOut}
-          className="border border-white/30 px-3 py-1.5 font-mono text-[11px] tracking-[0.22em] uppercase hover:bg-white hover:text-black transition-colors"
+          className="border border-foreground/30 px-3 py-1.5 font-mono text-[11px] tracking-[0.22em] uppercase hover:bg-foreground hover:text-background transition-colors"
         >
           Sign out
         </button>
@@ -132,7 +132,7 @@ function AccountPage() {
             — update your payment method to keep your plan.{" "}
             <button
               onClick={handlePortal}
-              className="underline underline-offset-2 hover:text-white"
+              className="underline underline-offset-2 hover:text-foreground"
             >
               Update payment method
             </button>
@@ -145,17 +145,17 @@ function AccountPage() {
           </div>
         )}
 
-        <div className="border border-white/15 bg-white/[0.02] p-6">
-          <div className="font-mono text-[10.5px] uppercase tracking-[0.25em] text-white/60">
+        <div className="border border-foreground/15 bg-foreground/[0.02] p-6">
+          <div className="font-mono text-[10.5px] uppercase tracking-[0.25em] text-foreground/60">
             Signed in as
           </div>
           <div className="mt-1 text-[20px]">{user.email}</div>
         </div>
 
-        <div className="border border-white/15 bg-white/[0.02] p-6">
+        <div className="border border-foreground/15 bg-foreground/[0.02] p-6">
           <div className="flex items-baseline justify-between">
             <div>
-              <div className="font-mono text-[10.5px] uppercase tracking-[0.25em] text-white/60">
+              <div className="font-mono text-[10.5px] uppercase tracking-[0.25em] text-foreground/60">
                 Current plan
               </div>
               <div
@@ -167,7 +167,7 @@ function AccountPage() {
             </div>
             <Link
               to="/pricing"
-              className="border border-white/30 px-3 py-1.5 font-mono text-[11px] tracking-[0.22em] uppercase hover:bg-white hover:text-black transition-colors"
+              className="border border-foreground/30 px-3 py-1.5 font-mono text-[11px] tracking-[0.22em] uppercase hover:bg-foreground hover:text-background transition-colors"
             >
               Change plan
             </Link>
@@ -185,7 +185,7 @@ function AccountPage() {
               <button
                 onClick={handlePortal}
                 disabled={busy !== null}
-                className="border border-white/30 px-4 py-2 font-mono text-[11px] tracking-[0.22em] uppercase hover:bg-white hover:text-black transition-colors disabled:opacity-50"
+                className="border border-foreground/30 px-4 py-2 font-mono text-[11px] tracking-[0.22em] uppercase hover:bg-foreground hover:text-background transition-colors disabled:opacity-50"
               >
                 {busy === "portal" ? "Opening…" : "Manage billing"}
               </button>
@@ -193,7 +193,7 @@ function AccountPage() {
                 <button
                   onClick={handleCancel}
                   disabled={busy !== null}
-                  className="border border-white/20 px-4 py-2 font-mono text-[11px] tracking-[0.22em] uppercase text-white/70 hover:text-white hover:border-white/50 transition-colors disabled:opacity-50"
+                  className="border border-foreground/20 px-4 py-2 font-mono text-[11px] tracking-[0.22em] uppercase text-foreground/70 hover:text-foreground hover:border-foreground/50 transition-colors disabled:opacity-50"
                 >
                   {busy === "cancel" ? "Canceling…" : "Cancel plan"}
                 </button>
@@ -213,7 +213,7 @@ function AccountPage() {
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/50">
+      <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-foreground/50">
         {label}
       </div>
       <div className="mt-1 text-[15px] capitalize">{value}</div>

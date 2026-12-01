@@ -49,7 +49,7 @@ function ResetPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#1a1a1a] text-white flex items-center justify-center px-4">
+    <div className="min-h-screen bg-background text-foreground flex items-center justify-center px-4">
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
@@ -57,7 +57,7 @@ function ResetPasswordPage() {
         className="w-full max-w-sm"
       >
         <div className="flex items-center gap-3 justify-center">
-          <LogoMark className="h-7 w-7 text-white" />
+          <LogoMark className="h-7 w-7 text-foreground" />
           <h1
             className="text-[32px] tracking-[-0.02em]"
             style={{ fontFamily: "'Instrument Serif', serif" }}
@@ -67,7 +67,7 @@ function ResetPasswordPage() {
         </div>
 
         {!ready ? (
-          <p className="mt-8 text-center text-[12px] text-white/55">
+          <p className="mt-8 text-center text-[12px] text-foreground/55">
             Waiting for reset link… If you didn't arrive here from an email link, request a new one from
             the forgot-password page.
           </p>
@@ -80,12 +80,12 @@ function ResetPasswordPage() {
               placeholder="New password (min 8 chars)"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full bg-black border border-white/25 px-3 py-3 text-[13px] focus:outline-none focus:border-white"
+              className="w-full bg-background border border-foreground/25 px-3 py-3 text-[13px] focus:outline-none focus:border-foreground"
             />
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-white text-black px-4 py-3 font-mono text-[11px] uppercase tracking-[0.22em] hover:bg-white/90 disabled:opacity-50"
+              className="w-full bg-foreground text-background px-4 py-3 font-mono text-[11px] uppercase tracking-[0.22em] hover:bg-foreground/90 disabled:opacity-50"
             >
               {loading ? "Saving…" : "Set new password"}
             </button>

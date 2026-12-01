@@ -75,12 +75,12 @@
 - [ ] Saved searches, collections and account-saved work
 - [ ] Cross-report comparison table per pathogen/topic
 - [ ] Dataset builder: pick reports → filter fields → export JSONL/CSV/Parquet
-- [ ] Connect AI Assistant to cached evidence with citations
-- [ ] Move pricing/account/login pages to white theme
+- [x] Connect AI Assistant to open research with citations
+- [x] Move pricing/account/login pages to white theme
 
 ## Publication pages (Nov 30 request)
 - [x] Hide AI provider names; in-depth grounded overview; centered reader; publication details on overview; training suitability gate, charts and data test.
 - [ ] Save each publication's analysis so it runs once (currently re-runs per visit).
-- [ ] Cases: add linked news reports from news sites.
+- [x] Cases: add linked official outbreak news reports (WHO).
 - [ ] Body anatomy: separated body regions and generated educational clinical-imaging illustrations.
 - [ ] Search: Google/Bing-style topic report built from many sources (incl. Wikipedia) with feature image and training report.

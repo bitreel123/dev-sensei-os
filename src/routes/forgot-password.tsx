@@ -37,7 +37,7 @@ function ForgotPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#1a1a1a] text-white flex items-center justify-center px-4">
+    <div className="min-h-screen bg-background text-foreground flex items-center justify-center px-4">
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
@@ -45,7 +45,7 @@ function ForgotPasswordPage() {
         className="w-full max-w-sm"
       >
         <div className="flex items-center gap-3 justify-center">
-          <LogoMark className="h-7 w-7 text-white" />
+          <LogoMark className="h-7 w-7 text-foreground" />
           <h1
             className="text-[32px] tracking-[-0.02em]"
             style={{ fontFamily: "'Instrument Serif', serif" }}
@@ -53,13 +53,13 @@ function ForgotPasswordPage() {
             Reset password
           </h1>
         </div>
-        <p className="mt-2 text-center text-[12px] text-white/55">
+        <p className="mt-2 text-center text-[12px] text-foreground/55">
           We'll email you a link to set a new password.
         </p>
 
         {sent ? (
-          <div className="mt-8 border border-white/25 p-5 text-[13px] text-white/80">
-            If <span className="text-white">{email}</span> matches an account, a reset link is on
+          <div className="mt-8 border border-foreground/25 p-5 text-[13px] text-foreground/80">
+            If <span className="text-foreground">{email}</span> matches an account, a reset link is on
             its way. It expires in 1 hour.
           </div>
         ) : (
@@ -70,21 +70,21 @@ function ForgotPasswordPage() {
               placeholder="you@company.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full bg-black border border-white/25 px-3 py-3 text-[13px] focus:outline-none focus:border-white"
+              className="w-full bg-background border border-foreground/25 px-3 py-3 text-[13px] focus:outline-none focus:border-foreground"
             />
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-white text-black px-4 py-3 font-mono text-[11px] uppercase tracking-[0.22em] hover:bg-white/90 disabled:opacity-50"
+              className="w-full bg-foreground text-background px-4 py-3 font-mono text-[11px] uppercase tracking-[0.22em] hover:bg-foreground/90 disabled:opacity-50"
             >
               {loading ? "Sending…" : "Send reset link"}
             </button>
           </form>
         )}
 
-        <div className="mt-6 text-center text-[12px] text-white/60">
+        <div className="mt-6 text-center text-[12px] text-foreground/60">
           Remembered it?{" "}
-          <Link to="/login" search={{}} className="text-white underline underline-offset-2">
+          <Link to="/login" search={{}} className="text-foreground underline underline-offset-2">
             Sign in
           </Link>
         </div>

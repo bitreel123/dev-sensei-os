@@ -37,11 +37,16 @@ import {
   PromptInputSubmit,
 } from "@/components/ai-elements/prompt-input";
 import robot from "@/assets/assistant-robot.png.asset.json";
+import { useServerFn } from "@tanstack/react-start";
+import { Link } from "@tanstack/react-router";
+import { askResearchAssistant } from "@/lib/assistant.functions";
+import type { AssistantSource } from "@/lib/assistant";
 
 type AssistantChat = {
   id: string;
   title: string;
   messages: UIMessage[];
+  sources: Record<string, AssistantSource[]>;
   updatedAt: number;
 };
 
@@ -59,7 +64,7 @@ const quickPrompts = [
 ];
 
 function createChat(): AssistantChat {
-  return { id: nanoid(10), title: "New chat", messages: [], updatedAt: Date.now() };
+  return { id: nanoid(10), title: "New chat", messages: [], sources: {}, updatedAt: Date.now() };
 }
 function messageText(message: UIMessage) {
   return message.parts.flatMap(part => part.type === "text" ? [part.text] : []).join("\n");
@@ -78,6 +83,8 @@ export function AssistantPreview() {
   const [editingMessageId, setEditingMessageId] = useState("");
   const [renamingId, setRenamingId] = useState("");
   const [renameValue, setRenameValue] = useState("");
+  const [pendingChat, setPendingChat] = useState("");
+  const ask = useServerFn(askResearchAssistant);
   const textarea = useRef<HTMLTextAreaElement>(null);
   const activeChat = chats.find(chat => chat.id === activeId) ?? chats[0];
 
@@ -126,7 +133,7 @@ export function AssistantPreview() {
   const editMessage = (message: UIMessage) => {
     setEditingMessageId(message.id);
     setDraft(messageText(message));
-    setNotice("Editing your prompt. Save the edit to update this chat.");
+    setNotice("Editing your prompt. Saving it asks the question again and replaces the answers after it.");
     textarea.current?.focus({ preventScroll: true });
   };
   const copyMessage = async (message: UIMessage) => {
@@ -137,28 +144,40 @@ export function AssistantPreview() {
       setNotice("Copy is unavailable in this browser.");
     }
   };
+  const answer = async (chatId: string, base: UIMessage[], question: string) => {
+    setPendingChat(chatId);
+    setNotice("");
+    try {
+      const history = base.slice(0, -1).slice(-6).map(m => ({ role: m.role === "assistant" ? "assistant" as const : "user" as const, text: messageText(m).slice(0, 6000) }));
+      const reply = await ask({ data: { question, history } });
+      if (reply.error || !reply.answer) { setNotice(reply.error ?? "The assistant could not answer right now."); return; }
+      const message: UIMessage = { id: nanoid(12), role: "assistant", parts: [{ type: "text", text: reply.answer }] };
+      updateChat(chatId, chat => ({ ...chat, updatedAt: Date.now(), messages: [...chat.messages, message], sources: { ...chat.sources, [message.id]: reply.sources } }));
+    } catch {
+      setNotice("The assistant could not answer right now. Please try again.");
+    } finally {
+      setPendingChat("");
+    }
+  };
   const sendPrompt = () => {
     const text = draft.trim();
-    if (!text || !activeChat) return;
+    if (!text || !activeChat || pendingChat) return;
+    let base: UIMessage[];
     if (editingMessageId) {
-      updateChat(activeChat.id, chat => ({
-        ...chat,
-        updatedAt: Date.now(),
-        messages: chat.messages.map(message => message.id === editingMessageId ? { ...message, parts: [{ type: "text", text }] } : message),
-      }));
-      setNotice("Prompt updated. Live AI replies are not connected yet.");
+      const index = activeChat.messages.findIndex(message => message.id === editingMessageId);
+      base = [...activeChat.messages.slice(0, Math.max(index, 0)), { id: editingMessageId, role: "user", parts: [{ type: "text", text }] }];
     } else {
-      const message: UIMessage = { id: nanoid(12), role: "user", parts: [{ type: "text", text }] };
-      updateChat(activeChat.id, chat => ({
-        ...chat,
-        title: chat.title === "New chat" ? promptTitle(text) : chat.title,
-        updatedAt: Date.now(),
-        messages: [...chat.messages, message],
-      }));
-      setNotice("Prompt added to this temporary chat. Live AI replies are not connected yet.");
+      base = [...activeChat.messages, { id: nanoid(12), role: "user", parts: [{ type: "text", text }] }];
     }
+    updateChat(activeChat.id, chat => ({
+      ...chat,
+      title: chat.title === "New chat" ? promptTitle(text) : chat.title,
+      updatedAt: Date.now(),
+      messages: base,
+    }));
     setDraft("");
     setEditingMessageId("");
+    void answer(activeChat.id, base, text);
     textarea.current?.focus({ preventScroll: true });
   };
 
@@ -195,24 +214,26 @@ export function AssistantPreview() {
           <ConversationContent className="jd-assistant-transcript">
             {activeChat.messages.length === 0 ? <ConversationEmptyState title="No prompts in this chat yet" description="Write an in-depth research question below or choose a detailed prompt." /> : activeChat.messages.map(message => <Message key={message.id} from={message.role} className={`jd-assistant-message jd-assistant-message-${message.role}`}>
               <MessageContent className="jd-assistant-message-content">{message.parts.map((part, index) => part.type === "text" ? <MessageResponse key={index}>{part.text}</MessageResponse> : null)}</MessageContent>
-              <MessageActions className="jd-assistant-actions"><Button size="sm" variant="outline" onClick={() => editMessage(message)}><Pencil />Edit prompt</Button><MessageAction tooltip={copiedId === message.id ? "Copied" : "Copy prompt"} onClick={() => { void copyMessage(message); }}>{copiedId === message.id ? <Check /> : <Copy />}</MessageAction></MessageActions>
+              {message.role === "assistant" && (activeChat.sources[message.id]?.length ?? 0) > 0 && <div className="jd-assistant-sources"><h3>Sources</h3><ol>{activeChat.sources[message.id]!.map(src => <li key={src.n}><span>[{src.n}]</span> {src.evidenceId ? <Link to="/evidence/$id" params={{ id: src.evidenceId }}>{src.title}</Link> : <a href={src.url} target="_blank" rel="noreferrer">{src.title}</a>}<small>{[src.journal, src.year].filter(Boolean).join(" · ")}</small></li>)}</ol></div>}
+              <MessageActions className="jd-assistant-actions">{message.role === "user" && <Button size="sm" variant="outline" onClick={() => editMessage(message)} disabled={!!pendingChat}><Pencil />Edit prompt</Button>}<MessageAction tooltip={copiedId === message.id ? "Copied" : message.role === "user" ? "Copy prompt" : "Copy answer"} onClick={() => { void copyMessage(message); }}>{copiedId === message.id ? <Check /> : <Copy />}</MessageAction></MessageActions>
             </Message>)}
+            {pendingChat === activeChat.id && <p role="status" className="jd-assistant-thinking">Searching open research and writing a cited answer…</p>}
           </ConversationContent>
           <ConversationScrollButton aria-label="Scroll to latest message" />
         </Conversation>
         <div className="jd-assistant-composer">
           <PromptInput onSubmit={sendPrompt}>
             <PromptInputTextarea ref={textarea} value={draft} onChange={event => setDraft(event.target.value)} placeholder="Ask an in-depth question about evidence, diseases or the human body…" aria-label="Ask Jeradin AI" />
-            <PromptInputFooter><span><ShieldCheck />Research and education only</span><div className="jd-assistant-submit-actions">{editingMessageId && <Button type="button" variant="ghost" size="sm" onClick={() => { setEditingMessageId(""); setDraft(""); setNotice(""); }}>Cancel edit</Button>}<PromptInputSubmit aria-label={editingMessageId ? "Save edited prompt" : "Send question"} disabled={!draft.trim()}><Send /></PromptInputSubmit></div></PromptInputFooter>
+            <PromptInputFooter><span><ShieldCheck />Research and education only</span><div className="jd-assistant-submit-actions">{editingMessageId && <Button type="button" variant="ghost" size="sm" onClick={() => { setEditingMessageId(""); setDraft(""); setNotice(""); }}>Cancel edit</Button>}<PromptInputSubmit aria-label={editingMessageId ? "Save edited prompt" : "Send question"} disabled={!draft.trim() || !!pendingChat}><Send /></PromptInputSubmit></div></PromptInputFooter>
           </PromptInput>
           {notice && <p className="jd-assistant-notice" role="status">{notice}</p>}
-          <p className="jd-assistant-disclaimer">Temporary chats and edits clear on reload. Live AI replies and account saving are not connected yet.</p>
+          <p className="jd-assistant-disclaimer">Answers are drawn from open-access research and cite their sources. Chats clear on reload. For research and education, not medical advice.</p>
         </div>
       </section>
 
       <aside className="jd-assistant-rail" aria-label="In-depth research prompts">
         <section className="jd-assistant-quick"><h2><Microscope />In-depth prompts</h2>{quickPrompts.map(prompt => <Button variant="ghost" key={prompt} onClick={() => fillPrompt(prompt)}><span>{prompt}</span><ArrowRight /></Button>)}</section>
-        <section className="jd-assistant-capabilities"><h2><FlaskConical />Research tools</h2><span className="jd-tag">Planned</span><ul>{["Search scientific evidence", "Compare complete reports", "Connect findings to anatomy", "Cite supporting passages", "Build structured exports"].map(capability => <li key={capability}><Check />{capability}</li>)}</ul></section>
+        <section className="jd-assistant-capabilities"><h2><FlaskConical />Research tools</h2><ul>{["Search scientific evidence", "Compare complete reports", "Connect findings to anatomy", "Cite supporting passages", "Build structured exports"].map(capability => <li key={capability}><Check />{capability}</li>)}</ul></section>
       </aside>
     </div>
   </div>;

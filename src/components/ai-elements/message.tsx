@@ -321,6 +321,14 @@ export type MessageResponseProps = HTMLAttributes<HTMLDivElement> & {
   isAnimating?: boolean;
 };
 
+function renderInline(text: string, key: string) {
+  return text.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*\*)/g).filter(Boolean).map((piece, i) => {
+    if (piece.startsWith("**") && piece.endsWith("**") && piece.length > 4) return <strong key={`${key}-${i}`}>{piece.slice(2, -2)}</strong>;
+    if (piece.startsWith("*") && piece.endsWith("*") && piece.length > 2) return <em key={`${key}-${i}`}>{piece.slice(1, -1)}</em>;
+    return piece;
+  });
+}
+
 function renderResponse(content: string) {
   const parts = content.split(/(```[\s\S]*?```)/g).filter(Boolean);
   return parts.map((part, index) => {
@@ -349,15 +357,15 @@ function renderResponse(content: string) {
     }
 
     return part.split("\n").map((line, lineIndex) => {
-      if (!line.trim()) return <div key={`space-${index}-${lineIndex}`} className="h-3" />;
+      if (!line.trim() || /^\s*(-{3,}|\*{3,})\s*$/.test(line)) return <div key={`space-${index}-${lineIndex}`} className="h-3" />;
       const heading = line.match(/^(#{1,3})\s+(.+)$/);
       if (heading) {
         const Heading = heading[1].length === 1 ? "h2" : "h3";
-        return <Heading key={`heading-${index}-${lineIndex}`} className="mt-4 mb-2 font-semibold">{heading[2]}</Heading>;
+        return <Heading key={`heading-${index}-${lineIndex}`} className="mt-4 mb-2 font-semibold">{renderInline(heading[2], `h-${index}-${lineIndex}`)}</Heading>;
       }
       const bullet = line.match(/^\s*[-*]\s+(.+)$/);
-      if (bullet) return <div key={`bullet-${index}-${lineIndex}`} className="pl-4 before:mr-2 before:content-['•']">{bullet[1]}</div>;
-      return <p key={`line-${index}-${lineIndex}`} className="my-1 whitespace-pre-wrap break-words">{line}</p>;
+      if (bullet) return <div key={`bullet-${index}-${lineIndex}`} className="pl-4 before:mr-2 before:content-['•']">{renderInline(bullet[1], `b-${index}-${lineIndex}`)}</div>;
+      return <p key={`line-${index}-${lineIndex}`} className="my-1 whitespace-pre-wrap break-words">{renderInline(line, `l-${index}-${lineIndex}`)}</p>;
     });
   });
 }

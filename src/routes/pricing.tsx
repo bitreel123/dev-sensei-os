@@ -170,9 +170,9 @@ const MATRIX: Array<{ capability: string; free: Cell; basic: Cell; pro: Cell; el
 ];
 
 function CellIcon({ value }: { value: Cell }) {
-  if (value === "yes") return <Check className="h-4 w-4 text-white" aria-label="Included" />;
-  if (value === "no") return <span className="text-white/30" aria-label="Not included">—</span>;
-  return <span className="font-mono text-[11px] tracking-[0.1em] text-white/85">{value}</span>;
+  if (value === "yes") return <Check className="h-4 w-4 text-foreground" aria-label="Included" />;
+  if (value === "no") return <span className="text-foreground/30" aria-label="Not included">—</span>;
+  return <span className="font-mono text-[11px] tracking-[0.1em] text-foreground/85">{value}</span>;
 }
 
 function PricingPage() {
@@ -234,14 +234,14 @@ function PricingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-background text-foreground">
       <PaymentTestModeBanner />
       <SiteHeader />
 
       <div className="pt-24 pb-2 mx-auto max-w-[1400px] px-5 flex items-center justify-between">
         <Link
           to="/"
-          className="font-mono text-[11px] tracking-[0.22em] uppercase text-white/60 hover:text-white"
+          className="font-mono text-[11px] tracking-[0.22em] uppercase text-foreground/60 hover:text-foreground"
         >
           ← Go back
         </Link>
@@ -249,17 +249,17 @@ function PricingPage() {
           {user ? (
             <Link
               to="/account"
-              className="border border-white/70 px-3 py-1.5 font-mono text-[11px] tracking-[0.22em] uppercase hover:bg-white hover:text-black transition-colors"
+              className="border border-foreground/70 px-3 py-1.5 font-mono text-[11px] tracking-[0.22em] uppercase hover:bg-foreground hover:text-background transition-colors"
             >
               Account
             </Link>
           ) : (
             <>
-              <span className="text-white/60">Already have an account?</span>
+              <span className="text-foreground/60">Already have an account?</span>
               <Link
                 to="/login"
                 search={{}}
-                className="border border-white/70 px-3 py-1.5 font-mono text-[11px] tracking-[0.22em] uppercase hover:bg-white hover:text-black transition-colors"
+                className="border border-foreground/70 px-3 py-1.5 font-mono text-[11px] tracking-[0.22em] uppercase hover:bg-foreground hover:text-background transition-colors"
               >
                 Sign in
               </Link>
@@ -281,9 +281,9 @@ function PricingPage() {
       )}
 
       <section className="mx-auto max-w-[1400px] px-5 pt-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border border-white/15 bg-white/[0.02] p-5">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border border-foreground/15 bg-foreground/[0.02] p-5">
           <div>
-            <div className="font-mono text-[10.5px] uppercase tracking-[0.25em] text-white/60">
+            <div className="font-mono text-[10.5px] uppercase tracking-[0.25em] text-foreground/60">
               {user ? "Current plan" : "Not signed in"}
             </div>
             <div
@@ -292,7 +292,7 @@ function PricingPage() {
             >
               {user ? currentTier.name : "Free (preview)"}
             </div>
-            <div className="mt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-white/70">
+            <div className="mt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-foreground/70">
               {user
                 ? `Balance · ${credits?.balance ?? 0} credits · ${credits?.monthly_credits ?? 0} monthly${currentCycle ? ` · billed ${currentCycle}` : " · no billing"}${subscription?.cancel_at_period_end ? " · cancels at period end" : ""}`
                 : "Sign in to see your real balance"}
@@ -303,13 +303,13 @@ function PricingPage() {
 
       <section className="mx-auto max-w-[1400px] px-5 py-10">
         <div className="flex justify-center mb-8">
-          <div className="inline-flex border border-white/25 p-1">
+          <div className="inline-flex border border-foreground/25 p-1">
             {(["monthly", "yearly"] as const).map((c) => (
               <Button variant={cycle === c ? "default" : "ghost"}
                 key={c}
                 onClick={() => setCycle(c)}
                 className={`px-5 py-2 font-mono text-[11px] uppercase tracking-[0.22em] transition-colors ${
-                  cycle === c ? "bg-white text-black" : "text-white/70 hover:text-white"
+                  cycle === c ? "bg-foreground text-background" : "text-foreground/70 hover:text-foreground"
                 }`}
               >
                 {c}
@@ -362,22 +362,22 @@ function PricingPage() {
             return (
               <article
                 key={t.id}
-                className="flex flex-col border border-white/15 bg-white/[0.03] p-5 hover:border-white/30 transition-colors"
+                className="flex flex-col border border-foreground/15 bg-foreground/[0.03] p-5 hover:border-foreground/30 transition-colors"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px] tracking-[0.24em] uppercase text-white/70">
+                  <span className="font-mono text-[10px] tracking-[0.24em] uppercase text-foreground/70">
                     {t.name}
                   </span>
                 </div>
 
                 <h3
-                  className="mt-2 min-h-[56px] text-[22px] leading-tight text-white"
+                  className="mt-2 min-h-[56px] text-[22px] leading-tight text-foreground"
                   style={{ fontFamily: "'Instrument Serif', serif" }}
                 >
                   {t.headline}
                 </h3>
 
-                <p className="mt-1 min-h-[54px] text-[13px] text-white/55 leading-snug">
+                <p className="mt-1 min-h-[54px] text-[13px] text-foreground/55 leading-snug">
                   {t.tagline}
                 </p>
 
@@ -388,11 +388,11 @@ function PricingPage() {
                   >
                     ${displayPrice}
                   </div>
-                  <div className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-white/60">
+                  <div className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-foreground/60">
                     /mo
                   </div>
                 </div>
-                <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-white/45 min-h-[14px]">
+                <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/45 min-h-[14px]">
                   {isFree
                     ? "Forever"
                     : effectiveCycle === "yearly"
@@ -401,7 +401,7 @@ function PricingPage() {
                 </div>
 
                 <div className="mt-4 min-h-[72px]">
-                  <label className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/50">
+                  <label className="font-mono text-[10px] uppercase tracking-[0.22em] text-foreground/50">
                     Monthly credits
                   </label>
                   <select
@@ -410,13 +410,13 @@ function PricingPage() {
                       setSelectedOption((s) => ({ ...s, [t.id]: Number(e.target.value) }))
                     }
                     disabled={t.options.length === 1}
-                    className="mt-1.5 w-full bg-black border border-white/25 px-3 py-2.5 font-mono text-[12px] text-white focus:outline-none focus:border-white disabled:opacity-60"
+                    className="mt-1.5 w-full bg-background border border-foreground/25 px-3 py-2.5 font-mono text-[12px] text-foreground focus:outline-none focus:border-foreground disabled:opacity-60"
                   >
                     {t.options.map((o, i) => {
                       const p =
                         effectiveCycle === "yearly" ? yearlyMonthlyPrice(o.price) : o.price;
                       return (
-                        <option key={i} value={i} className="bg-black text-white">
+                        <option key={i} value={i} className="bg-background text-foreground">
                           {o.credits} credits · ${p}/mo
                         </option>
                       );
@@ -424,7 +424,7 @@ function PricingPage() {
                   </select>
                 </div>
 
-                <div className="relative mt-5 aspect-square w-full overflow-hidden border border-white/15 bg-black">
+                <div className="relative mt-5 aspect-square w-full overflow-hidden border border-foreground/15 bg-background">
                   <img
                     src={t.image}
                     alt={`${t.name} plan illustration`}
@@ -440,28 +440,28 @@ function PricingPage() {
                   disabled={disabled}
                   className={`mt-5 w-full border px-4 py-3 font-mono text-[11px] uppercase tracking-[0.25em] transition-colors ${
                     disabled
-                      ? "border-white/25 text-white/50 cursor-not-allowed bg-white/5"
-                      : "border-white text-black bg-white hover:bg-white/90"
+                      ? "border-foreground/25 text-foreground/50 cursor-not-allowed bg-foreground/5"
+                      : "border-foreground text-background bg-foreground hover:bg-foreground/90"
                   }`}
                 >
                   {checkoutLoading ? "Opening…" : label}
                 </Button>
 
-                <ul className="mt-6 space-y-2.5 text-[13px] text-white/85 flex-1">
+                <ul className="mt-6 space-y-2.5 text-[13px] text-foreground/85 flex-1">
                   {t.features.map((f) => (
                     <li key={f} className="flex items-start gap-2.5">
-                      <Check className="h-4 w-4 mt-0.5 text-white/70 shrink-0" />
+                      <Check className="h-4 w-4 mt-0.5 text-foreground/70 shrink-0" />
                       <span>{f}</span>
                     </li>
                   ))}
                 </ul>
 
                 {t.perks.length > 0 && (
-                  <div className="mt-5 pt-4 border-t border-white/10 space-y-1.5">
+                  <div className="mt-5 pt-4 border-t border-foreground/10 space-y-1.5">
                     {t.perks.map((p) => (
                       <div
                         key={p}
-                        className="font-mono text-[10.5px] uppercase tracking-[0.15em] text-white/50"
+                        className="font-mono text-[10.5px] uppercase tracking-[0.15em] text-foreground/50"
                       >
                         · {p}
                       </div>
@@ -483,35 +483,35 @@ function PricingPage() {
           >
             Compare plans
           </h2>
-          <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.22em] text-white/55">
+          <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.22em] text-foreground/55">
             No guessing. Everything Jeradin can do, side by side.
           </p>
         </div>
 
-        <div className="overflow-x-auto border border-white/15">
+        <div className="overflow-x-auto border border-foreground/15">
           <table className="w-full text-left text-[13px]">
             <thead>
-              <tr className="bg-white/[0.04]">
-                <th className="px-4 py-3 font-mono text-[10.5px] uppercase tracking-[0.22em] text-white/70">
+              <tr className="bg-foreground/[0.04]">
+                <th className="px-4 py-3 font-mono text-[10.5px] uppercase tracking-[0.22em] text-foreground/70">
                   Capability
                 </th>
-                <th className="px-4 py-3 font-mono text-[10.5px] uppercase tracking-[0.22em] text-white/70 text-center">Free</th>
-                <th className="px-4 py-3 font-mono text-[10.5px] uppercase tracking-[0.22em] text-white/70 text-center">Basic</th>
-                <th className="px-4 py-3 font-mono text-[10.5px] uppercase tracking-[0.22em] text-white/70 text-center">Pro</th>
-                <th className="px-4 py-3 font-mono text-[10.5px] uppercase tracking-[0.22em] text-white/70 text-center">Elite</th>
+                <th className="px-4 py-3 font-mono text-[10.5px] uppercase tracking-[0.22em] text-foreground/70 text-center">Free</th>
+                <th className="px-4 py-3 font-mono text-[10.5px] uppercase tracking-[0.22em] text-foreground/70 text-center">Basic</th>
+                <th className="px-4 py-3 font-mono text-[10.5px] uppercase tracking-[0.22em] text-foreground/70 text-center">Pro</th>
+                <th className="px-4 py-3 font-mono text-[10.5px] uppercase tracking-[0.22em] text-foreground/70 text-center">Elite</th>
               </tr>
             </thead>
             <tbody>
               {MATRIX.map((row, i) => (
                 <tr
                   key={row.capability}
-                  className={i % 2 === 0 ? "bg-white/[0.01]" : "bg-transparent"}
+                  className={i % 2 === 0 ? "bg-foreground/[0.01]" : "bg-transparent"}
                 >
-                  <td className="px-4 py-3 border-t border-white/10 text-white/90">{row.capability}</td>
-                  <td className="px-4 py-3 border-t border-white/10 text-center"><CellIcon value={row.free} /></td>
-                  <td className="px-4 py-3 border-t border-white/10 text-center"><CellIcon value={row.basic} /></td>
-                  <td className="px-4 py-3 border-t border-white/10 text-center"><CellIcon value={row.pro} /></td>
-                  <td className="px-4 py-3 border-t border-white/10 text-center"><CellIcon value={row.elite} /></td>
+                  <td className="px-4 py-3 border-t border-foreground/10 text-foreground/90">{row.capability}</td>
+                  <td className="px-4 py-3 border-t border-foreground/10 text-center"><CellIcon value={row.free} /></td>
+                  <td className="px-4 py-3 border-t border-foreground/10 text-center"><CellIcon value={row.basic} /></td>
+                  <td className="px-4 py-3 border-t border-foreground/10 text-center"><CellIcon value={row.pro} /></td>
+                  <td className="px-4 py-3 border-t border-foreground/10 text-center"><CellIcon value={row.elite} /></td>
                 </tr>
               ))}
             </tbody>

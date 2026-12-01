@@ -3,6 +3,8 @@ import { useServerFn } from '@tanstack/react-start';
 import { Download, Loader2, RefreshCw, FileText, Printer, ShieldCheck, CheckCircle2, XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { getPublicationAnalysis } from '@/lib/publication-analysis.functions';
+import { getCaseNews } from '@/lib/case-news.functions';
+import { caseNewsTerms } from '@/lib/case-news';
 import { useState } from 'react';
 import { isTrainingSuitable, type AnalysisResult } from '@/lib/publication-analysis';
 import { validateTrainingRecords, type ValidationReport } from '@/lib/training-validation';
@@ -41,11 +43,26 @@ export function BodyAnatomyPanel({ r }: { r: AnalysisResult & { analysis: NonNul
     <p className="jd-a-note">Illustrations are educational. Every label above is taken from the publication text.</p>
   </>;
 }
-export function CasesPanel({ r }: { r: AnalysisResult & { analysis: NonNullable<AnalysisResult['analysis']> } }) {
+export function CasesPanel({ r, title = '' }: { r: AnalysisResult & { analysis: NonNullable<AnalysisResult['analysis']> }; title?: string }) {
   const groups = [['current', 'Current cases'], ['previous', 'Previous cases']] as const;
   const cases = r.analysis.cases;
-  if (!cases.length) return <Empty>This publication does not report specific cases, outbreaks or incidents.</Empty>;
-  return <>{groups.map(([key, label]) => { const list = cases.filter(c => (c.period === key) || (key === 'previous' && c.period !== 'current')); return list.length ? <section key={key}><h3 className="pub-h">{label}</h3><ol className="pub-timeline">{list.map((c, i) => <li key={i}><time>{stated(c.year) ?? 'Year not stated'}</time><div><h4>{stated(c.location) ?? 'Location not stated'}{stated(c.count) ? ` · ${c.count}` : ''}</h4><p>{c.what_happened}</p>{stated(c.response) && <p><strong>Response / solution:</strong> {c.response}</p>}<Cite block={c.block} quote={c.quote} /></div></li>)}</ol></section> : null; })}</>;
+  const terms = caseNewsTerms(r.analysis.pathogens.map(p => p.name), title);
+  return <>
+    {cases.length ? groups.map(([key, label]) => { const list = cases.filter(c => (c.period === key) || (key === 'previous' && c.period !== 'current')); return list.length ? <section key={key}><h3 className="pub-h">{label}</h3><ol className="pub-timeline">{list.map((c, i) => <li key={i}><time>{stated(c.year) ?? 'Year not stated'}</time><div><h4>{stated(c.location) ?? 'Location not stated'}{stated(c.count) ? ` · ${c.count}` : ''}</h4><p>{c.what_happened}</p>{stated(c.response) && <p><strong>Response / solution:</strong> {c.response}</p>}<Cite block={c.block} quote={c.quote} /></div></li>)}</ol></section> : null; }) : <Empty>This publication does not report specific cases, outbreaks or incidents.</Empty>}
+    <CaseNews terms={terms} />
+  </>;
+}
+
+function CaseNews({ terms }: { terms: string[] }) {
+  const run = useServerFn(getCaseNews);
+  const q = useQuery({ queryKey: ['case-news', terms], queryFn: () => run({ data: { terms } }), enabled: terms.length > 0, staleTime: 30 * 60_000, retry: false });
+  return <section aria-label="Outbreak news reports">
+    <h3 className="pub-h">Outbreak news reports</h3>
+    {!terms.length ? <Empty>No disease or pathogen in this publication to match with outbreak reports.</Empty>
+      : q.isPending ? <p role="status" className="je-loading"><Loader2 className="animate-spin" />Finding official outbreak reports…</p>
+      : !q.data?.length ? <Empty>No official outbreak reports matched this publication.</Empty>
+      : <ol className="pub-timeline">{q.data.map(n => <li key={n.url}><time>{n.date ? new Date(n.date).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : 'Date not stated'}</time><div><h4>{n.title}</h4>{n.summary && <p>{n.summary.length > 900 ? `${n.summary.slice(0, 900)}…` : n.summary}</p>}{n.response && <p><strong>Response / solution:</strong> {n.response.length > 600 ? `${n.response.slice(0, 600)}…` : n.response}</p>}<a href={n.url} target="_blank" rel="noreferrer">Read the full report · {n.source}</a></div></li>)}</ol>}
+  </section>;
 }
 export function MolecularPanel({ r }: { r: AnalysisResult & { analysis: NonNullable<AnalysisResult['analysis']> } }) {
   const m = r.analysis.molecular;

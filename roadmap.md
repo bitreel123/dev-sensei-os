@@ -84,3 +84,9 @@
 - [x] Cases: add linked official outbreak news reports (WHO).
 - [ ] Body anatomy: separated body regions and generated educational clinical-imaging illustrations.
 - [ ] Search: Google/Bing-style topic report built from many sources (incl. Wikipedia) with feature image and training report.
+
+## Codegeist: Jeradin for Atlassian (one step at a time)
+- [x] 1. Jira issue panel showing open-access evidence for each task (installed on the KAN site, development version).
+- [ ] 2. Confluence research dossier macro.
+- [ ] 3. Rovo agent research action.
+- [ ] 4. Production deploy, Devpost write-up and demo video script.

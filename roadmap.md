@@ -87,6 +87,6 @@
 
 ## Codegeist: Jeradin for Atlassian (one step at a time)
 - [x] 1. Jira issue panel showing open-access evidence for each task (installed on the KAN site, development version).
-- [ ] 2. Confluence research dossier macro.
+- [x] 2. Confluence research dossier macro (installed, development version).
 - [ ] 3. Rovo agent research action.
 - [ ] 4. Production deploy, Devpost write-up and demo video script.

@@ -7,9 +7,18 @@ resolver.define('getEvidence', async ({ context }) => {
   const key = context.extension.issue.key;
   const res = await api.asApp().requestJira(route`/rest/api/3/issue/${key}?fields=summary`);
   if (!res.ok) return { error: `Could not read issue (${res.status})` };
-  const summary = (await res.json()).fields?.summary || '';
+  return searchPapers((await res.json()).fields?.summary || '');
+});
+
+resolver.define('searchTopic', async ({ payload }) => {
+  const topic = String(payload?.topic || '').trim().slice(0, 200);
+  if (!topic) return { error: 'Type a health topic first.' };
+  return searchPapers(topic, 8);
+});
+
+async function searchPapers(summary, size = 5) {
   const q = `(${summary}) AND OPEN_ACCESS:y`;
-  const url = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=5&resultType=core&query=${encodeURIComponent(q)}`;
+  const url = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=${size}&resultType=core&query=${encodeURIComponent(q)}`;
   const pmc = await api.fetch(url);
   if (!pmc.ok) return { summary, error: `Research search failed (${pmc.status})` };
   const data = await pmc.json();
@@ -25,6 +34,6 @@ resolver.define('getEvidence', async ({ context }) => {
     };
   });
   return { summary, papers };
-});
+}
 
 export const handler = resolver.getDefinitions();

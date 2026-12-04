@@ -88,5 +88,6 @@
 ## Codegeist: Jeradin for Atlassian (one step at a time)
 - [x] 1. Jira issue panel showing open-access evidence for each task (installed on the KAN site, development version).
 - [x] 2. Confluence research dossier macro (installed, development version).
-- [ ] 3. Rovo agent research action.
+- [x] 3. Rovo agent research action: implemented, six tests passed, live evidence retrieval checked, development deployment and both installations confirmed up-to-date.
+- [ ] 3a. Confirm a cited answer in the Rovo chat on the user's site (requires the user's Atlassian login and Rovo availability).
 - [ ] 4. Production deploy, Devpost write-up and demo video script.

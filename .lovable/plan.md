@@ -1,41 +1,55 @@
-## What's actually broken
+# Jeradin: next complex builds
 
-**1. Screen Intelligence isn't decrementing credits.**
-Checked the ledger for adewaleayomide619@gmail.com: last row is a `knowledge` charge on 2026-07-25 (balance 1980). Across the entire `credit_usage` table there are **zero rows** with mode `screen` or `screen_deep` — the screen path has never billed anyone. Two concrete causes:
+## What I confirmed in the project today
+- The database has no table that stores finished publication analyses, so the same paper is analysed again by Gemini each time it is opened. That is the main cause of slow research pages.
+- There is no "Add to Dataset" button and no saved-paper basket yet.
+- The `/assistant` chat answers through `askResearchAssistant`: it searches Europe PMC abstracts, then Gemini answers using only those numbered sources. Chats are not saved and nothing is stored for reuse.
+- The older intelligence chat at `/chat?view=assistant` was not changed.
+- The Atlassian app (Jira panel, Confluence block, Rovo agent) is built and deployed. You have not tested it yet, so it stays "unverified" until you do.
 
-- `src/routes/api/public/extension/analyze.ts` (used by the Chrome extension popup path) calls `runFastScreenIntel` and returns the result **without ever calling `chargeAndRemember`**. Confirmed by reading the file.
-- The dashboard path (`analyzeScreenAndSuggestFix` in `src/lib/screen-intel.functions.ts`) does call `chargeAndRemember`, but a failure inside `chargeAndRemember` (e.g. RPC error, dynamic import throw) is only `console.warn`ed inside `rememberIntel` — while a throw from `chargeCredits` would abort the whole handler. Given the user still saw a completed result but no charge landed, this suggests the fast dashboard path in `screen-intel.functions.ts` isn't the one being hit at all in current sessions — the streaming route + extension route are. Streaming path (`screen.stream.ts`) does bill, but if the client never renders through it (e.g. dashboard falls back to the non-streaming `runAnalyze`), we still get no row. Need to unify.
+## What I did to the Jeradin chatbot (plain words)
+- `/assistant` used to be a screen only. Now every question searches real open-access papers first and answers with numbered references and links.
+- Editing a question re-runs it. Answers are limited to the papers found, with a "Gaps in the evidence" section.
+- It does not save chats or answers, and it does not write papers or datasets yet.
 
-**2. "Deep dive" button missing from the overlay in the screenshot.**
-`screen-intel-overlay.tsx` only renders the Deep dive pill when `screenshotBase64 && !didDeepDive`. When the overlay is opened from a **restored history entry** (sidebar click), `chat.tsx` sets `analysisResult` but doesn't repopulate `lastScreenshotBase64` — so the button is hidden. Screenshot confirms this (user opened a saved "Screen recording" entry).
+## Recommended build order (one task per turn)
+1. Saved-results database (foundation, everything else depends on it)
+   - New tables for publications, analyses, assistant answers and dataset baskets.
+   - Before calling Gemini, check the database. If the same paper or question exists, show the stored result at once.
+   - Pages show the paper text first, and analysis fills in afterwards.
+2. Add to Dataset basket and clean export on `/datasets`
+   - Button on publication pages, a basket, then one combined JSONL/CSV file with quotes, source link, licence and date.
+   - This is the product people can buy, so it comes before the writing tool.
+3. Anatomy and molecules that match each paper
+   - Map organs, tissues, cells, genes and proteins in a paper to standard identifiers (Uberon, MeSH, UniProt, ClinVar, AlphaFold DB).
+   - Highlight only organs the paper states, each with its quote. Show different illustrations by type: organ, cell, pathway, 3D protein structure.
+   - Illustrations stay educational and never imply a diagnosis.
+4. Research Writing Studio (end to end)
+   - Steps: topic, found papers, outline, draft with numbered citations, reference list, export.
+   - Every claim links to a stored source. Finished drafts and their sources are saved for reuse.
+   - Each finished project can add its records to the dataset page.
+5. Atlassian finish (you test, then production install link, video script, Devpost text) fits between steps when you are ready.
 
-**3. Chrome Web Store timing (question, no code):**
-Cross-tab overlay (Gmail, VS Code, any site) is only possible via the installed extension — browsers block one site from injecting UI into another. Google review is typically **1–3 business days** for first submission, occasionally up to 7 if `<all_urls>` + `scripting` get extra scrutiny. Post-approval updates usually clear within hours.
+## GitHub projects worth using (check each licence before use)
+- GROBID (kermitt2/grobid): turns PDFs into structured text, tables and references.
+- Docling (DS4SD/docling): reads PDFs and scans into clean structure.
+- scispaCy (allenai/scispacy): finds diseases, genes and chemicals in text.
+- PaperQA (Future-House/paper-qa): answers questions from papers with citations, useful as a design model.
+- pubmed_parser (titipata): reads PubMed and Europe PMC files.
+- Mol* and 3Dmol.js: 3D protein viewers for AlphaFold structures.
+- Z-Anatomy and BodyParts3D: open 3D anatomy models (licences need checking before use).
+- Public data sources, not repos: OpenAlex, Unpaywall, UniProt, ClinVar, gnomAD, AlphaFold DB, PhysioNet, TCIA. Some need access agreements.
 
-## Fix plan
+## Free AI tokens
+- I will not build a way to collect keys from "free token" lists on GitHub. Most of those keys are leaked or stolen, and using them can get the product blocked and expose you legally.
+- Legitimate options: Lovable AI (already available to this project), Google AI Studio free tier (already used), OpenRouter free models, Hugging Face free inference, Groq free tier, GitHub Models. All have limits, so the stored-results database in step 1 is also what saves AI cost.
 
-### A. Bill every screen intel path, once, and log failures loudly
+## Open question
+- "googledocker": I am not sure what you mean. If you mean Google Colab or Docker, the app itself cannot run Docker. Heavy tools such as GROBID would need a separate small server. Tell me which you meant before step 3 or 4.
 
-1. **`src/routes/api/public/extension/analyze.ts`** — add the same `assertCreditsAvailable` → `runFastScreenIntel` → `chargeAndRemember` sequence used by the streaming route. Use `INTEL_COST.screen` (2 credits). Return a 402 with a friendly message on insufficient balance.
-2. **`src/lib/intel-memory.server.ts`** — in `chargeCredits`, when `supabaseAdmin.rpc("deduct_credit", …)` returns an error OR `data` is null, `console.error` the full error and **throw** instead of silently returning `{ ok: false, balance: 0 }`. Today a null result is indistinguishable from "insufficient credits" — this silent path is why the screen charge could vanish without surfacing.
-3. **Dashboard path** — in `src/routes/chat.tsx` `analyzeImageBase64`, keep using `runAnalyze` (server fn), but after a successful run also re-fetch `use-user-data` credit balance so the sidebar "1980 credits" updates immediately instead of looking stuck. Currently the UI reads a stale cached balance.
-
-### B. Restore Deep dive on history-opened overlays
-
-In `src/routes/chat.tsx`, when a history entry with `mode: "screen"` is restored:
-- If `entry.payload.screenshotBase64` was persisted, hydrate `lastScreenshotBase64` from it.
-- Otherwise (older rows without the image) render the Deep dive button as **disabled** with a tooltip: *"Re-record to enable deep dive"* — better than hiding it entirely.
-
-Also add `screenshotBase64` to the history payload when saving new screen analyses (currently we save `{ analysis, fix, messages }` but drop the image). Keep the image under a size cap (~800KB base64, downscaled) to avoid bloating localStorage.
-
-### C. Verify
-
-- Run one Screen Intelligence in the dashboard → check `SELECT * FROM credit_usage WHERE mode='screen' ORDER BY created_at DESC LIMIT 1;` returns a fresh row, and sidebar shows 1978.
-- Reload a saved "Screen recording" history entry → Deep dive button visible; clicking it streams the deep report into the same overlay.
-- Trigger the public extension endpoint with a valid `jex_` token → 200 with result + one new `credit_usage` row.
-
-## Not doing this turn
-
-- Publishing to Chrome Web Store (needs your Google dev account + $5 fee).
-- Changing extension packaging or model routing.
-- Any UI restructure outside the overlay/deep-dive fix.
+## Technical details
+- New public tables with RLS: `publications` (source id, title, licence, text hash), `publication_analyses` (publication id, tab, JSON, generated_at), `assistant_answers` (normalised question hash, answer, sources), `dataset_baskets` and `dataset_basket_items` (user id plain UUID). Public read for cached analyses of open papers; writes only through server functions.
+- Cache key: source id plus prompt version, so a prompt change re-generates once.
+- Keep the quote check (`groundAnalysis`), training-suitability gate and the hidden engine name unchanged.
+- Anatomy mapping stays deterministic and citation-backed; Gemini may suggest terms, but only quoted ones are kept.
+- Tests: cache hit and miss, basket export format, ontology mapping quote check.

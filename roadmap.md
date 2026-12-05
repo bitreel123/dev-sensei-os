@@ -80,7 +80,7 @@
 
 ## Publication pages (Nov 30 request)
 - [x] Hide AI provider names; in-depth grounded overview; centered reader; publication details on overview; training suitability gate, charts and data test.
-- [ ] Save each publication's analysis so it runs once (currently re-runs per visit).
+- [x] Save each publication's analysis so it runs once.
 - [x] Cases: add linked official outbreak news reports (WHO).
 - [ ] Body anatomy: separated body regions and generated educational clinical-imaging illustrations.
 - [ ] Search: Google/Bing-style topic report built from many sources (incl. Wikipedia) with feature image and training report.

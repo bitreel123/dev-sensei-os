@@ -77,7 +77,7 @@ export async function rememberIntel(
     mode,
     title: entry.title.slice(0, 240),
     summary: entry.summary ?? null,
-    payload: (entry.payload ?? {}) as JsonValue,
+    payload: (entry.payload ?? {}) as NonNullable<JsonValue>,
     tags: entry.tags ?? [],
     ...(entry.sessionId ? { id: entry.sessionId } : {}),
   };

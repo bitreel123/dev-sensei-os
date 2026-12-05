@@ -38,3 +38,4 @@ Publication Cases append official WHO Disease Outbreak News reports matched from
 Pricing, login, signup, account and password pages use semantic background/foreground tokens instead of hardcoded black/white so they follow the white site theme.
 Keep the Atlassian Forge app self-contained in atlassian-forge/ (own package.json, excluded from the web app build); deploy with forge CLI using FORGE_EMAIL plus the ATLASSIAN_API_TOKEN secret so no browser login is needed.
 Keep the Forge Rovo agent read-only with a separately exported action and dependency-injected Europe PMC retrieval; only returned abstract excerpts support citations, so research assistance never implies clinical verification or changes Jira/Confluence content.
+Cache successful publication analyses in publication_analyses (service-role only, keyed by evidence id) and serve them before calling the engine, so each paper is analysed once; failed analyses are never cached.

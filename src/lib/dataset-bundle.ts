@@ -4,15 +4,16 @@ import { ENGINE_NAME, isTrainingSuitable, LIST_KEYS, type AnalysisResult } from 
 import { validateTrainingRecords, type TrainingRecord } from './training-validation';
 
 export type BundlePaper = { entry: EvidenceEntry; content: ArticleContent | null; result: AnalysisResult | null };
-export function paperTrainingRecords({ entry, content, result }: BundlePaper): TrainingRecord[] {
+export type DatasetRecord = { task: string; quote: string; block: number; evidence_passage: string; fields: Record<string, string | number>; provenance: Record<string, string | null> };
+export function paperTrainingRecords({ entry, content, result }: BundlePaper): DatasetRecord[] {
   if (!content?.complete || !reusableLicense(`${content.license ?? ''} ${content.licenseUrl ?? ''}`) || !result?.analysis || result.error || !isTrainingSuitable(result.analysis)) return [];
   const provenance = { publication_id: entry.id, title: entry.title, authors: entry.authors, doi: entry.doi, pmcid: entry.pmcid ?? null, source: entry.source, source_url: entry.source_url, published_at: entry.published_at, license: content.license, license_url: content.licenseUrl, extracted_by: ENGINE_NAME, extracted_at: result.generated_at, review_status: 'unreviewed', training_rights: 'unassessed', schema_version: '1.0' };
-  const records: TrainingRecord[] = LIST_KEYS.flatMap(key => result.analysis?.[key].flatMap(item => {
+  const records: DatasetRecord[] = LIST_KEYS.flatMap(key => result.analysis?.[key].flatMap(item => {
     const passage = result.passages[item.block] ?? '';
     // The export requires a literal quote, not merely punctuation-insensitive matching.
     if (item.quote.length < 12 || !passage.includes(item.quote)) return [];
-    const fields = Object.fromEntries(Object.entries(item).filter(([, v]) => typeof v !== 'string' || v.trim()));
-    return [{ ...fields, task: key, quote: item.quote, block: item.block, evidence_passage: passage, provenance }];
+    const fields: Record<string, string | number> = Object.fromEntries(Object.entries(item).filter(([name, v]) => name !== 'quote' && name !== 'block' && (typeof v !== 'string' || v.trim())));
+    return [{ fields, task: key, quote: item.quote, block: item.block, evidence_passage: passage, provenance }];
   }) ?? []);
   const failures = new Set(validateTrainingRecords(records).failures.map(f => f.index));
   return records.filter((_, index) => !failures.has(index));

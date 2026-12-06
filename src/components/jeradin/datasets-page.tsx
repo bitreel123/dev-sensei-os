@@ -8,6 +8,7 @@ import { downloadEvidence } from '@/lib/evidence-download';
 import { BingSearch } from './bing-search';
 import { topicPhoto } from './evidence-visual';
 import searchWallpaper from '@/assets/question-silhouette-landscape.jpg.asset.json';
+import { DatasetBasket } from './dataset-basket';
 
 export function DatasetsPage() {
   const { data } = useSuspenseQuery(datasetRecordsQuery());
@@ -19,6 +20,7 @@ export function DatasetsPage() {
   const toggle = (id: string) => setSelected(s => s.includes(id) ? s.filter(v => v !== id) : [...s, id]);
   return <>
     <BingSearch value={query} onChange={setQuery} onSearch={setQuery} placeholder="Search datasets: topics, organs, reports" label="Search datasets" image={searchWallpaper.url} />
+    <DatasetBasket />
     <div className="flex flex-wrap gap-2" role="group" aria-label="Evidence collections">{[['', 'All records'], ['news', 'Outbreak reports'], ['research', 'Studies']].map(([value, label]) => <Button key={value} variant={kind === value ? 'default' : 'outline'} aria-pressed={kind === value} onClick={() => setKind(value ?? '')}>{label}</Button>)}</div>
     <div className="jd-catalog-meta"><span>{visible.length} matching records · {exportRecords.length} selected</span><Button variant="ghost" size="sm" disabled={!visible.length} onClick={() => setSelected(exportRecords.length === visible.length ? [] : visible.map(r => r.id))}>{exportRecords.length === visible.length && visible.length ? 'Clear selection' : 'Select matching records'}</Button></div>
     {data.unavailable && <p role="alert">The evidence collection could not be loaded. Please try again later.</p>}

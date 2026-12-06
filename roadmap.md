@@ -71,6 +71,7 @@
 - [x] Verify desktop/mobile search, pathogen, dataset and assistant interactions.
 
 ## Next: usable structured intelligence
+- [ ] Saved-paper basket: Add to Dataset, account-private storage, combined quote-checked JSONL/CSV export and live verification.
 - [ ] Gemini schema extraction (pathogen, cases, organs, mechanisms, treatments) on each ingested report
 - [ ] Saved searches, collections and account-saved work
 - [ ] Cross-report comparison table per pathogen/topic

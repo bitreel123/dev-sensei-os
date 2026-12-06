@@ -1,0 +1,38 @@
+import type { EvidenceEntry } from './health-evidence';
+import { reusableLicense, type ArticleContent } from './health-article';
+import { ENGINE_NAME, isTrainingSuitable, LIST_KEYS, type AnalysisResult } from './publication-analysis';
+import { validateTrainingRecords, type TrainingRecord } from './training-validation';
+
+export type BundlePaper = { entry: EvidenceEntry; content: ArticleContent | null; result: AnalysisResult | null };
+export function paperTrainingRecords({ entry, content, result }: BundlePaper): TrainingRecord[] {
+  if (!content?.complete || !reusableLicense(`${content.license ?? ''} ${content.licenseUrl ?? ''}`) || !result?.analysis || result.error || !isTrainingSuitable(result.analysis)) return [];
+  const provenance = { publication_id: entry.id, title: entry.title, authors: entry.authors, doi: entry.doi, pmcid: entry.pmcid ?? null, source: entry.source, source_url: entry.source_url, published_at: entry.published_at, license: content.license, license_url: content.licenseUrl, extracted_by: ENGINE_NAME, extracted_at: result.generated_at, review_status: 'unreviewed', training_rights: 'unassessed', schema_version: '1.0' };
+  const records: TrainingRecord[] = LIST_KEYS.flatMap(key => result.analysis?.[key].flatMap(item => {
+    const passage = result.passages[item.block] ?? '';
+    // The export requires a literal quote, not merely punctuation-insensitive matching.
+    if (item.quote.length < 12 || !passage.includes(item.quote)) return [];
+    const fields = Object.fromEntries(Object.entries(item).filter(([, v]) => typeof v !== 'string' || v.trim()));
+    return [{ ...fields, task: key, quote: item.quote, block: item.block, evidence_passage: passage, provenance }];
+  }) ?? []);
+  const failures = new Set(validateTrainingRecords(records).failures.map(f => f.index));
+  return records.filter((_, index) => !failures.has(index));
+}
+export function buildDatasetBundle(papers: BundlePaper[]) {
+  const unique = [...new Map(papers.map(p => [p.entry.id, p])).values()];
+  const skipped: { id: string; title: string; reason: string }[] = [];
+  const records = unique.flatMap(paper => {
+    const rows = paperTrainingRecords(paper);
+    if (!rows.length) skipped.push({ id: paper.entry.id, title: paper.entry.title, reason: !paper.result?.analysis ? 'Open the publication to complete its analysis.' : 'No eligible, quote-checked records with permitted reuse terms.' });
+    return rows;
+  });
+  return { records, skipped, paperCount: unique.length - skipped.length };
+}
+const csvCell = (value: unknown) => {
+  const text = typeof value === 'object' ? JSON.stringify(value) : String(value ?? '');
+  return `"${(/^[\s]*[=+\-@]/.test(text) ? `'${text}` : text).replace(/"/g, '""')}"`;
+};
+export function serializeDatasetBundle(records: TrainingRecord[], format: 'jsonl' | 'csv'): string {
+  if (format === 'jsonl') return records.map(record => JSON.stringify(record)).join('\n');
+  const columns = [...new Set(records.flatMap(record => Object.keys(record)))];
+  return [columns.map(csvCell).join(','), ...records.map(record => columns.map(key => csvCell(record[key])).join(','))].join('\r\n');
+}

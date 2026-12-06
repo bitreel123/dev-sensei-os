@@ -12,6 +12,7 @@ import { fullTextQuery } from '@/lib/health-evidence.queries';
 import type { EvidenceEntry } from '@/lib/health-evidence';
 import type { ArticleBlock } from '@/lib/health-article';
 import { AnalysisGate, AnalysisSources, BiotechPanel, BodyAnatomyPanel, CasesPanel, DossierPanel, DrugsPanel, MolecularPanel, OverviewReport, TrainingPanel, usePublicationAnalysis } from './publication-tabs';
+import { AddToDataset } from './add-to-dataset';
 
 const tabs = [['overview', 'Overview'], ['anatomy', 'Body anatomy'], ['cases', 'Cases'], ['molecular', 'Molecular lab'], ['biotech', 'Biotech sciences'], ['drugs', 'Drug development'], ['data', 'Data & figures'], ['training', 'AI training data'], ['dossier', 'PDF report'], ['details', 'Publication details']] as const;
 export type Tab = typeof tabs[number][0];
@@ -40,7 +41,7 @@ export function EvidenceArticlePage({ entry, initialTab }: { entry: EvidenceEntr
     try { if (navigator.share) await navigator.share({ title: entry.title, url: location.href }); else { await navigator.clipboard.writeText(location.href); setShareNotice('Link copied'); } } catch { setShareNotice('Unable to share this link.'); }
   };
   return <article className="jd-article je-reader">
-    <div className="jd-article-bar"><Link to="/app" className="jd-back"><ArrowLeft />Search Explorer</Link><div><Button variant="ghost" size="sm" onClick={() => void share()}><Share2 />Share</Button>{shareNotice && <small role="status">{shareNotice}</small>}</div></div>
+    <div className="jd-article-bar flex-wrap gap-3"><Link to="/app" className="jd-back"><ArrowLeft />Search Explorer</Link><div className="flex flex-wrap items-center gap-2"><AddToDataset entry={entry} /><Button variant="ghost" size="sm" onClick={() => void share()}><Share2 />Share</Button>{shareNotice && <small role="status">{shareNotice}</small>}</div></div>
     <header className="je-reader-heading"><small>{entry.kind === 'news' ? 'Health news' : 'Biomedical research'}</small><h1>{entry.title}</h1><div className="je-reader-byline"><time>{evidenceDate(entry.published_at)}</time><span>{entry.authors || entry.source}</span></div></header>
     <EvidenceVisual entry={entry} image={firstFigure?.type === 'figure' ? firstFigure.image : entry.featured_image} className="je-reader-cover" />
     <nav className="jd-article-tabs" role="tablist" aria-label="Report sections">{tabs.map(([id, label]) => <Button variant="ghost" key={id} id={`article-tab-${id}`} role="tab" aria-selected={tab === id} aria-controls="article-panel" className={tab === id ? 'is-active' : ''} onClick={() => setTab(id)}>{label}</Button>)}</nav>

@@ -407,6 +407,34 @@ export type Database = {
         }
         Relationships: []
       }
+      dataset_papers: {
+        Row: {
+          doi: string | null
+          evidence_id: string
+          saved_at: string
+          source: string
+          title: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          doi?: string | null
+          evidence_id: string
+          saved_at?: string
+          source?: string
+          title: string
+          user_id: string
+        }
+        Update: {
+          doi?: string | null
+          evidence_id?: string
+          saved_at?: string
+          source?: string
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       email_send_log: {
         Row: {
           created_at: string

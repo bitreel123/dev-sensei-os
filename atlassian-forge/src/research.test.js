@@ -38,6 +38,18 @@ describe('Rovo research retrieval', () => {
       query = new URL(url).searchParams.get('query') || '';
       return { ok: true, json: async () => ({}) };
     });
-    expect(query).toBe('("cancer" AND "OR" AND "OPEN" AND "ACCESS" AND "n") AND OPEN_ACCESS:y');
+    expect(query).toBe('(TITLE:"cancer" AND TITLE:"OPEN" AND TITLE:"ACCESS" AND TITLE:"n") AND OPEN_ACCESS:y');
+  });
+});
+describe('Jira topic cleaning and brief', () => {
+  const { cleanTopic, buildBrief } = require('./research.js');
+  test('strips issue keys, brackets and fixes common typos', () => {
+    expect(cleanTopic('KAN-1 Tuberclosis drug resistance (or Gliblastoma)')).toEqual(['tuberculosis', 'drug', 'resistance']);
+  });
+  test('brief lines are exact quotes of the returned papers', async () => {
+    const result = await retrieveResearch({ topic: 'tuberculosis' }, async () => ({ ok: true, json: async () => ({ resultList: { result: [paper] } }) }));
+    expect(result.brief.keyFindings[0].text).toBe(result.papers[0].quote);
+    expect(result.papers[0].abstract).toContain(result.papers[0].quote);
+    expect(buildBrief([])).toBeNull();
   });
 });

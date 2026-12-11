@@ -35,11 +35,12 @@ Rules:
 - cases: period is previous|current. Outbreaks, case series, case counts, incidents with year and location.
 - molecular: category is assay|biomarker|gene|protein|variant|measurement; value includes units as written.
 - biotech: platforms, sequencing, vaccines technology, diagnostics, models used.
-- drugs: every drug, vaccine, antibody or intervention; stage = trial phase or use status as stated; comparator = what it was compared with.
+- drugs: only therapeutic agents given to patients or study subjects (small-molecule drugs, biologics, vaccines, antibodies, gene or cell therapies); stage = trial phase or use status as stated; comparator = what it was compared with. NEVER list teaching methods, curricula, simulations, lectures, training programmes, software, surveys, policies or care-delivery/management changes as drugs, even when the publication is about pharmacology or medicine.
+- Educational and non-clinical outcomes (exam or test scores, knowledge retention, learner confidence, satisfaction, attendance, workflow metrics) are NOT treatment efficacy: never describe them as efficacy, clinical benefit or a trial_result about a drug, and never write triples linking them to efficacy, treatment or patient outcomes.
 - triples: subject-relation-object facts suitable for AI training (e.g. "remdesivir" "reduced" "time to recovery"); evidence_type is one of observation|trial_result|association|recommendation|definition.
 - findings: the key findings of the publication, 3-8 items. headline: one neutral sentence summarising the publication.
 - overview: an in-depth report of the publication written as 6-10 sections (e.g. Background, What was studied, Methods, Main results, Body and disease impact, Interventions, Limitations, Implications). Each "text" is 90-160 words of plain explanatory prose using ONLY facts stated in the passages; the whole overview must total at least 600 words when the passages contain enough material, otherwise as long as the material honestly allows. Each section carries one supporting verbatim quote.
-- training_suitable: "yes" only if the publication contains concrete empirical, clinical or mechanistic facts that yield reliable training records; "no" for opinion, editorials, announcements, very short notices or text with too few verifiable facts. training_reason: one sentence explaining the decision.
+- training_suitable: "yes" only if the publication contains concrete empirical, clinical or mechanistic facts that yield reliable training records; "no" for medical-education, teaching, curriculum or survey-of-learners studies, opinion, editorials, announcements, very short notices or text with too few verifiable facts. training_reason: one sentence explaining the decision.
 Return empty arrays where nothing applies.`;
 
 export async function analyzePublication(entry: EvidenceEntry, content: ArticleContent | null): Promise<AnalysisResult> {

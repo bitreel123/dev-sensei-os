@@ -7,6 +7,7 @@ import { articleSchema, parseArticleDocument, parseResearchArticle } from './hea
 import type { ArticleContent } from './health-article';
 import { intelligenceRecord, extractIntelligence } from './evidence-intelligence';
 import { canSignArticleMedia } from './article-media-access';
+import { referenceQuery, type PublicationRef } from './publication-lookup';
 
 const listingColumns = 'id,kind,title,summary,source,source_url,published_at,authors,doi,fetched_at,pmcid,content_access,featured_image,article_content';
 
@@ -114,6 +115,12 @@ export async function loadEvidence(id: string): Promise<EvidenceEntry | null> {
   const params = new URLSearchParams({ query: `EXT_ID:${match[2]} AND SRC:${match[1]}`, format: 'json', resultType: 'core', pageSize: '1' });
   const response = researchResponse.parse(await (await providerFetch(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?${params}`)).json());
   return normalizeResearch(response.resultList.result[0], new Date().toISOString());
+}
+// Direct lookup by identifier: read-only, returns the catalogue id of the matching publication record.
+export async function resolvePublication(ref: PublicationRef): Promise<string | null> {
+  const params = new URLSearchParams({ query: referenceQuery(ref), format: 'json', resultType: 'core', pageSize: '1' });
+  const response = researchResponse.parse(await (await providerFetch(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?${params}`)).json());
+  return normalizeResearch(response.resultList.result[0], new Date().toISOString())?.id ?? null;
 }
 // Called only after managed callback authentication; never from a public read.
 export async function ingestHealthSources() {

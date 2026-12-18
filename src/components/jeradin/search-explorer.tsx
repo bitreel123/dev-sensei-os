@@ -1,10 +1,12 @@
 import { useState } from 'react';
-import { Link } from '@tanstack/react-router';
+import { Link, useNavigate } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
 import { useInfiniteQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { ArrowUpRight, ArrowRight, FileText, Loader2, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { explorerQuery } from '@/lib/health-evidence.queries';
-import { getExplorer } from '@/lib/health-evidence.functions';
+import { findPublication, getExplorer } from '@/lib/health-evidence.functions';
+import { parsePublicationReference } from '@/lib/publication-lookup';
 import type { EvidenceEntry } from '@/lib/health-evidence';
 import { EvidenceVisual, evidenceTopic } from './evidence-visual';
 import { EvidenceFeatured } from './evidence-featured';
@@ -38,10 +40,29 @@ export function SearchExplorer() {
   const news = first?.news ?? [];
   const research = [...new Map((results.data?.pages.flatMap(p => p.research.entries) ?? []).map(e => [e.id, e])).values()];
   const featured = [...initial.news, ...initial.research.entries].sort((a, b) => Number(b.content_access === 'complete') - Number(a.content_access === 'complete') || (b.published_at ?? '').localeCompare(a.published_at ?? '')).slice(0, 5);
-  const submit = (v = input) => { setQuery(v.trim()); setNewsLimit(15); if (v.trim() === query) void results.refetch(); };
+  const navigate = useNavigate();
+  const lookup = useServerFn(findPublication);
+  const [finding, setFinding] = useState(false);
+  const [lookupNotice, setLookupNotice] = useState('');
+  // A pasted PMID, DOI or PubMed link opens that publication directly instead of running a topic search.
+  const openReference = async (reference: string) => {
+    setFinding(true); setLookupNotice('');
+    try {
+      const found = await lookup({ data: { reference } });
+      if (found.id) await navigate({ to: '/evidence/$id', params: { id: found.id } });
+      else setLookupNotice(found.unavailable ? 'The publication source could not be reached. Please try again.' : 'No publication was found for that PMID, DOI or link. Check it and try again.');
+    } catch { setLookupNotice('The publication could not be opened. Please try again.'); }
+    finally { setFinding(false); }
+  };
+  const submit = (v = input) => {
+    if (parsePublicationReference(v)) { void openReference(v.trim()); return; }
+    setLookupNotice(''); setQuery(v.trim()); setNewsLimit(15); if (v.trim() === query) void results.refetch();
+  };
   const posts = [...news.slice(0, newsLimit), ...research];
   return <div className="je-explorer je-editorial">
-    <BingSearch value={input} onChange={setInput} onSearch={submit} loading={results.isFetching} image={searchWallpaper.url} />
+    <BingSearch value={input} onChange={setInput} onSearch={submit} loading={results.isFetching || finding} image={searchWallpaper.url} placeholder="Search topics or paste a PMID / DOI" label="Search health topics, or paste a PMID, DOI or PubMed link" />
+    {finding && <p role="status" className="je-status"><Loader2 className="animate-spin" /> Opening that publication…</p>}
+    {lookupNotice && <p role="alert" className="je-status">{lookupNotice}</p>}
     {!query && <EvidenceFeatured entries={featured} />}
     {results.isPending && <p role="status" className="je-status"><Loader2 className="animate-spin" /> Searching…</p>}
     {results.isError && <p role="alert" className="je-status">Results could not be loaded. Try refreshing.</p>}

@@ -11,6 +11,8 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
+    "test": "bun test src atlassian-forge",
+    "benchmark:pilot": "bun benchmarks/pilot-j01-j10/run.ts",
     "electron:dev": "JERADIN_DEV_URL=http://localhost:8080 electron ./electron/main.cjs",
     "electron:package": "vite build && electron-packager . Jeradin --overwrite --out=electron-release --ignore='^/src' --ignore='^/public' --ignore='^/electron-release'"
   },

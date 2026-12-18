@@ -1,4 +1,4 @@
-import { ENGINE_NAME, groundAnalysis, publicationPassages, type AnalysisResult, type PublicationAnalysis } from './publication-analysis';
+import { ENGINE_NAME, applyScopeGuard, groundAnalysis, publicationPassages, type AnalysisResult, type PublicationAnalysis } from './publication-analysis';
 import type { EvidenceEntry } from './health-evidence';
 import type { ArticleContent } from './health-article';
 
@@ -65,7 +65,7 @@ export async function analyzePublication(entry: EvidenceEntry, content: ArticleC
       const text = json.candidates?.[0]?.content?.parts?.map(p => p.text ?? '').join('') ?? '';
       const raw = JSON.parse(text) as PublicationAnalysis;
       const { analysis, discarded } = groundAnalysis(raw, passages);
-      return { analysis, model: ENGINE_NAME, generated_at, discarded, passages, error: null };
+      return applyScopeGuard({ analysis, model: ENGINE_NAME, generated_at, discarded, passages, error: null });
     } catch (error) { console.error(`analysis model ${model} error`, error); }
   }
   return empty('The analysis could not be generated right now. Please try again.');

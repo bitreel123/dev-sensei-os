@@ -1,6 +1,7 @@
 import { createServerFn } from '@tanstack/react-start';
 import { z } from 'zod';
 import { explorerInput } from './health-evidence';
+import { parsePublicationReference } from './publication-lookup';
 
 export const getDatasetRecords = createServerFn({ method: 'GET' }).handler(async () => {
   const { loadDatasetRecords } = await import('./health-evidence.server');
@@ -26,4 +27,14 @@ export const getFullText = createServerFn({ method: 'GET' })
   .handler(async ({ data }) => {
     const { loadFullText } = await import('./health-evidence.server');
     try { return await loadFullText(data.id); } catch (error) { console.error('Full text unavailable', error); return null; }
+  });
+
+export const findPublication = createServerFn({ method: 'GET' })
+  .inputValidator(z.object({ reference: z.string().trim().min(1).max(300) }))
+  .handler(async ({ data }) => {
+    const ref = parsePublicationReference(data.reference);
+    if (!ref) return { id: null, unavailable: false };
+    const { resolvePublication } = await import('./health-evidence.server');
+    try { return { id: await resolvePublication(ref), unavailable: false }; }
+    catch (error) { console.error('Publication lookup unavailable', error); return { id: null, unavailable: true }; }
   });

@@ -1,4 +1,4 @@
-import type { AnalysisResult } from './publication-analysis';
+import { applyScopeGuard, type AnalysisResult } from './publication-analysis';
 
 // Finished, quote-grounded analyses are stored once per publication so later visits skip regeneration.
 export async function readCachedAnalysis(id: string): Promise<AnalysisResult | null> {
@@ -6,7 +6,8 @@ export async function readCachedAnalysis(id: string): Promise<AnalysisResult | n
     const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
     const { data, error } = await supabaseAdmin.from('publication_analyses').select('result').eq('evidence_id', id).maybeSingle();
     if (error) console.error('analysis cache read failed', error.message);
-    return (data?.result as unknown as AnalysisResult) ?? null;
+    // Older saved analyses pass through the same clinical-scope guard as fresh ones.
+    return data?.result ? applyScopeGuard(data.result as unknown as AnalysisResult) : null;
   } catch (error) { console.error('analysis cache read failed', error); return null; }
 }
 

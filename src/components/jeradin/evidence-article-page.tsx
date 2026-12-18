@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowLeft, Info, Share2, Stethoscope, ChartNoAxesCombined, ArrowUpRight, Loader2, RefreshCw, ZoomIn } from 'lucide-react';
+import { ArrowLeft, CircleCheck, CircleSlash, Info, Share2, Stethoscope, ChartNoAxesCombined, ArrowUpRight, Loader2, RefreshCw, ZoomIn } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { DashboardAnatomy } from './dashboard-anatomy';
@@ -13,6 +13,7 @@ import type { EvidenceEntry } from '@/lib/health-evidence';
 import type { ArticleBlock } from '@/lib/health-article';
 import { AnalysisGate, AnalysisSources, BiotechPanel, BodyAnatomyPanel, CasesPanel, DossierPanel, DrugsPanel, MolecularPanel, OverviewReport, TrainingPanel, usePublicationAnalysis } from './publication-tabs';
 import { AddToDataset } from './add-to-dataset';
+import { trainingGate } from '@/lib/publication-analysis';
 
 const tabs = [['overview', 'Overview'], ['anatomy', 'Body anatomy'], ['cases', 'Cases'], ['molecular', 'Molecular lab'], ['biotech', 'Biotech sciences'], ['drugs', 'Drug development'], ['data', 'Data & figures'], ['training', 'AI training data'], ['dossier', 'PDF report'], ['details', 'Publication details']] as const;
 export type Tab = typeof tabs[number][0];
@@ -28,6 +29,7 @@ export function EvidenceArticlePage({ entry, initialTab }: { entry: EvidenceEntr
   const [tab, setTab] = useState<Tab>(isTab(initialTab) ? initialTab : 'overview');
   const analysis = usePublicationAnalysis(entry.id, AI_TABS.includes(tab));
   const [shareNotice, setShareNotice] = useState('');
+  const gate = analysis.data ? trainingGate(analysis.data) : null;
   const full = useQuery({ ...fullTextQuery(entry.id), ...(entry.article_content ? { initialData: entry.article_content } : {}) });
   const content = full.data;
   const mentions = content ? extractIntelligence(content) : [];
@@ -42,7 +44,7 @@ export function EvidenceArticlePage({ entry, initialTab }: { entry: EvidenceEntr
   };
   return <article className="jd-article je-reader">
     <div className="jd-article-bar flex-wrap gap-3"><Link to="/app" className="jd-back"><ArrowLeft />Search Explorer</Link><div className="flex flex-wrap items-center gap-2"><AddToDataset entry={entry} /><Button variant="ghost" size="sm" onClick={() => void share()}><Share2 />Share</Button>{shareNotice && <small role="status">{shareNotice}</small>}</div></div>
-    <header className="je-reader-heading"><small>{entry.kind === 'news' ? 'Health news' : 'Biomedical research'}</small><h1>{entry.title}</h1><div className="je-reader-byline"><time>{evidenceDate(entry.published_at)}</time><span>{entry.authors || entry.source}</span></div></header>
+    <header className="je-reader-heading"><small>{entry.kind === 'news' ? 'Health news' : 'Biomedical research'}</small><h1>{entry.title}</h1><div className="je-reader-byline"><time>{evidenceDate(entry.published_at)}</time><span>{entry.authors || entry.source}</span></div>{gate && <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-left text-xs text-muted-foreground" data-testid="training-gate"><span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 font-semibold ${gate.suitable ? 'border-foreground bg-foreground text-background' : 'border-border bg-background text-foreground'}`}>{gate.suitable ? <CircleCheck className="size-3.5" /> : <CircleSlash className="size-3.5" />}{gate.label}</span><span className="min-w-0">{gate.detail}</span></p>}</header>
     <EvidenceVisual entry={entry} image={firstFigure?.type === 'figure' ? firstFigure.image : entry.featured_image} className="je-reader-cover" />
     <nav className="jd-article-tabs" role="tablist" aria-label="Report sections">{tabs.map(([id, label]) => <Button variant="ghost" key={id} id={`article-tab-${id}`} role="tab" aria-selected={tab === id} aria-controls="article-panel" className={tab === id ? 'is-active' : ''} onClick={() => setTab(id)}>{label}</Button>)}</nav>
     <div className="jd-article-grid"><div className="jd-article-main" id="article-panel" role="tabpanel" aria-labelledby={`article-tab-${tab}`}>

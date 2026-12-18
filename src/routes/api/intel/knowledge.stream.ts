@@ -33,7 +33,7 @@ export const Route = createFileRoute("/api/intel/knowledge/stream")({
         const sessionId = typeof body.sessionId === "string" && /^[0-9a-f-]{36}$/i.test(body.sessionId) ? body.sessionId : undefined;
         if (question.length < 5) return new Response("Question must be at least 5 characters", { status: 400 });
 
-        const { assertCreditsAvailable, INTEL_COST, chargeAndRemember, recallIntel, memoryPromptSuffix } = await import(
+        const { assertCreditsAvailable, INTEL_COST, chargeCredits, rememberIntel, recallIntel, memoryPromptSuffix } = await import(
           "@/lib/intel-memory.server"
         );
         try {
@@ -43,6 +43,10 @@ export const Route = createFileRoute("/api/intel/knowledge/stream")({
         }
 
         const only = Array.isArray(body.only) && body.only.length > 0 ? new Set(body.only) : null;
+        const { createKnowledgeDeliveryGate } = await import('@/lib/knowledge-delivery.server');
+        const ensurePaid = createKnowledgeDeliveryGate(() =>
+          chargeCredits(userId, INTEL_COST.knowledge, 'knowledge', sessionId),
+        );
 
         return ndjsonStream(async (emit) => {
           const startedAt = Date.now();
@@ -146,6 +150,9 @@ export const Route = createFileRoute("/api/intel/knowledge/stream")({
                   results[section.key] = value;
                   data = { [section.key]: value };
                 }
+                // Share one atomic deduction across concurrent sections. A retry
+                // is a new billable request, never a client-controlled exemption.
+                await ensurePaid();
                 successCount += 1;
                 emit({ type: "section", id: section.id, label: section.label, data });
                 emit({ type: "stage", id: section.id, label: section.label, status: "done" });
@@ -157,10 +164,10 @@ export const Route = createFileRoute("/api/intel/knowledge/stream")({
             }),
           );
 
-          // Only charge when we actually delivered a useful answer.
-          if (successCount >= Math.max(1, Math.floor(sectionsToRun.length / 3)) && !only) {
+          // Payment already succeeded before any section was released.
+          if (successCount > 0) {
             try {
-              await chargeAndRemember(userId, "knowledge", INTEL_COST.knowledge, {
+              await rememberIntel(userId, "knowledge", {
                 sessionId,
                 title: `Knowledge · ${question.slice(0, 180)}`,
                 summary: typeof results.laymanSummary === "string" ? results.laymanSummary.slice(0, 800) : null,
@@ -176,8 +183,8 @@ export const Route = createFileRoute("/api/intel/knowledge/stream")({
               });
             } catch (e) {
               const message = e instanceof Error ? e.message : String(e);
-              console.error("[knowledge.stream] charge failed:", message);
-              emit({ type: "error", message: `Billing failed: ${message}` });
+              console.error("[knowledge.stream] saving report failed:", message);
+              emit({ type: "error", message: "Your report could not be saved. Please try again." });
             }
           }
 

@@ -1,5 +1,9 @@
 # Jeradin presentation
 
+## Selected security fixes
+- [x] Prevent selected-section knowledge requests from bypassing credit charges; verify payment before delivery (71 tests pass).
+- [ ] Protect new publication analyses and assistant answers from anonymous paid usage (waiting for approval to require sign-in).
+
 ## Full-content data intelligence
 - [x] Exclude teaser-only feeds and verify reusable complete articles before listing them.
 - [x] Add citation-backed structured mentions and article-specific anatomy.

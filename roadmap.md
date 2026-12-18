@@ -71,7 +71,10 @@
 - [x] Verify desktop/mobile search, pathogen, dataset and assistant interactions.
 
 ## Next: usable structured intelligence
-- [ ] Saved-paper basket: Add to Dataset, account-private storage, combined quote-checked JSONL/CSV export and live verification.
+- [x] Saved-paper basket: Add to Dataset, account-private storage, combined quote-checked JSONL/CSV export, verified live with a test account.
+- [x] Paste a PMID, PMCID, DOI or PubMed link in Search Explorer to open that publication directly.
+- [x] Training gate badge on every publication page (suitable / excluded with reason).
+- [x] Clinical-scope guard plus the J01–J10 blind-pilot benchmark in the automated tests (`bun run test`, live rerun `bun run benchmark:pilot`).
 - [ ] Gemini schema extraction (pathogen, cases, organs, mechanisms, treatments) on each ingested report
 - [ ] Saved searches, collections and account-saved work
 - [ ] Cross-report comparison table per pathogen/topic

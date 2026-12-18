@@ -1,0 +1,1318 @@
+{
+ "J01": {
+  "analysis": {
+   "headline": "Dapagliflozin significantly reduces the risk of kidney failure, cardiovascular events, and all-cause mortality in patients with chronic kidney disease regardless of diabetes status.",
+   "findings": [
+    {
+     "finding": "Dapagliflozin significantly reduced the risk of the primary composite outcome of sustained GFR decline of at least 50%, end-stage kidney disease, or renal/cardiovascular death compared to placebo.",
+     "quote": "Over a median of 2.4 years, a primary outcome event occurred in 197 of 2152 participants (9.2%) in the dapagliflozin group and 312 of 2152 participants (14.5%) in the placebo group (hazard ratio, 0.61; 95% confidence interval [CI], 0.51 to 0.72; P&lt;0.001",
+     "block": 2
+    },
+    {
+     "finding": "Treatment with dapagliflozin significantly decreased overall mortality compared to placebo (4.7% vs 6.8%).",
+     "quote": "Death occurred in 101 participants (4.7%) in the dapagliflozin group and 146 participants (6.8%) in the placebo group (hazard ratio, 0.69; 95% CI, 0.53 to 0.88; P&#x2009;=&#x2009;0.004).",
+     "block": 2
+    },
+    {
+     "finding": "The risk reduction provided by dapagliflozin was consistent among participants with and without type 2 diabetes.",
+     "quote": "The effects of dapagliflozin were similar in participants with type 2 diabetes and in those without type 2 diabetes.",
+     "block": 2
+    },
+    {
+     "finding": "The independent data monitoring committee advised stopping the trial early because of clear treatment efficacy.",
+     "quote": "The independent data monitoring committee recommended stopping the trial because of efficacy.",
+     "block": 2
+    }
+   ],
+   "anatomy": [
+    {
+     "structure": "Kidney",
+     "system": "Renal",
+     "level": "organ",
+     "role": "Organ affected by chronic kidney disease and primary renal outcome events.",
+     "effect": "Dapagliflozin treatment preserved kidney function and reduced the risk of sustained GFR decline, end-stage kidney disease, or renal death.",
+     "quote": "Patients with chronic kidney disease have a high risk of adverse kidney and cardiovascular outcomes.",
+     "block": 0
+    },
+    {
+     "structure": "Heart",
+     "system": "Cardiovascular",
+     "level": "organ",
+     "role": "Organ involved in cardiovascular death and heart failure endpoints.",
+     "effect": "Dapagliflozin reduced the composite outcome of death from cardiovascular causes or hospitalization for heart failure.",
+     "quote": "the hazard ratio for the composite of death from cardiovascular causes or hospitalization for heart failure was 0.71 (95% CI, 0.55 to 0.92; P&#x2009;=&#x2009;0.009).",
+     "block": 2
+    }
+   ],
+   "pathogens": [],
+   "mechanism": [],
+   "cases": [],
+   "molecular": [
+    {
+     "category": "measurement",
+     "name": "estimated glomerular filtration rate (GFR)",
+     "value": "25 to 75 ml per minute per 1.73 m2 of body-surface area",
+     "context": "Inclusion criteria range for trial participants",
+     "quote": "estimated glomerular filtration rate (GFR) of 25 to 75 ml per minute per 1.73 m2 of body-surface area",
+     "block": 1
+    },
+    {
+     "category": "measurement",
+     "name": "urinary albumin-to-creatinine ratio",
+     "value": "200 to 5000 (albumin in mg, creatinine in g)",
+     "context": "Inclusion criteria range for trial participants",
+     "quote": "urinary albumin-to-creatinine ratio (with albumin measured in milligrams and creatinine measured in grams) of 200 to 5000",
+     "block": 1
+    }
+   ],
+   "biotech": [],
+   "drugs": [
+    {
+     "name": "dapagliflozin",
+     "drug_class": "Not stated",
+     "mechanism": "Not stated",
+     "stage": "Randomized clinical trial (DAPA-CKD, NCT03036150)",
+     "outcome": "Significantly reduced primary composite renal/cardiovascular outcome (HR 0.61), renal composite outcome (HR 0.56), cardiovascular death/heart failure hospitalization (HR 0.71), and all-cause mortality (HR 0.69).",
+     "comparator": "placebo",
+     "adverse_effects": "The known safety profile of dapagliflozin was confirmed.",
+     "quote": "receive dapagliflozin (10 mg once daily) or placebo.",
+     "block": 1
+    }
+   ],
+   "triples": [
+    {
+     "subject": "dapagliflozin",
+     "relation": "reduced risk of",
+     "object": "primary composite outcome of GFR decline, end-stage kidney disease, or renal/cardiovascular death",
+     "evidence_type": "trial_result",
+     "quote": "a primary outcome event occurred in 197 of 2152 participants (9.2%) in the dapagliflozin group and 312 of 2152 participants (14.5%) in the placebo group (hazard ratio, 0.61; 95% confidence interval [CI], 0.51 to 0.72; P&lt;0.001",
+     "block": 2
+    },
+    {
+     "subject": "dapagliflozin",
+     "relation": "reduced risk of",
+     "object": "death from any cause",
+     "evidence_type": "trial_result",
+     "quote": "Death occurred in 101 participants (4.7%) in the dapagliflozin group and 146 participants (6.8%) in the placebo group (hazard ratio, 0.69; 95% CI, 0.53 to 0.88; P&#x2009;=&#x2009;0.004).",
+     "block": 2
+    },
+    {
+     "subject": "dapagliflozin",
+     "relation": "reduced risk of",
+     "object": "composite of death from cardiovascular causes or hospitalization for heart failure",
+     "evidence_type": "trial_result",
+     "quote": "the hazard ratio for the composite of death from cardiovascular causes or hospitalization for heart failure was 0.71 (95% CI, 0.55 to 0.92; P&#x2009;=&#x2009;0.009).",
+     "block": 2
+    }
+   ],
+   "overview": [
+    {
+     "heading": "Background and Study Rationale",
+     "text": "Patients affected by chronic kidney disease suffer from a high risk of experiencing adverse renal and cardiovascular outcomes. Prior to this study, the potential therapeutic effect of dapagliflozin among individuals diagnosed with chronic kidney disease, whether presenting with or without concomitant type 2 diabetes, was completely unknown. Consequently, researchers designed a dedicated clinical study to evaluate whether treatment with dapagliflozin could mitigate major adverse kidney and cardiovascular endpoints across a broad clinical population of participants suffering from chronic kidney dysfunction. The study aimed to provide definitive evidence regarding the efficacy and safety of dapagliflozin in this vulnerable patient population.",
+     "quote": "Patients with chronic kidney disease have a high risk of adverse kidney and cardiovascular outcomes.",
+     "block": 0
+    },
+    {
+     "heading": "Study Population and Inclusion Criteria",
+     "text": "The trial randomly assigned a total of 4304 participants presenting with chronic kidney disease. To be included in the study, participants were required to have an estimated glomerular filtration rate ranging from 25 to 75 ml per minute per 1.73 m2 of body-surface area. In addition, participant inclusion required a urinary albumin-to-creatinine ratio between 200 and 5000, where albumin was measured in milligrams and creatinine was measured in grams. These clinical parameters ensured that the trial evaluated individuals with established kidney impairment and albuminuria, providing a targeted population for assessing the therapeutic potential of dapagliflozin against placebo.",
+     "quote": "We randomly assigned 4304 participants with an estimated glomerular filtration rate (GFR) of 25 to 75 ml per minute per 1.73 m2 of body-surface area and a urinary albumin-to-creatinine ratio",
+     "block": 1
+    },
+    {
+     "heading": "Treatment Protocol and Outcome Measures",
+     "text": "Enrolled participants were randomly assigned to receive either dapagliflozin at a dose of 10 mg once daily or a matching placebo. The primary outcome measured in the trial was a composite endpoint consisting of a sustained decline in estimated glomerular filtration rate of at least 50%, the development of end-stage kidney disease, or death resulting from renal or cardiovascular causes. The evaluation of these clinical endpoints allowed investigators to assess whether daily administration of dapagliflozin could offer significant renal and cardiovascular protective effects compared to placebo over the duration of the follow-up period.",
+     "quote": "The primary outcome was a composite of a sustained decline in the estimated GFR of at least 50%, end-stage kidney disease, or death from renal or cardiovascular causes.",
+     "block": 1
+    },
+    {
+     "heading": "Primary Efficacy Results",
+     "text": "Over a median follow-up period of 2.4 years, a primary outcome event occurred in 197 of 2152 participants (9.2%) in the dapagliflozin group compared to 312 of 2152 participants (14.5%) in the placebo group. This reduction represented a hazard ratio of 0.61 with a 95% confidence interval of 0.51 to 0.72 (P<0.001). The calculated number needed to treat to prevent one primary outcome event was 19 (95% CI, 15 to 27). Based on these compelling efficacy findings, the independent data monitoring committee recommended early termination of the trial prior to its planned completion.",
+     "quote": "The independent data monitoring committee recommended stopping the trial because of efficacy.",
+     "block": 2
+    },
+    {
+     "heading": "Key Secondary Outcomes and All-Cause Mortality",
+     "text": "Treatment with dapagliflozin demonstrated consistent benefits across secondary composite outcomes and overall mortality. The hazard ratio for the composite endpoint of a sustained decline in estimated GFR of at least 50%, end-stage kidney disease, or renal death was 0.56 (95% CI, 0.45 to 0.68; P<0.001). For the composite endpoint of cardiovascular death or heart failure hospitalization, the hazard ratio was 0.71 (95% CI, 0.55 to 0.92; P=0.009). Additionally, death from any cause occurred in 101 participants (4.7%) given dapagliflozin compared with 146 participants (6.8%) given placebo (hazard ratio, 0.69; 95% CI, 0.53 to 0.88; P=0.004).",
+     "quote": "Death occurred in 101 participants (4.7%) in the dapagliflozin group and 146 participants (6.8%) in the placebo group (hazard ratio, 0.69; 95% CI, 0.53 to 0.88; P&#x2009;=&#x2009;0.004).",
+     "block": 2
+    },
+    {
+     "heading": "Subgroup Analysis and Diabetes Status",
+     "text": "The therapeutic benefits observed with dapagliflozin treatment were consistent across clinical subgroups. Specifically, the effects of dapagliflozin were found to be similar in study participants with type 2 diabetes and in those without type 2 diabetes. This finding indicates that the protective renal and cardiovascular effects of dapagliflozin extend to chronic kidney disease patients regardless of their underlying glycemic status or diabetes diagnosis. Consequently, the presence or absence of type 2 diabetes did not alter the treatment response or overall clinical efficacy demonstrated by dapagliflozin throughout the study period.",
+     "quote": "The effects of dapagliflozin were similar in participants with type 2 diabetes and in those without type 2 diabetes.",
+     "block": 2
+    },
+    {
+     "heading": "Conclusions, Safety, and Trial Registration",
+     "text": "In conclusion, among patients with chronic kidney disease, treatment with dapagliflozin significantly reduced the risk of the primary composite outcome of sustained GFR decline, end-stage kidney disease, or renal/cardiovascular death compared to placebo. Throughout the trial, the known safety profile of dapagliflozin was confirmed, with no unexpected safety concerns reported. The study, known as DAPA-CKD, was funded by AstraZeneca and registered on ClinicalTrials.gov under number NCT03036150. Overall, the trial demonstrates that dapagliflozin provides meaningful clinical efficacy and renal protection in patients suffering from chronic kidney disease regardless of diabetes status.",
+     "quote": "Among patients with chronic kidney disease, regardless of the presence or absence of diabetes, the risk of a composite of a sustained decline in the estimated GFR of at least 50%, end-stage kidney disease, or death from renal or cardiovascular causes was significantly lower",
+     "block": 3
+    }
+   ],
+   "training_suitable": "yes",
+   "training_reason": "This study is a randomized controlled trial providing high-quality empirical evidence on the efficacy and safety of dapagliflozin in patients with chronic kidney disease."
+  },
+  "model": "Jeradin Evidence Engine",
+  "generated_at": "2026-12-18T13:17:58.111Z",
+  "discarded": 0,
+  "passages": [],
+  "error": null,
+  "study_scope": "biomedical",
+  "scope_removed": 0
+ },
+ "J02": {
+  "analysis": {
+   "headline": "A randomized controlled trial demonstrated that an online teaching module significantly improved final year medical students' ability to calculate correct drug volumes in a simulated critical incident scenario.",
+   "findings": [
+    {
+     "finding": "An online teaching module significantly improved medical students' ability to calculate the correct volumes of lidocaine and adrenaline in a simulated scenario.",
+     "quote": "Nevertheless, the teaching module significantly improved the students' ability to calculate the correct volume of lidocaine (p = 0.005) and adrenaline (p = 0.0002), and benefited each student's overall performance (p = 0.0007).",
+     "block": 0
+    },
+    {
+     "finding": "Out of forty-eight invited final year medical students, forty-four attended, but only nine of twenty students directed to the extra teaching actually viewed it.",
+     "quote": "Forty-eight final year medical students were invited to participate; 44 (92%) attended but only nine of the 20 students (45%) directed to the extra teaching viewed it.",
+     "block": 0
+    },
+    {
+     "finding": "Drug administration error is a major problem for which few effective interventions are currently known.",
+     "quote": "Drug administration error is a very major problem and few interventions are known to be effective.",
+     "block": 0
+    }
+   ],
+   "anatomy": [],
+   "pathogens": [],
+   "mechanism": [],
+   "cases": [],
+   "molecular": [
+    {
+     "category": "measurement",
+     "name": "lidocaine calculation accuracy p-value",
+     "value": "p = 0.005",
+     "context": "Statistically significant improvement in calculating the volume of lidocaine after online teaching",
+     "quote": "the teaching module significantly improved the students' ability to calculate the correct volume of lidocaine (p = 0.005)",
+     "block": 0
+    },
+    {
+     "category": "measurement",
+     "name": "adrenaline calculation accuracy p-value",
+     "value": "p = 0.0002",
+     "context": "Statistically significant improvement in calculating the volume of adrenaline after online teaching",
+     "quote": "and adrenaline (p = 0.0002)",
+     "block": 0
+    },
+    {
+     "category": "measurement",
+     "name": "overall student performance p-value",
+     "value": "p = 0.0007",
+     "context": "Statistically significant improvement in overall student performance in the simulation following online teaching",
+     "quote": "and benefited each student's overall performance (p = 0.0007).",
+     "block": 0
+    }
+   ],
+   "biotech": [
+    {
+     "technology": "Online teaching module",
+     "application": "Educational intervention aimed at improving drug dose calculation and administration skills in medical students.",
+     "quote": "We conducted a blinded, randomised, controlled trial to assess the benefit of online teaching on students' ability to administer drugs in a simulated critical incident scenario",
+     "block": 0
+    },
+    {
+     "technology": "Simulated critical incident scenario",
+     "application": "Assessment environment to score medical students on administering drugs presented in ratio and percentage solutions.",
+     "quote": "assess the benefit of online teaching on students' ability to administer drugs in a simulated critical incident scenario, during which they were scored on their ability to administer drugs in solution presented as a ratio (adrenaline) or percentage (lidocaine).",
+     "block": 0
+    }
+   ],
+   "drugs": [],
+   "triples": [
+    {
+     "subject": "online teaching module",
+     "relation": "improved",
+     "object": "students' ability to calculate lidocaine volume",
+     "evidence_type": "observation",
+     "quote": "the teaching module significantly improved the students' ability to calculate the correct volume of lidocaine (p = 0.005)",
+     "block": 0
+    },
+    {
+     "subject": "online teaching module",
+     "relation": "improved",
+     "object": "students' ability to calculate adrenaline volume",
+     "evidence_type": "observation",
+     "quote": "and adrenaline (p = 0.0002)",
+     "block": 0
+    },
+    {
+     "subject": "drug administration error",
+     "relation": "is classified as",
+     "object": "a very major problem",
+     "evidence_type": "definition",
+     "quote": "Drug administration error is a very major problem and few interventions are known to be effective.",
+     "block": 0
+    }
+   ],
+   "overview": [
+    {
+     "heading": "Background",
+     "text": "Medical students encounter persistent difficulties when calculating correct drug doses. Although enhanced teaching has been demonstrated to raise performance levels on written evaluations, real-world drug administration errors remain a severe clinical challenge. Very few educational or clinical interventions have been proven effective in reducing these administration errors.",
+     "quote": "Medical students have difficulty calculating drug doses correctly, but better teaching improves their performance in written tests.",
+     "block": 0
+    },
+    {
+     "heading": "Study Objective and Design",
+     "text": "Investigators designed a blinded, randomized, controlled trial to measure the clinical utility of an educational intervention. The study aimed to assess whether an online teaching module could improve final year medical students' performance in administering medications during a practical, simulated critical incident scenario.",
+     "quote": "We conducted a blinded, randomised, controlled trial to assess the benefit of online teaching on students' ability to administer drugs in a simulated critical incident scenario",
+     "block": 0
+    },
+    {
+     "heading": "Simulation and Assessment Methodology",
+     "text": "During the simulation testing, participating students were formally scored on their technical ability to prepare and administer drug solutions. The evaluation specifically examined their capacity to handle solutions presented in different units, using adrenaline presented as a ratio and lidocaine presented as a percentage.",
+     "quote": "during which they were scored on their ability to administer drugs in solution presented as a ratio (adrenaline) or percentage (lidocaine).",
+     "block": 0
+    },
+    {
+     "heading": "Participant Recruitment and Module Viewing",
+     "text": "The trial invited forty-eight final year medical students to participate. Of those invited, forty-four students (92%) attended the study. However, among the twenty students assigned and directed to view the extra online teaching module, only nine students (45%) actually accessed and viewed the educational material.",
+     "quote": "Forty-eight final year medical students were invited to participate; 44 (92%) attended but only nine of the 20 students (45%) directed to the extra teaching viewed it.",
+     "block": 0
+    },
+    {
+     "heading": "Main Trial Outcomes",
+     "text": "Despite incomplete viewing among intervention participants, exposure to the teaching module produced statistically significant performance gains. Students exposed to the intervention achieved significantly greater accuracy when calculating volumes for lidocaine (p = 0.005) and adrenaline (p = 0.0002), resulting in significant overall performance improvements (p = 0.0007).",
+     "quote": "Nevertheless, the teaching module significantly improved the students' ability to calculate the correct volume of lidocaine (p = 0.005) and adrenaline (p = 0.0002), and benefited each student's overall performance (p = 0.0007).",
+     "block": 0
+    },
+    {
+     "heading": "Implications for Medical Education and Patient Safety",
+     "text": "Given that drug administration errors represent a major problem with few known solutions, demonstrating practical improvements through undergraduate training is crucial. Enhancing teaching methodologies during medical school can directly translate into better student competence in critical scenarios, potentially advancing patient safety.",
+     "quote": "Drug administration error is a very major problem and few interventions are known to be effective. We show that focusing on better teaching at medical school may benefit patient safety.",
+     "block": 0
+    }
+   ],
+   "training_suitable": "no",
+   "training_reason": "This publication describes a medical education study evaluating the effect of an online teaching module on medical students' drug dose calculation scores in a simulated scenario."
+  },
+  "model": "Jeradin Evidence Engine",
+  "generated_at": "2026-12-18T13:17:58.099Z",
+  "discarded": 0,
+  "passages": [],
+  "error": null,
+  "study_scope": "educational",
+  "scope_removed": 2
+ },
+ "J03": {
+  "analysis": {
+   "headline": "A randomized educational study comparing high-fidelity simulation with case-based tutorials in undergraduate pharmacology instruction found comparable knowledge retention between modalities despite a stronger student preference for simulation.",
+   "findings": [
+    {
+     "finding": "High-fidelity simulation resulted in no statistically significant difference in knowledge retention compared to case-based tutorial sessions.",
+     "quote": "There was no statistically significant difference in students' knowledge retention between high-fidelity simulation and case-based tutorial sessions.",
+     "block": 2
+    },
+    {
+     "finding": "Undergraduate medical students expressed a higher preference for high-fidelity simulation over traditional case-based tutorials, describing simulation as more varied, realistic, and better at reinforcing learning.",
+     "quote": "Yet, students expressed a greater preference for high-fidelity simulation, describing the corresponding sessions as more varied, better at reinforcing learning, and closer to reality.",
+     "block": 2
+    },
+    {
+     "finding": "High-fidelity simulation was demonstrated to be as effective as case-based tutorials regarding student retention of pharmacology knowledge.",
+     "quote": "High-fidelity simulation was found to be as effective as case-based tutorial sessions in terms of students' retention of knowledge.",
+     "block": 3
+    },
+    {
+     "finding": "The study evaluated 49 undergraduate Year 2 medical students randomly assigned to high-fidelity simulation and case-based tutorial groups during a 16-week pharmacology course.",
+     "quote": "Forty-nine medical students were randomly assigned to one of two groups during the 16-week pharmacology course.",
+     "block": 1
+    }
+   ],
+   "anatomy": [],
+   "pathogens": [],
+   "mechanism": [],
+   "cases": [],
+   "molecular": [],
+   "biotech": [
+    {
+     "technology": "High-fidelity simulation",
+     "application": "Pharmacology educational delivery for undergraduate medical students",
+     "quote": "The use of high-fidelity simulation within basic and clinical medical science subjects has been one of these initiatives.",
+     "block": 0
+    }
+   ],
+   "drugs": [],
+   "triples": [
+    {
+     "subject": "high-fidelity simulation",
+     "relation": "compared with",
+     "object": "case-based tutorial sessions",
+     "evidence_type": "observation",
+     "quote": "There was no statistically significant difference in students' knowledge retention between high-fidelity simulation and case-based tutorial sessions.",
+     "block": 2
+    },
+    {
+     "subject": "iterative joint display analysis",
+     "relation": "used for",
+     "object": "holistic understanding of simulation impact",
+     "evidence_type": "observation",
+     "quote": "Thereafter, the iterative joint display analysis was used to develop a holistic understanding of the effect of high-fidelity simulation in comparison to traditional case-based tutorial sessions on pharmacology learning in the context of the study.",
+     "block": 1
+    }
+   ],
+   "overview": [
+    {
+     "heading": "Background and Context",
+     "text": "Medical educators constantly seek strategies to optimize curricula and elevate the educational experience of students. Integrating high-fidelity simulation across basic and clinical medical science subjects represents a prominent innovation in modern medical education. However, empirical evidence regarding the application of high-fidelity simulation specifically within pharmacology instruction remains sparse, particularly in the Middle East and North Africa region. Comparative evaluations measuring the educational efficacy of simulation against conventional instructional modalities have been limited. Addressing this educational knowledge gap is essential for determining whether resource-intensive teaching technologies offer tangible benefits over established pedagogical approaches.",
+     "quote": "However, there is paucity of evidence on using simulation for teaching pharmacology, especially in the Middle East and North Africa region, and the effectiveness of this teaching modality, relative to more traditional ones, have not been sufficiently investigated.",
+     "block": 0
+    },
+    {
+     "heading": "Study Objectives",
+     "text": "This investigation was conducted to compare high-fidelity simulation against traditional case-based tutorial sessions in an undergraduate pharmacology curriculum. The simulation curriculum was designed based on adult learning theories and experiential learning frameworks. Researchers sought to evaluate how these distinct teaching modalities influenced both the academic performance and subjective perceptions of undergraduate Year 2 medical students. Conducted in Dubai, United Arab Emirates, the study aimed to generate empirical data on whether simulation enhances immediate and long-term knowledge retention while examining how medical students perceive the utility and engagement of each instructional format during their pharmacology course.",
+     "quote": "this study compares the effects of high-fidelity simulation, which is designed in alignment with adult and experiential learning theories, and traditional case-based tutorial sessions on the performance and perception of undergraduate Year 2 medical students in pharmacology",
+     "block": 0
+    },
+    {
+     "heading": "Study Design and Cohort",
+     "text": "The study implemented a convergent mixed methods methodology to thoroughly investigate student outcomes and perspectives. A cohort of forty-nine undergraduate medical students participated in the study during a 16-week pharmacology course. Participants were randomly divided into two experimental groups. To ensure balanced exposure, each student group completed one instruction session delivered through high-fidelity simulation and another session delivered using traditional case-based tutorials. This cross-over design allowed direct comparison of learning outcomes and student perceptions across both modalities within the same cohort while controlling for individual learner baseline variability.",
+     "quote": "Forty-nine medical students were randomly assigned to one of two groups during the 16-week pharmacology course. Each group underwent one session delivered via high-fidelity simulation and another via a case-based tutorial.",
+     "block": 1
+    },
+    {
+     "heading": "Assessment Techniques",
+     "text": "To assess knowledge retention objectively, a short multiple-choice question quiz was administered at two separate time points for each instructional session. The first administration occurred immediately following session completion to capture immediate recall and short-term understanding. The second administration took place 5 weeks later to measure long-term knowledge retention. Additionally, an evaluation survey was administered after each learning session to collect data on student perceptions. This dual-assessment approach enabled researchers to evaluate both cognitive retention outcomes and affective learner experiences across the two educational delivery methods.",
+     "quote": "A short multiple-choice question quiz was administered twice (immediately upon completion of the respective sessions and 5 weeks afterwards) to assess knowledge retention.",
+     "block": 1
+    },
+    {
+     "heading": "Comparative Outcomes",
+     "text": "Data analysis revealed no statistically significant difference in knowledge retention scores between students participating in high-fidelity simulation sessions and those attending traditional case-based tutorials. Performance on multiple-choice quizzes immediately following instruction and at the 5-week retention milestone demonstrated comparable cognitive outcomes between the two teaching formats. These quantitative findings suggest that high-fidelity simulation and case-based tutorial sessions are equally effective in supporting student acquisition and retention of pharmacology concepts, indicating that high-technology approaches do not necessarily yield superior objective examination performance compared to conventional case discussions.",
+     "quote": "There was no statistically significant difference in students' knowledge retention between high-fidelity simulation and case-based tutorial sessions.",
+     "block": 2
+    },
+    {
+     "heading": "Student Perceptions and Feedback",
+     "text": "Despite equivalent performance on knowledge retention assessments, medical students demonstrated a clear preference for high-fidelity simulation over case-based tutorial sessions. Survey responses indicated that students found high-fidelity simulation sessions to be more varied, more effective at reinforcing abstract concepts, and closer to real-world clinical reality. Participants appreciated the realistic practical immersion provided by simulation environments. This subjective preference highlights an important discrepancy between objective knowledge testing metrics and student engagement levels, suggesting that simulation may enhance learner satisfaction and contextual realism even when quiz scores remain comparable.",
+     "quote": "Yet, students expressed a greater preference for high-fidelity simulation, describing the corresponding sessions as more varied, better at reinforcing learning, and closer to reality.",
+     "block": 2
+    },
+    {
+     "heading": "Analytical Approach",
+     "text": "The integration of quantitative quiz results and qualitative survey feedback was performed using iterative joint display analysis. This mixed-methods analytical framework allowed researchers to synthesize disparate data streams and generate comprehensive meta-inferences. The analytical process led to an expanded understanding of student satisfaction dynamics and confirmed systemic viewpoints regarding learner preferences for interactive technology. Concurrently, the joint display analysis refined theoretical perspectives regarding retained knowledge, clarifying that while subjective learner preference strongly favors simulation, measurable cognitive retention gains between simulation and case-based teaching remain equivalent.",
+     "quote": "Thereafter, the iterative joint display analysis was used to develop a holistic understanding of the effect of high-fidelity simulation in comparison to traditional case-based tutorial sessions on pharmacology learning in the context of the study.",
+     "block": 1
+    },
+    {
+     "heading": "Implications for Medical Curricula",
+     "text": "The study findings demonstrate that high-fidelity simulation achieves knowledge retention rates comparable to traditional case-based tutorials while fostering superior student satisfaction and engagement. However, the authors advise caution regarding the uncritical adoption of high-fidelity simulation in pharmacology education. Because high-fidelity simulation requires substantial institutional resources and technology infrastructure, medical educators must perform careful appraisal to identify specific educational contexts and topics where simulation provides maximum benefit, ensuring optimal allocation of curricular resources while maintaining high standards of pharmacological instruction.",
+     "quote": "The study advocates caution in adapting high-fidelity simulation, where careful appraisal can lend itself to identifying contexts where it is most effective.",
+     "block": 3
+    }
+   ],
+   "training_suitable": "no",
+   "training_reason": "This publication is a medical-education study evaluating teaching modalities and student knowledge retention rather than empirical clinical or mechanistic biomedical data."
+  },
+  "model": "Jeradin Evidence Engine",
+  "generated_at": "2026-12-18T13:17:58.105Z",
+  "discarded": 0,
+  "passages": [],
+  "error": null,
+  "study_scope": "educational",
+  "scope_removed": 0
+ },
+ "J04": {
+  "analysis": {
+   "headline": "A double-blind randomized clinical trial demonstrated that once-weekly subcutaneous semaglutide at 2.4 mg plus lifestyle intervention led to sustained and clinically relevant body weight loss in adults with overweight or obesity without diabetes.",
+   "findings": [
+    {
+     "finding": "Semaglutide 2.4 mg once weekly combined with lifestyle intervention achieved a mean body weight change of -14.9% compared to -2.4% with placebo at week 68.",
+     "quote": "The mean change in body weight from baseline to week 68 was -14.9% in the semaglutide group as compared with -2.4% with placebo, for an estimated treatment difference of -12.4 percentage points (95% confidence interval [CI], -13.4 to -11.5; P&lt;0.001).",
+     "block": 2
+    },
+    {
+     "finding": "Significantly more participants receiving semaglutide achieved weight reductions of at least 5%, 10%, and 15% at 68 weeks compared with placebo.",
+     "quote": "More participants in the semaglutide group than in the placebo group achieved weight reductions of 5% or more (1047 participants [86.4%] vs. 182 [31.5%]), 10% or more (838 [69.1%] vs. 69 [12.0%]), and 15% or more (612 [50.5%] vs. 28 [4.9%]) at week 68 (P&lt;0.001 for all three comparisons of odds).",
+     "block": 2
+    },
+    {
+     "finding": "Semaglutide treatment led to a mean body weight change of -15.3 kg compared with -2.6 kg in the placebo group.",
+     "quote": "The change in body weight from baseline to week 68 was -15.3 kg in the semaglutide group as compared with -2.6 kg in the placebo group (estimated treatment difference, -12.7 kg; 95% CI, -13.7 to -11.7).",
+     "block": 2
+    },
+    {
+     "finding": "Participants receiving semaglutide showed greater improvements in cardiometabolic risk factors and participant-reported physical functioning compared to placebo.",
+     "quote": "Participants who received semaglutide had a greater improvement with respect to cardiometabolic risk factors and a greater increase in participant-reported physical functioning from baseline than those who received placebo.",
+     "block": 2
+    },
+    {
+     "finding": "Nausea and diarrhea were the most common adverse events with semaglutide, causing treatment discontinuation in 4.5% of participants.",
+     "quote": "Nausea and diarrhea were the most common adverse events with semaglutide; they were typically transient and mild-to-moderate in severity and subsided with time. More participants in the semaglutide group than in the placebo group discontinued treatment owing to gastrointestinal events (59 [4.5%] vs. 5 [0.8%]).",
+     "block": 2
+    }
+   ],
+   "anatomy": [],
+   "pathogens": [],
+   "mechanism": [],
+   "cases": [],
+   "molecular": [
+    {
+     "category": "measurement",
+     "name": "body-mass index",
+     "value": "30 or greater (&#x2265;27 in persons with &#x2265;1 weight-related coexisting condition)",
+     "context": "Inclusion criteria for adult participants without diabetes enrolled in the trial.",
+     "quote": "enrolled 1961 adults with a body-mass index (the weight in kilograms divided by the square of the height in meters) of 30 or greater (&#x2265;27 in persons with &#x2265;1 weight-related coexisting condition)",
+     "block": 1
+    },
+    {
+     "category": "measurement",
+     "name": "mean change in body weight",
+     "value": "-14.9%",
+     "context": "Mean change from baseline to week 68 in the semaglutide group.",
+     "quote": "The mean change in body weight from baseline to week 68 was -14.9% in the semaglutide group as compared with -2.4% with placebo",
+     "block": 2
+    },
+    {
+     "category": "measurement",
+     "name": "estimated treatment difference in body weight change",
+     "value": "-12.4 percentage points",
+     "context": "Treatment difference between semaglutide and placebo at week 68.",
+     "quote": "for an estimated treatment difference of -12.4 percentage points (95% confidence interval [CI], -13.4 to -11.5; P&lt;0.001).",
+     "block": 2
+    }
+   ],
+   "biotech": [
+    {
+     "technology": "Subcutaneous injection",
+     "application": "Administration route for once-weekly semaglutide at a dose of 2.4 mg.",
+     "quote": "68 weeks of treatment with once-weekly subcutaneous semaglutide (at a dose of 2.4 mg) or placebo, plus lifestyle intervention.",
+     "block": 1
+    }
+   ],
+   "drugs": [
+    {
+     "name": "semaglutide",
+     "drug_class": "Not stated",
+     "mechanism": "Not stated",
+     "stage": "Clinical trial",
+     "outcome": "Associated with sustained, clinically relevant reduction in body weight, improvements in cardiometabolic risk factors, and increased physical functioning.",
+     "comparator": "placebo",
+     "adverse_effects": "Nausea, diarrhea, and gastrointestinal events leading to treatment discontinuation in 4.5% of participants.",
+     "quote": "68 weeks of treatment with once-weekly subcutaneous semaglutide (at a dose of 2.4 mg) or placebo, plus lifestyle intervention.",
+     "block": 1
+    }
+   ],
+   "triples": [
+    {
+     "subject": "semaglutide",
+     "relation": "reduced",
+     "object": "body weight",
+     "evidence_type": "trial_result",
+     "quote": "In participants with overweight or obesity, 2.4 mg of semaglutide once weekly plus lifestyle intervention was associated with sustained, clinically relevant reduction in body weight.",
+     "block": 3
+    },
+    {
+     "subject": "semaglutide",
+     "relation": "improved",
+     "object": "cardiometabolic risk factors",
+     "evidence_type": "trial_result",
+     "quote": "Participants who received semaglutide had a greater improvement with respect to cardiometabolic risk factors and a greater increase in participant-reported physical functioning from baseline than those who received placebo.",
+     "block": 2
+    },
+    {
+     "subject": "semaglutide",
+     "relation": "increased",
+     "object": "participant-reported physical functioning",
+     "evidence_type": "trial_result",
+     "quote": "Participants who received semaglutide had a greater improvement with respect to cardiometabolic risk factors and a greater increase in participant-reported physical functioning from baseline than those who received placebo.",
+     "block": 2
+    },
+    {
+     "subject": "semaglutide",
+     "relation": "caused",
+     "object": "nausea",
+     "evidence_type": "observation",
+     "quote": "Nausea and diarrhea were the most common adverse events with semaglutide; they were typically transient and mild-to-moderate in severity and subsided with time.",
+     "block": 2
+    }
+   ],
+   "overview": [
+    {
+     "heading": "Background and Rationale",
+     "text": "Obesity represents a major global health challenge that currently has very few effective pharmacologic management options available for affected individuals. The STEP 1 clinical trial was designed to evaluate whether adults who have obesity can successfully achieve meaningful weight loss when treated with once-weekly semaglutide administered at a dose of 2.4 mg as an adjunct therapy to lifestyle intervention. Prior to this study, whether this specific intervention could confirm sustained weight reduction in this population had not been established. The study was funded by Novo Nordisk and registered under ClinicalTrials.gov number NCT03548935.",
+     "quote": "Obesity is a global health challenge with few pharmacologic options. Whether adults with obesity can achieve weight loss with once-weekly semaglutide at a dose of 2.4 mg as an adjunct to lifestyle intervention has not been confirmed.",
+     "block": 0
+    },
+    {
+     "heading": "Trial Design and Participant Selection",
+     "text": "This study was conducted as a double-blind clinical trial that enrolled a total of 1961 adult participants. Eligible individuals had a body-mass index, defined as weight in kilograms divided by the square of height in meters, of 30 or greater, or 27 or greater in individuals presenting with at least one weight-related coexisting condition. Participants were required to not have diabetes. The trial participants were randomly assigned in a 2:1 allocation ratio to receive either once-weekly subcutaneous semaglutide at a dose of 2.4 mg or a matching placebo over a total treatment period of 68 weeks. Both treatment groups received lifestyle intervention as part of the trial protocol.",
+     "quote": "In this double-blind trial, we enrolled 1961 adults with a body-mass index (the weight in kilograms divided by the square of the height in meters) of 30 or greater (&#x2265;27 in persons with &#x2265;1 weight-related coexisting condition), who did not have diabetes, and randomly assigned them, in a 2:1 ratio, to 68 weeks of treatment with once-weekly subcutaneous semaglutide (at a dose of 2.4 mg) or placebo, plus lifestyle intervention.",
+     "block": 1
+    },
+    {
+     "heading": "Coprimary End Points and Estimand Methodology",
+     "text": "The double-blind trial evaluated two coprimary end points to assess treatment efficacy over the 68-week study period. These end points included the overall percentage change in body weight from baseline to week 68 and the proportion of trial participants achieving a weight reduction of at least 5%. To evaluate these parameters, the investigators established a primary estimand, which provided a precise description of the treatment effect aligned with the objective of the trial. This estimand specifically assessed treatment effects regardless of whether participants discontinued their assigned treatment or required rescue interventions during the study duration.",
+     "quote": "The coprimary end points were the percentage change in body weight and weight reduction of at least 5%. The primary estimand (a precise description of the treatment effect reflecting the objective of the clinical trial) assessed effects regardless of treatment discontinuation or rescue interventions.",
+     "block": 1
+    },
+    {
+     "heading": "Primary Weight Loss Outcomes",
+     "text": "Treatment with once-weekly semaglutide resulted in significant weight reduction compared to placebo at week 68. The mean change in body weight from baseline to week 68 was -14.9% in the semaglutide group compared with -2.4% in the placebo group, representing an estimated treatment difference of -12.4 percentage points. Expressed in absolute mass, weight change was -15.3 kg with semaglutide versus -2.6 kg with placebo, an estimated treatment difference of -12.7 kg. Furthermore, 86.4% of semaglutide participants achieved at least 5% weight loss compared to 31.5% with placebo. Additionally, 69.1% achieved 10% or more, and 50.5% achieved 15% or more weight reduction.",
+     "quote": "The mean change in body weight from baseline to week 68 was -14.9% in the semaglutide group as compared with -2.4% with placebo, for an estimated treatment difference of -12.4 percentage points (95% confidence interval [CI], -13.4 to -11.5; P&lt;0.001).",
+     "block": 2
+    },
+    {
+     "heading": "Health Outcomes and Functional Improvements",
+     "text": "Beyond weight loss, participants receiving once-weekly semaglutide at 2.4 mg demonstrated broader health improvements compared to those assigned to placebo. Trial participants in the semaglutide arm experienced a greater improvement with respect to cardiometabolic risk factors over the 68-week intervention. Additionally, participants receiving semaglutide demonstrated a greater increase in participant-reported physical functioning from baseline compared to participants in the placebo group. Overall, in adults with overweight or obesity, 2.4 mg of semaglutide once weekly combined with lifestyle intervention was associated with sustained and clinically relevant body weight reductions alongside improvements in physical functioning and cardiometabolic parameters.",
+     "quote": "Participants who received semaglutide had a greater improvement with respect to cardiometabolic risk factors and a greater increase in participant-reported physical functioning from baseline than those who received placebo.",
+     "block": 2
+    },
+    {
+     "heading": "Safety, Adverse Events, and Tolerability",
+     "text": "The safety evaluation revealed that gastrointestinal symptoms were the most frequently reported adverse events associated with semaglutide treatment. Specifically, nausea and diarrhea were identified as the most common adverse events among participants receiving once-weekly semaglutide at 2.4 mg. These gastrointestinal symptoms were typically transient, ranged from mild to moderate in severity, and generally subsided over time. However, gastrointestinal adverse events led to higher treatment discontinuation rates in the semaglutide group compared to the placebo group. Specifically, 59 participants representing 4.5% of the semaglutide group discontinued treatment owing to gastrointestinal events, compared with 5 participants representing 0.8% in the placebo group.",
+     "quote": "Nausea and diarrhea were the most common adverse events with semaglutide; they were typically transient and mild-to-moderate in severity and subsided with time. More participants in the semaglutide group than in the placebo group discontinued treatment owing to gastrointestinal events (59 [4.5%] vs. 5 [0.8%]).",
+     "block": 2
+    }
+   ],
+   "training_suitable": "yes",
+   "training_reason": "The publication provides concrete empirical data and statistical results from a double-blind randomized clinical trial evaluating semaglutide for weight reduction."
+  },
+  "model": "Jeradin Evidence Engine",
+  "generated_at": "2026-12-18T13:19:01.235Z",
+  "discarded": 0,
+  "passages": [],
+  "error": null,
+  "study_scope": "biomedical",
+  "scope_removed": 0
+ },
+ "J05": {
+  "analysis": {
+   "headline": "High-fidelity medical simulation enhances immediate pharmacology learning and 3-month knowledge retention in undergraduate medical students compared to lecture alone or lower-fidelity simulation.",
+   "findings": [
+    {
+     "finding": "Ninety undergraduate medical students were randomized into sham, low-fidelity, and high-fidelity simulation groups prior to a lecture on pharmacology.",
+     "quote": "Ninety students, before a 45-minute lecture, were randomized into three groups - sham (S), low (LF), and high fidelity (HF) simulation - to participate in an interactive simulation session.",
+     "block": 0
+    },
+    {
+     "finding": "High-fidelity simulation resulted in significantly higher post-simulation test performance compared to low-fidelity or sham simulation.",
+     "quote": "These data suggest that advanced medical simulation teaching applied to pharmacology is associated with more effective learning and long-lasting retention compared to lecture alone.",
+     "block": 0
+    },
+    {
+     "finding": "Long-term knowledge retention after 3 months was maintained in the high-fidelity simulation group, whereas performance significantly decreased in the sham and low-fidelity groups.",
+     "quote": "The purpose of the study was to determine whether low-high fidelity medical simulation improves learning and long-lasting retention of pharmacology knowledge, compared to lecture alone, in undergraduate medical students.",
+     "block": 0
+    }
+   ],
+   "anatomy": [],
+   "pathogens": [],
+   "mechanism": [],
+   "cases": [],
+   "molecular": [],
+   "biotech": [
+    {
+     "technology": "High fidelity (HF) simulation",
+     "application": "Interactive pharmacology education session evaluating immediate and long-term knowledge retention on inotropic agents.",
+     "quote": "Ninety students, before a 45-minute lecture, were randomized into three groups - sham (S), low (LF), and high fidelity (HF) simulation - to participate in an interactive simulation session.",
+     "block": 0
+    },
+    {
+     "technology": "Low fidelity (LF) simulation",
+     "application": "Interactive pharmacology educational intervention comparison group.",
+     "quote": "Ninety students, before a 45-minute lecture, were randomized into three groups - sham (S), low (LF), and high fidelity (HF) simulation - to participate in an interactive simulation session.",
+     "block": 0
+    }
+   ],
+   "drugs": [],
+   "triples": [
+    {
+     "subject": "high fidelity medical simulation",
+     "relation": "associated with",
+     "object": "more effective learning and long-lasting retention of pharmacology knowledge",
+     "evidence_type": "observation",
+     "quote": "These data suggest that advanced medical simulation teaching applied to pharmacology is associated with more effective learning and long-lasting retention compared to lecture alone.",
+     "block": 0
+    }
+   ],
+   "overview": [
+    {
+     "heading": "Background",
+     "text": "This study evaluated the efficacy of integrating low and high fidelity medical simulation into undergraduate pharmacology education. The primary objective was to determine whether interactive medical simulation improves both initial learning and long-lasting retention of pharmacology knowledge among undergraduate medical students when compared against traditional lecture-based instruction alone.",
+     "quote": "The purpose of the study was to determine whether low-high fidelity medical simulation improves learning and long-lasting retention of pharmacology knowledge, compared to lecture alone, in undergraduate medical students.",
+     "block": 0
+    },
+    {
+     "heading": "Study Design and Cohort",
+     "text": "The study enrolled ninety undergraduate medical students. Prior to attending a 45-minute lecture, participants were randomized into three equal study arms: sham simulation (S), low fidelity simulation (LF), and high fidelity simulation (HF). Each group participated in an interactive simulation session designed to complement the teaching curriculum.",
+     "quote": "Ninety students, before a 45-minute lecture, were randomized into three groups - sham (S), low (LF), and high fidelity (HF) simulation - to participate in an interactive simulation session.",
+     "block": 0
+    },
+    {
+     "heading": "Post-Lecture and Post-Simulation Performance",
+     "text": "Following the initial 45-minute lecture, all three student groups demonstrated an increase in the rate of correct answers on the structured questionnaire, with no statistically significant differences observed between the groups. However, following the simulation sessions, students in the high fidelity simulation group achieved significantly higher scores compared to those in the sham or low fidelity simulation groups.",
+     "quote": "These data suggest that advanced medical simulation teaching applied to pharmacology is associated with more effective learning and long-lasting retention compared to lecture alone.",
+     "block": 0
+    },
+    {
+     "heading": "Three-Month Knowledge Retention Outcomes",
+     "text": "At the 3-month follow-up assessment, students in the sham and low fidelity simulation groups experienced a statistically significant decline in test performance. In contrast, students who underwent high fidelity simulation demonstrated stable knowledge retention with no significant decrease in correct answers. Furthermore, the high fidelity group scored significantly higher overall after 3 months compared to both low fidelity and sham groups.",
+     "quote": "The purpose of the study was to determine whether low-high fidelity medical simulation improves learning and long-lasting retention of pharmacology knowledge, compared to lecture alone, in undergraduate medical students.",
+     "block": 0
+    },
+    {
+     "heading": "Conclusion",
+     "text": "The study findings indicate that advanced high-fidelity medical simulation applied to undergraduate medical pharmacology training enhances educational efficacy, facilitating superior initial acquisition and long-term retention of critical drug concepts compared to traditional lecture formats alone.",
+     "quote": "These data suggest that advanced medical simulation teaching applied to pharmacology is associated with more effective learning and long-lasting retention compared to lecture alone.",
+     "block": 0
+    }
+   ],
+   "training_suitable": "no",
+   "training_reason": "This publication describes a medical education study evaluating simulation teaching methods and student test performance rather than empirical clinical or biological research."
+  },
+  "model": "Jeradin Evidence Engine",
+  "generated_at": "2026-12-18T13:19:01.154Z",
+  "discarded": 1,
+  "passages": [],
+  "error": null,
+  "study_scope": "educational",
+  "scope_removed": 0
+ },
+ "J06": {
+  "analysis": {
+   "headline": "Empagliflozin reduces the risk of cardiovascular death or hospitalization for heart failure in patients with heart failure and a preserved ejection fraction regardless of diabetes status.",
+   "findings": [
+    {
+     "finding": "The primary outcome reduction was primarily driven by a lower risk of heart failure hospitalization in patients receiving empagliflozin.",
+     "quote": "This effect was mainly related to a lower risk of hospitalization for heart failure in the empagliflozin group.",
+     "block": 2
+    },
+    {
+     "finding": "The therapeutic effects of empagliflozin were consistent in patients with or without diabetes.",
+     "quote": "The effects of empagliflozin appeared consistent in patients with or without diabetes.",
+     "block": 2
+    },
+    {
+     "finding": "Empagliflozin was associated with higher rates of uncomplicated genital infections, urinary tract infections, and hypotension.",
+     "quote": "Uncomplicated genital and urinary tract infections and hypotension were reported more frequently with empagliflozin.",
+     "block": 2
+    }
+   ],
+   "anatomy": [
+    {
+     "structure": "heart",
+     "system": "cardiovascular",
+     "level": "organ",
+     "role": "organ affected by heart failure",
+     "effect": "heart failure with preserved ejection fraction studied",
+     "quote": "patients with class II-IV heart failure and an ejection fraction of more than 40%",
+     "block": 1
+    },
+    {
+     "structure": "genital tract",
+     "system": "reproductive",
+     "level": "tissue",
+     "role": "site of adverse events",
+     "effect": "uncomplicated genital infections were reported more frequently with empagliflozin",
+     "quote": "Uncomplicated genital and urinary tract infections and hypotension were reported more frequently with empagliflozin.",
+     "block": 2
+    },
+    {
+     "structure": "urinary tract",
+     "system": "urinary",
+     "level": "tissue",
+     "role": "site of adverse events",
+     "effect": "uncomplicated urinary tract infections were reported more frequently with empagliflozin",
+     "quote": "Uncomplicated genital and urinary tract infections and hypotension were reported more frequently with empagliflozin.",
+     "block": 2
+    },
+    {
+     "structure": "Sodium-glucose cotransporter 2",
+     "system": "renal",
+     "level": "protein",
+     "role": "molecular target of drug class",
+     "effect": "inhibited by SGLT2 inhibitors",
+     "quote": "Sodium-glucose cotransporter 2 inhibitors reduce the risk of hospitalization for heart failure",
+     "block": 0
+    }
+   ],
+   "pathogens": [],
+   "mechanism": [],
+   "cases": [],
+   "molecular": [
+    {
+     "category": "measurement",
+     "name": "ejection fraction",
+     "value": ">40%",
+     "context": "inclusion criterion for patients with heart failure and preserved ejection fraction",
+     "quote": "an ejection fraction of more than 40%",
+     "block": 1
+    }
+   ],
+   "biotech": [
+    {
+     "technology": "double-blind randomized controlled trial",
+     "application": "evaluation of empagliflozin vs placebo in patients with heart failure and preserved ejection fraction",
+     "quote": "In this double-blind trial, we randomly assigned 5988 patients with class II-IV heart failure and an ejection fraction of more than 40% to receive empagliflozin (10 mg once daily) or placebo",
+     "block": 1
+    }
+   ],
+   "drugs": [
+    {
+     "name": "empagliflozin",
+     "drug_class": "Sodium-glucose cotransporter 2 inhibitor",
+     "mechanism": "Sodium-glucose cotransporter 2 inhibition",
+     "stage": "Clinical trial (EMPEROR-Preserved, NCT03057951)",
+     "outcome": "reduced combined risk of cardiovascular death or hospitalization for heart failure",
+     "comparator": "placebo",
+     "adverse_effects": "uncomplicated genital and urinary tract infections and hypotension",
+     "quote": "we randomly assigned 5988 patients with class II-IV heart failure and an ejection fraction of more than 40% to receive empagliflozin (10 mg once daily) or placebo",
+     "block": 1
+    }
+   ],
+   "triples": [
+    {
+     "subject": "empagliflozin",
+     "relation": "reduced risk of",
+     "object": "cardiovascular death or hospitalization for heart failure",
+     "evidence_type": "trial_result",
+     "quote": "Empagliflozin reduced the combined risk of cardiovascular death or hospitalization for heart failure in patients with heart failure and a preserved ejection fraction",
+     "block": 3
+    },
+    {
+     "subject": "empagliflozin",
+     "relation": "decreased",
+     "object": "total hospitalizations for heart failure",
+     "evidence_type": "trial_result",
+     "quote": "The total number of hospitalizations for heart failure was lower in the empagliflozin group than in the placebo group",
+     "block": 2
+    },
+    {
+     "subject": "empagliflozin",
+     "relation": "increased incidence of",
+     "object": "uncomplicated genital and urinary tract infections",
+     "evidence_type": "trial_result",
+     "quote": "Uncomplicated genital and urinary tract infections and hypotension were reported more frequently with empagliflozin.",
+     "block": 2
+    },
+    {
+     "subject": "empagliflozin",
+     "relation": "increased incidence of",
+     "object": "hypotension",
+     "evidence_type": "trial_result",
+     "quote": "Uncomplicated genital and urinary tract infections and hypotension were reported more frequently with empagliflozin.",
+     "block": 2
+    }
+   ],
+   "overview": [
+    {
+     "heading": "Background and Research Question",
+     "text": "Sodium-glucose cotransporter 2 inhibitors have established benefits in reducing the risk of hospitalization for heart failure in patients suffering from heart failure with a reduced ejection fraction. However, prior to this investigation, the effects of sodium-glucose cotransporter 2 inhibitors in patients with heart failure and a preserved ejection fraction remained uncertain. This study was undertaken to determine whether sodium-glucose cotransporter 2 inhibition could provide clinical efficacy and reduce key cardiovascular events in patients with heart failure who have an ejection fraction of more than 40 percent.",
+     "quote": "Sodium-glucose cotransporter 2 inhibitors reduce the risk of hospitalization for heart failure in patients with heart failure and a reduced ejection fraction, but their effects in patients with heart failure and a preserved ejection fraction are uncertain.",
+     "block": 0
+    },
+    {
+     "heading": "Trial Design and Study Population",
+     "text": "The EMPEROR-Preserved trial was conducted as a randomized, double-blind clinical study involving 5988 patients diagnosed with class II to IV heart failure. All enrolled trial participants had a documented ejection fraction of greater than 40 percent. Patients were randomly allocated into two study groups to evaluate the therapeutic effect of adding empagliflozin to standard background care versus adding placebo. This large clinical trial population allowed researchers to assess the safety and efficacy of sodium-glucose cotransporter 2 inhibition specifically in individuals with heart failure and a preserved ejection fraction.",
+     "quote": "In this double-blind trial, we randomly assigned 5988 patients with class II-IV heart failure and an ejection fraction of more than 40% to receive empagliflozin (10 mg once daily) or placebo, in addition to usual therapy.",
+     "block": 1
+    },
+    {
+     "heading": "Intervention and Comparator Arms",
+     "text": "Patients in the intervention arm of the double-blind trial received empagliflozin at a dosage of 10 mg taken orally once daily. Patients assigned to the control group received a matching placebo. Both treatment regimens were administered in addition to the patients' usual medical therapy. The study evaluated the clinical outcomes of these two patient cohorts over a median follow-up period of 26.2 months. The trial design ensured rigorous double-blind comparison between active empagliflozin treatment and placebo control in patients with heart failure and preserved ejection fraction.",
+     "quote": "In this double-blind trial, we randomly assigned 5988 patients with class II-IV heart failure and an ejection fraction of more than 40% to receive empagliflozin (10 mg once daily) or placebo, in addition to usual therapy.",
+     "block": 1
+    },
+    {
+     "heading": "Hospitalization Rates and Subgroup Analyses",
+     "text": "The reduction in the primary composite outcome observed with empagliflozin was mainly driven by a lower risk of hospitalization for heart failure. Furthermore, subgroup evaluation demonstrated that the therapeutic effects of empagliflozin appeared consistent in patients regardless of whether they had diabetes or did not have diabetes. Looking at total events, there were 407 hospitalizations for heart failure in the empagliflozin group compared to 541 hospitalizations in the placebo group. This reduction in total heart failure hospitalizations was statistically significant, yielding a hazard ratio of 0.73 with a 95 percent confidence interval of 0.61 to 0.88 and P less than 0.001.",
+     "quote": "This effect was mainly related to a lower risk of hospitalization for heart failure in the empagliflozin group. The effects of empagliflozin appeared consistent in patients with or without diabetes.",
+     "block": 2
+    },
+    {
+     "heading": "Safety and Adverse Event Profile",
+     "text": "Assessment of safety parameters during the clinical trial revealed specific adverse event trends associated with empagliflozin administration. Uncomplicated genital tract infections and uncomplicated urinary tract infections were both reported more frequently among patients treated with empagliflozin than among those receiving placebo. Additionally, episodes of hypotension occurred more frequently in the empagliflozin treatment arm. These specific findings outline the principal adverse event profile observed when empagliflozin at a dose of 10 mg once daily was added to background medical therapy in patients with class II to IV heart failure and an ejection fraction greater than 40 percent.",
+     "quote": "Uncomplicated genital and urinary tract infections and hypotension were reported more frequently with empagliflozin.",
+     "block": 2
+    },
+    {
+     "heading": "Trial Conclusions and Significance",
+     "text": "The EMPEROR-Preserved trial concluded that empagliflozin successfully reduced the combined risk of cardiovascular death or hospitalization for heart failure in patients presenting with heart failure and a preserved ejection fraction. Importantly, this risk reduction was demonstrated regardless of the presence or absence of diabetes in the patient population. The trial was funded by Boehringer Ingelheim and Eli Lilly, and registered on ClinicalTrials.gov under identifier NCT03057951. The results establish the therapeutic efficacy of empagliflozin for patients with heart failure and an ejection fraction of more than 40 percent.",
+     "quote": "Empagliflozin reduced the combined risk of cardiovascular death or hospitalization for heart failure in patients with heart failure and a preserved ejection fraction, regardless of the presence or absence of diabetes.",
+     "block": 3
+    }
+   ],
+   "training_suitable": "yes",
+   "training_reason": "The publication provides empirical quantitative results from a phase 3 randomized double-blind clinical trial evaluating drug efficacy and safety endpoints in heart failure."
+  },
+  "model": "Jeradin Evidence Engine",
+  "generated_at": "2026-12-18T13:19:01.262Z",
+  "discarded": 5,
+  "passages": [],
+  "error": null,
+  "study_scope": "biomedical",
+  "scope_removed": 0
+ },
+ "J07": {
+  "analysis": {
+   "headline": "In the randomized DELIVER trial, dapagliflozin 10 mg once daily significantly reduced the composite outcome of worsening heart failure or cardiovascular death in patients with heart failure and a left ventricular ejection fraction of more than 40%.",
+   "findings": [
+    {
+     "finding": "Worsening heart failure occurred less frequently in the dapagliflozin group compared to the placebo group (11.8% vs 14.5%, hazard ratio 0.79).",
+     "quote": "Worsening heart failure occurred in 368 patients (11.8%) in the dapagliflozin group and in 455 patients (14.5%) in the placebo group (hazard ratio, 0.79; 95% CI, 0.69 to 0.91)",
+     "block": 2
+    },
+    {
+     "finding": "Cardiovascular death occurred in 7.4% of patients in the dapagliflozin group compared with 8.3% of patients in the placebo group (hazard ratio 0.88).",
+     "quote": "cardiovascular death occurred in 231 patients (7.4%) and 261 patients (8.3%), respectively (hazard ratio, 0.88; 95% CI, 0.74 to 1.05).",
+     "block": 2
+    },
+    {
+     "finding": "Treatment efficacy of dapagliflozin was consistent across ejection fraction subgroups (LVEF 60% or more vs LVEF less than 60%) and in patients with or without diabetes.",
+     "quote": "Results were similar among patients with a left ventricular ejection fraction of 60% or more and those with a left ventricular ejection fraction of less than 60%, and results were similar in prespecified subgroups, including patients with or without diabetes.",
+     "block": 2
+    },
+    {
+     "finding": "The overall incidence of adverse events was similar between the dapagliflozin and placebo groups.",
+     "quote": "The incidence of adverse events was similar in the two groups.",
+     "block": 2
+    }
+   ],
+   "anatomy": [
+    {
+     "structure": "Left ventricle",
+     "system": "Cardiovascular system",
+     "level": "organ",
+     "role": "Heart chamber evaluated for ejection fraction in study participants",
+     "effect": "Ejection fraction greater than 40% defined the trial inclusion criteria",
+     "quote": "We randomly assigned 6263 patients with heart failure and a left ventricular ejection fraction of more than 40% to receive dapagliflozin",
+     "block": 1
+    },
+    {
+     "structure": "Sodium-glucose cotransporter 2",
+     "system": "Renal and cardiovascular system",
+     "level": "molecule",
+     "role": "Target cotransporter protein inhibited by SGLT2 inhibitors",
+     "effect": "Inhibition reduces hospitalization for heart failure and cardiovascular death",
+     "quote": "Sodium-glucose cotransporter 2 (SGLT2) inhibitors reduce the risk of hospitalization for heart failure and cardiovascular death",
+     "block": 0
+    }
+   ],
+   "pathogens": [],
+   "mechanism": [],
+   "cases": [],
+   "molecular": [
+    {
+     "category": "protein",
+     "name": "Sodium-glucose cotransporter 2 (SGLT2)",
+     "value": "Not stated",
+     "context": "Target cotransporter inhibited by SGLT2 inhibitors",
+     "quote": "Sodium-glucose cotransporter 2 (SGLT2) inhibitors reduce the risk of hospitalization for heart failure and cardiovascular death",
+     "block": 0
+    },
+    {
+     "category": "measurement",
+     "name": "left ventricular ejection fraction",
+     "value": "> 40%",
+     "context": "Inclusion criteria threshold for patients enrolled in the DELIVER trial",
+     "quote": "We randomly assigned 6263 patients with heart failure and a left ventricular ejection fraction of more than 40%",
+     "block": 1
+    },
+    {
+     "category": "measurement",
+     "name": "left ventricular ejection fraction",
+     "value": "40% or less",
+     "context": "Ejection fraction threshold in prior studies evaluating SGLT2 inhibitors",
+     "quote": "chronic heart failure and a left ventricular ejection fraction of 40% or less.",
+     "block": 0
+    }
+   ],
+   "biotech": [
+    {
+     "technology": "Randomized controlled trial platform",
+     "application": "Clinical trial evaluation of dapagliflozin in heart failure with LVEF > 40% (NCT03619213)",
+     "quote": "(Funded by AstraZeneca; DELIVER ClinicalTrials.gov number, NCT03619213.).",
+     "block": 3
+    }
+   ],
+   "drugs": [
+    {
+     "name": "dapagliflozin",
+     "drug_class": "Sodium-glucose cotransporter 2 (SGLT2) inhibitor",
+     "mechanism": "Sodium-glucose cotransporter 2 inhibition",
+     "stage": "Clinical trial",
+     "outcome": "Reduced combined risk of worsening heart failure or cardiovascular death among patients with heart failure and a mildly reduced or preserved ejection fraction",
+     "comparator": "matching placebo",
+     "adverse_effects": "incidence of adverse events was similar in the two groups",
+     "quote": "We randomly assigned 6263 patients with heart failure and a left ventricular ejection fraction of more than 40% to receive dapagliflozin (at a dose of 10 mg once daily) or matching placebo, in addition to usual therapy.",
+     "block": 1
+    }
+   ],
+   "triples": [
+    {
+     "subject": "dapagliflozin",
+     "relation": "reduced",
+     "object": "combined risk of worsening heart failure or cardiovascular death",
+     "evidence_type": "trial_result",
+     "quote": "Dapagliflozin reduced the combined risk of worsening heart failure or cardiovascular death among patients with heart failure and a mildly reduced or preserved ejection fraction.",
+     "block": 3
+    },
+    {
+     "subject": "dapagliflozin",
+     "relation": "decreased",
+     "object": "symptom burden",
+     "evidence_type": "trial_result",
+     "quote": "Total events and symptom burden were lower in the dapagliflozin group than in the placebo group.",
+     "block": 2
+    },
+    {
+     "subject": "Sodium-glucose cotransporter 2 (SGLT2) inhibitors",
+     "relation": "reduce",
+     "object": "risk of hospitalization for heart failure",
+     "evidence_type": "observation",
+     "quote": "Sodium-glucose cotransporter 2 (SGLT2) inhibitors reduce the risk of hospitalization for heart failure and cardiovascular death among patients with chronic heart failure and a left ventricular ejection fraction of 40% or less.",
+     "block": 0
+    }
+   ],
+   "overview": [
+    {
+     "heading": "Background",
+     "text": "Sodium-glucose cotransporter 2, commonly designated as SGLT2, inhibitors are established therapeutic agents that reduce the risk of hospitalization for heart failure as well as cardiovascular death among patients suffering from chronic heart failure who present with a left ventricular ejection fraction of 40% or less. Despite these proven benefits in patients with reduced ejection fraction, whether SGLT2 inhibitors offer similar clinical effectiveness in heart failure patients with higher left ventricular ejection fraction levels remained uncertain. This knowledge gap prompted the design of a dedicated clinical trial to rigorously evaluate the efficacy and safety of SGLT2 inhibition in this patient population. Consequently, determining the utility of SGLT2 inhibitors across a broader spectrum of ejection fractions represented an essential goal in cardiovascular medicine.",
+     "quote": "Sodium-glucose cotransporter 2 (SGLT2) inhibitors reduce the risk of hospitalization for heart failure and cardiovascular death among patients with chronic heart failure and a left ventricular ejection fraction of 40% or less.",
+     "block": 0
+    },
+    {
+     "heading": "Study Design and Patient Population",
+     "text": "To investigate the efficacy of SGLT2 inhibition, researchers conducted a large-scale clinical trial that randomly assigned 6263 patients presenting with heart failure and a left ventricular ejection fraction greater than 40%. Participants were allocated to receive either dapagliflozin at a dose of 10 mg taken once daily or a matching placebo, administered in addition to their standard background medical therapy. The trial evaluated a prespecified primary composite outcome consisting of worsening heart failure, defined specifically as an unplanned hospitalization for heart failure or an urgent visit for heart failure, or cardiovascular death. Outcome events were rigorously evaluated using time-to-event statistical analysis. This structured design allowed a comprehensive assessment of both clinical events and symptom trajectories over time.",
+     "quote": "We randomly assigned 6263 patients with heart failure and a left ventricular ejection fraction of more than 40% to receive dapagliflozin (at a dose of 10 mg once daily) or matching placebo, in addition to usual therapy.",
+     "block": 1
+    },
+    {
+     "heading": "Analysis of Secondary Outcomes and Symptom Burden",
+     "text": "Analyzing individual components of the primary outcome revealed that worsening heart failure occurred in 368 patients, or 11.8%, in the dapagliflozin group compared to 455 patients, or 14.5%, in the placebo group, representing a hazard ratio of 0.79 with a 95% confidence interval of 0.69 to 0.91. Cardiovascular death was observed in 231 patients, or 7.4%, in the dapagliflozin arm and in 261 patients, or 8.3%, in the placebo arm, yielding a hazard ratio of 0.88 with a 95% confidence interval of 0.74 to 1.05. Furthermore, total clinical events and overall patient symptom burden were lower in the dapagliflozin arm. This overall decrease in event rates and symptom burden demonstrated broad clinical improvement among patients receiving active treatment.",
+     "quote": "Worsening heart failure occurred in 368 patients (11.8%) in the dapagliflozin group and in 455 patients (14.5%) in the placebo group (hazard ratio, 0.79; 95% CI, 0.69 to 0.91); cardiovascular death occurred in 231 patients (7.4%) and 261 patients (8.3%), respectively (hazard ratio, 0.88; 95% CI, 0.74 to 1.05).",
+     "block": 2
+    },
+    {
+     "heading": "Subgroup Analyses and Safety Profile",
+     "text": "The therapeutic benefits of dapagliflozin were consistently observed across prespecified patient subgroups. The trial results were similar among individuals with a left ventricular ejection fraction of 60% or more as well as those with a left ventricular ejection fraction of less than 60%. In addition, treatment effects remained consistent regardless of baseline glycemic status, showing comparable benefits in patients with diabetes and in patients without diabetes. Regarding the safety profile, the overall incidence of adverse events was similar between the dapagliflozin group and the placebo group, indicating that dapagliflozin was well tolerated throughout the study period. These findings confirmed that the safety profile of dapagliflozin remained favorable in patients with higher ejection fractions.",
+     "quote": "Results were similar among patients with a left ventricular ejection fraction of 60% or more and those with a left ventricular ejection fraction of less than 60%, and results were similar in prespecified subgroups, including patients with or without diabetes.",
+     "block": 2
+    },
+    {
+     "heading": "Conclusions and Trial Metadata",
+     "text": "The authors concluded that dapagliflozin significantly reduced the composite risk of worsening heart failure or cardiovascular death among patients with heart failure who have a mildly reduced or preserved left ventricular ejection fraction. The trial, designated as DELIVER and registered under ClinicalTrials.gov number NCT03619213, was funded by AstraZeneca. These findings extend the therapeutic indication of SGLT2 inhibitors to heart failure patients across higher ejection fraction ranges, demonstrating that dapagliflozin provides clinically meaningful outcome improvements and symptom relief regardless of ejection fraction status or diabetes status. The DELIVER study provides pivotal evidence supporting SGLT2 inhibitor therapy for heart failure patients with higher ejection fraction.",
+     "quote": "Dapagliflozin reduced the combined risk of worsening heart failure or cardiovascular death among patients with heart failure and a mildly reduced or preserved ejection fraction.",
+     "block": 3
+    }
+   ],
+   "training_suitable": "yes",
+   "training_reason": "The publication provides concrete empirical data from a randomized controlled clinical trial evaluating dapagliflozin efficacy and safety in patients with heart failure."
+  },
+  "model": "Jeradin Evidence Engine",
+  "generated_at": "2026-12-18T13:19:47.027Z",
+  "discarded": 2,
+  "passages": [],
+  "error": null,
+  "study_scope": "biomedical",
+  "scope_removed": 0
+ },
+ "J08": {
+  "analysis": {
+   "headline": "A randomized comparative trial in second-year MBBS students demonstrated that case-based teaching improves performance in rational pharmacotherapy prescribing relative to traditional teaching methods.",
+   "findings": [
+    {
+     "finding": "Case-based teaching resulted in higher post-test scores on therapeutic problems concerning diabetes mellitus and peptic ulcer compared to traditional teaching methods.",
+     "quote": "CBT group obtained more marks for these problems (4.23 &#xb1; 0.94; P &lt; 0.001) than the TRD (3.32 &#xb1; 0.92) group.",
+     "block": 2
+    },
+    {
+     "finding": "A higher proportion of students in the case-based teaching group achieved grade 3, while fewer students received grade 1 compared to the traditional teaching group.",
+     "quote": "Also, more students in the CBT obtained grade 3 (P &lt; 0.001) and fewer obtained grade 1 (P &lt; 0.01), compared to the TRD group.",
+     "block": 2
+    },
+    {
+     "finding": "Students in the case-based teaching group performed significantly better on a non-tutorial therapeutic problem on malaria compared to the traditional teaching group.",
+     "quote": "For the therapeutic problem on malaria, 7.29% students from CBT and 18.07% from TRD received 0 grade (P &lt; 0.05). More students received &#x2265; 2 grade in CBT group (P &lt; 0.05).",
+     "block": 2
+    }
+   ],
+   "anatomy": [],
+   "pathogens": [],
+   "mechanism": [],
+   "cases": [],
+   "molecular": [],
+   "biotech": [],
+   "drugs": [],
+   "triples": [],
+   "overview": [
+    {
+     "heading": "Background and Study Objective",
+     "text": "The trial was designed to evaluate the impact of case based teaching (CBT) on learning rational prescribing among medical students. The researchers sought to compare the instructional efficacy of CBT against the traditional method of teaching (TRD) during tutorial sessions. Second year Bachelor of Medicine and Bachelor of Surgery (MBBS) students participated in this investigation. The overall goal was to determine whether case based teaching provides superior educational outcomes and facilitates better acquisition of rational pharmacotherapy skills compared to conventional teaching formats.",
+     "quote": "The aim of this study is to assess the impact of case based teaching (CBT) on learning rational prescribing and to compare CBT with the traditional method of teaching (TRD).",
+     "block": 0
+    },
+    {
+     "heading": "Participant Allocation and Trial Design",
+     "text": "A cohort of 179 second year Bachelor of Medicine and Bachelor of Surgery (MBBS) students participated in the study. Before any teaching intervention, all participants were administered a pre-test. Following the pre-test, students were randomly divided into two primary intervention arms: the CBT group containing 96 students and the TRD group containing 83 students. For further evaluation of teaching dynamics, the CBT group was sub-divided into two equal sub-groups designated as CBT1 and CBT2. This randomized setup enabled comparative evaluation between case based and traditional instruction.",
+     "quote": "Second year Bachelor of Medicine and Bachelor of Surgery (MBBS) students (n = 179) were administered a pre-test and randomly divided into groups to receive CBT (n = 96) and TRD (n = 83).",
+     "block": 1
+    },
+    {
+     "heading": "Educational Intervention and Assessment Format",
+     "text": "During tutorial sessions, both student groups received instruction on two topics each using their designated methods of case based teaching (CBT) and traditional teaching (TRD). The specific topics were switched between the groups with respect to the teaching methodology. Following completion of the tutorials, a post-test was administered to assess learning outcomes. The post-test consisted of three therapeutic problems, including two problems related to the tutorial topics and one problem unrelated to the tutorial topics. Marks from the post-test were graded and analyzed using Fischer's exact test.",
+     "quote": "Both these groups were taught two topics each by CBT and TRD during tutorials; however, the topics were switched with respect to method of teaching.",
+     "block": 1
+    },
+    {
+     "heading": "Post-Test Performance on Tutorial Topics",
+     "text": "In the post-test, therapeutic problems on diabetes mellitus and peptic ulcer were attempted by 85.41% of students from the CBT group and 73.49% of students from the TRD group. The CBT group achieved significantly higher average marks for these tutorial-related problems (4.23 &#xb1; 0.94; P < 0.001) than the TRD group (3.32 &#xb1; 0.92). Grade distributions demonstrated that significantly more CBT students achieved grade 3 (P < 0.001), while significantly fewer CBT students received grade 1 (P < 0.01) when compared to the TRD cohort.",
+     "quote": "In the post-test, the therapeutic problems on diabetes mellitus and peptic ulcer were attempted by 85.41% students from CBT and 73.49% from TRD group.",
+     "block": 2
+    },
+    {
+     "heading": "Sub-group Performance and Transferability to Unrelated Topics",
+     "text": "Comparison between the two case based teaching sub-groups revealed that fewer students in CBT2 obtained grade 1, whereas the proportion of students scoring higher grades was comparable between CBT1 and CBT2. In evaluating transferability of skills using an unrelated therapeutic problem on malaria, 7.29% of CBT students versus 18.07% of TRD students received a 0 grade, representing a statistically significant difference (P < 0.05). Additionally, significantly more students in the CBT group achieved a grade of 2 or higher on the malaria problem (P < 0.05).",
+     "quote": "For the therapeutic problem on malaria, 7.29% students from CBT and 18.07% from TRD received 0 grade (P &lt; 0.05).",
+     "block": 2
+    },
+    {
+     "heading": "Conclusions and Educational Impact",
+     "text": "The study concluded that using case based teaching during student tutorial sessions is superior to traditional teaching methods and facilitates the learning of rational pharmacotherapy. The statistical analysis confirmed consistent advantages for case based teaching across both directly taught tutorial topics and novel therapeutic problems. The authors recommend the integration of case based teaching into undergraduate medical pharmacology training to enhance student proficiency in clinical decision-making and rational prescribing practice.",
+     "quote": "Use of CBT during tutorials is better than TRD and facilitates learning of rational pharmacotherapy.",
+     "block": 3
+    }
+   ],
+   "training_suitable": "no",
+   "training_reason": "This publication is a medical-education study evaluating teaching methods in undergraduate medical students rather than presenting clinical or empirical biomedical data."
+  },
+  "model": "Jeradin Evidence Engine",
+  "generated_at": "2026-12-18T13:19:46.765Z",
+  "discarded": 0,
+  "passages": [],
+  "error": null,
+  "study_scope": "educational",
+  "scope_removed": 0
+ },
+ "J09": {
+  "analysis": {
+   "headline": "The American University of Beirut Faculty of Medicine implemented a team-based learning rational prescribing course for fourth-year medical students that improved student performance in prescription writing and formulary development.",
+   "findings": [
+    {
+     "finding": "The American University of Beirut Faculty of Medicine established twice-monthly rational prescribing sessions in June 2008 for fourth-year medical students during their internal medicine rotation.",
+     "quote": "Based on feedback from students and on recommendations of academic bodies, we have introduced, since June 2008, twice-monthly \"rational prescribing\" sessions during the required internal medicine rotation in year 4 of medical school.",
+     "block": 0
+    },
+    {
+     "finding": "Prescribing sessions were formatted around Team-based Learning and concluded with prescription writing and formulary development based on World Health Organization criteria.",
+     "quote": "All sessions were designed according to the innovative Team-based Learning format and concluded by having the students practice prescription writing and personal formulary development based on the World Health Organization criteria.",
+     "block": 0
+    },
+    {
+     "finding": "An 18-month evaluation demonstrated high student satisfaction and improved performance in prescription writing and personal formulary development.",
+     "quote": "Our 18-month experience showed that students were very satisfied with the course and the teaching approach, and that their performance on prescription writing and formulary development had improved.",
+     "block": 0
+    }
+   ],
+   "anatomy": [],
+   "pathogens": [],
+   "mechanism": [],
+   "cases": [],
+   "molecular": [],
+   "biotech": [],
+   "drugs": [],
+   "triples": [],
+   "overview": [
+    {
+     "heading": "Background",
+     "text": "Formal instruction in clinical pharmacology was historically absent from the curriculum at the American University of Beirut Faculty of Medicine. To address this educational gap, the institution evaluated student feedback and considered recommendations from academic bodies regarding the need for structured pharmacology instruction.",
+     "quote": "Formal teaching in clinical pharmacology was never part of the curriculum at the American University of Beirut Faculty of Medicine.",
+     "block": 0
+    },
+    {
+     "heading": "Curriculum Implementation",
+     "text": "In response to institutional recommendations and feedback from medical students, new twice-monthly rational prescribing sessions were introduced starting in June 2008. These educational sessions were embedded into the required internal medicine rotation for fourth-year medical students.",
+     "quote": "Based on feedback from students and on recommendations of academic bodies, we have introduced, since June 2008, twice-monthly \"rational prescribing\" sessions during the required internal medicine rotation in year 4 of medical school.",
+     "block": 0
+    },
+    {
+     "heading": "Instructional Methodology",
+     "text": "The educational initiative was built around an innovative Team-based Learning format across all sessions. At the conclusion of these interactive learning modules, medical students engaged in practical exercises focusing on prescription writing and personal formulary development guided by World Health Organization criteria.",
+     "quote": "All sessions were designed according to the innovative Team-based Learning format and concluded by having the students practice prescription writing and personal formulary development based on the World Health Organization criteria.",
+     "block": 0
+    },
+    {
+     "heading": "Educational Evaluation",
+     "text": "The outcomes of the curriculum implementation were evaluated over an 18-month experience. The evaluation assessed learner satisfaction with both the course content and the team-based pedagogical approach, as well as objective changes in student competencies.",
+     "quote": "Our 18-month experience showed that students were very satisfied with the course and the teaching approach, and that their performance on prescription writing and formulary development had improved.",
+     "block": 0
+    },
+    {
+     "heading": "Student Performance Results",
+     "text": "During the 18-month instructional period, students expressed high levels of satisfaction with the team-based learning course and teaching methods. Furthermore, student performance demonstrated measurable improvement in both practical prescription writing and personal formulary development.",
+     "quote": "Our 18-month experience showed that students were very satisfied with the course and the teaching approach, and that their performance on prescription writing and formulary development had improved.",
+     "block": 0
+    },
+    {
+     "heading": "Recommendations and Future Scope",
+     "text": "Team-based learning is recommended as an effective alternative approach for delivering clinical pharmacology education within medical school curricula. Additional research remains necessary to evaluate the broader impact of team-based learning on extra performance measures.",
+     "quote": "Although further studies are needed to explore the impact of team-based learning on additional performance measures, we recommend it as an effective alternative for teaching clinical pharmacology in medical schools.",
+     "block": 0
+    }
+   ],
+   "training_suitable": "no",
+   "training_reason": "This study focuses exclusively on medical education and curriculum evaluation for clinical pharmacology teaching without reporting empirical clinical, pharmacological, or physiological evidence."
+  },
+  "model": "Jeradin Evidence Engine",
+  "generated_at": "2026-12-18T13:19:46.777Z",
+  "discarded": 0,
+  "passages": [],
+  "error": null,
+  "study_scope": "educational",
+  "scope_removed": 0
+ },
+ "J10": {
+  "analysis": {
+   "headline": "In a phase 3 trial, dapagliflozin significantly reduced the risk of worsening heart failure or cardiovascular death compared with placebo in patients with heart failure and reduced ejection fraction, regardless of diabetes status.",
+   "findings": [
+    {
+     "finding": "First worsening heart failure events occurred in 10.0% of patients receiving dapagliflozin compared to 13.7% receiving placebo.",
+     "quote": "A first worsening heart failure event occurred in 237 patients (10.0%) in the dapagliflozin group and in 326 patients (13.7%) in the placebo group (hazard ratio, 0.70; 95% CI, 0.59 to 0.83).",
+     "block": 2
+    },
+    {
+     "finding": "Cardiovascular death occurred in 9.6% of patients in the dapagliflozin group compared to 11.5% in the placebo group.",
+     "quote": "Death from cardiovascular causes occurred in 227 patients (9.6%) in the dapagliflozin group and in 273 patients (11.5%) in the placebo group (hazard ratio, 0.82; 95% CI, 0.69 to 0.98); 276 patients (11.6%) and 329 patients (13.9%), respectively, died from any cause (hazard ratio, 0.83; 95% CI, 0.71 to 0.97).",
+     "block": 2
+    },
+    {
+     "finding": "Clinical benefits of dapagliflozin were consistent in patients with and without type 2 diabetes.",
+     "quote": "Findings in patients with diabetes were similar to those in patients without diabetes.",
+     "block": 2
+    },
+    {
+     "finding": "The incidence of adverse events related to volume depletion, renal dysfunction, and hypoglycemia was similar between dapagliflozin and placebo groups.",
+     "quote": "The frequency of adverse events related to volume depletion, renal dysfunction, and hypoglycemia did not differ between treatment groups.",
+     "block": 2
+    }
+   ],
+   "anatomy": [
+    {
+     "structure": "sodium-glucose cotransporter 2 (SGLT2)",
+     "system": "Not stated",
+     "level": "molecule",
+     "role": "Target of SGLT2 inhibitor drugs",
+     "effect": "Inhibited by dapagliflozin",
+     "quote": "inhibitors of sodium-glucose cotransporter 2 (SGLT2) reduce the risk of a first hospitalization for heart failure",
+     "block": 0
+    },
+    {
+     "structure": "heart",
+     "system": "cardiovascular",
+     "level": "organ",
+     "role": "Organ experiencing heart failure with reduced ejection fraction",
+     "effect": "Reduced risk of worsening heart failure events",
+     "quote": "patients with New York Heart Association class II, III, or IV heart failure and an ejection fraction of 40% or less",
+     "block": 1
+    }
+   ],
+   "pathogens": [],
+   "mechanism": [],
+   "cases": [],
+   "molecular": [
+    {
+     "category": "measurement",
+     "name": "ejection fraction",
+     "value": "40% or less",
+     "context": "Inclusion criterion for patients with heart failure in the phase 3 trial",
+     "quote": "an ejection fraction of 40% or less",
+     "block": 1
+    },
+    {
+     "category": "biomarker",
+     "name": "glucose",
+     "value": "Not stated",
+     "context": "Potential glucose-independent mechanisms of SGLT2 inhibitors",
+     "quote": "possibly through glucose-independent mechanisms",
+     "block": 0
+    }
+   ],
+   "biotech": [],
+   "drugs": [
+    {
+     "name": "dapagliflozin",
+     "drug_class": "inhibitors of sodium-glucose cotransporter 2 (SGLT2)",
+     "mechanism": "sodium-glucose cotransporter 2 (SGLT2) inhibition",
+     "stage": "phase 3",
+     "outcome": "Primary composite outcome of worsening heart failure or cardiovascular death occurred in 16.3% vs 21.2% with placebo (HR 0.74, P<0.001)",
+     "comparator": "placebo",
+     "adverse_effects": "Frequency of adverse events related to volume depletion, renal dysfunction, and hypoglycemia did not differ between treatment groups",
+     "quote": "In this phase 3, placebo-controlled trial, we randomly assigned 4744 patients with New York Heart Association class II, III, or IV heart failure and an ejection fraction of 40% or less to receive either dapagliflozin (at a dose of 10 mg once daily) or placebo, in addition to recommended therapy.",
+     "block": 1
+    }
+   ],
+   "triples": [
+    {
+     "subject": "dapagliflozin",
+     "relation": "reduces risk of",
+     "object": "first worsening heart failure event",
+     "evidence_type": "trial_result",
+     "quote": "A first worsening heart failure event occurred in 237 patients (10.0%) in the dapagliflozin group and in 326 patients (13.7%) in the placebo group (hazard ratio, 0.70; 95% CI, 0.59 to 0.83).",
+     "block": 2
+    },
+    {
+     "subject": "dapagliflozin",
+     "relation": "reduces risk of",
+     "object": "cardiovascular death",
+     "evidence_type": "trial_result",
+     "quote": "Death from cardiovascular causes occurred in 227 patients (9.6%) in the dapagliflozin group and in 273 patients (11.5%) in the placebo group (hazard ratio, 0.82; 95% CI, 0.69 to 0.98); 276 patients (11.6%) and 329 patients (13.9%), respectively, died from any cause (hazard ratio, 0.83; 95% CI, 0.71 to 0.97).",
+     "block": 2
+    }
+   ],
+   "overview": [
+    {
+     "heading": "Background",
+     "text": "In patients diagnosed with type 2 diabetes, inhibitors of sodium-glucose cotransporter 2 (SGLT2) reduce the risk of a first hospitalization for heart failure. These protective clinical effects are thought to occur potentially through glucose-independent mechanisms. However, additional clinical trial data were required to determine whether SGLT2 inhibitors provide therapeutic benefits in individuals with established heart failure and a reduced ejection fraction, regardless of whether type 2 diabetes is present or absent.",
+     "quote": "In patients with type 2 diabetes, inhibitors of sodium-glucose cotransporter 2 (SGLT2) reduce the risk of a first hospitalization for heart failure, possibly through glucose-independent mechanisms.",
+     "block": 0
+    },
+    {
+     "heading": "Study Design and Methods",
+     "text": "The DAPA-HF study was a phase 3, placebo-controlled randomized clinical trial. The trial enrolled 4744 patients diagnosed with New York Heart Association class II, III, or IV heart failure who had an ejection fraction of 40% or less. Participants were randomly allocated to receive either dapagliflozin at a dose of 10 mg once daily or placebo, added to standard recommended background therapy. The primary outcome was a composite endpoint of worsening heart failure (defined as hospitalization or an urgent visit requiring intravenous therapy for heart failure) or death from cardiovascular causes.",
+     "quote": "In this phase 3, placebo-controlled trial, we randomly assigned 4744 patients with New York Heart Association class II, III, or IV heart failure and an ejection fraction of 40% or less to receive either dapagliflozin (at a dose of 10 mg once daily) or placebo, in addition to recommended therapy.",
+     "block": 1
+    },
+    {
+     "heading": "Secondary Endpoints and Mortality",
+     "text": "Reductions were observed across individual components of the clinical endpoints. A first worsening heart failure event occurred in 237 patients (10.0%) in the dapagliflozin group compared with 326 patients (13.7%) in the placebo group (hazard ratio, 0.70; 95% confidence interval, 0.59 to 0.83). Cardiovascular death was reported in 227 patients (9.6%) receiving dapagliflozin versus 273 patients (11.5%) receiving placebo (hazard ratio, 0.82; 95% confidence interval, 0.69 to 0.98). All-cause mortality occurred in 276 patients (11.6%) in the dapagliflozin group and 329 patients (13.9%) in the placebo group (hazard ratio, 0.83; 95% confidence interval, 0.71 to 0.97).",
+     "quote": "A first worsening heart failure event occurred in 237 patients (10.0%) in the dapagliflozin group and in 326 patients (13.7%) in the placebo group (hazard ratio, 0.70; 95% CI, 0.59 to 0.83).",
+     "block": 2
+    },
+    {
+     "heading": "Diabetes Subgroup Analysis",
+     "text": "The study examined whether the effects of SGLT2 inhibition differed according to diabetes status at baseline. Findings among study participants with type 2 diabetes were similar to the results observed in patients without diabetes. This demonstrates that the reduction in worsening heart failure and cardiovascular mortality achieved with dapagliflozin occurs independently of glycemic status.",
+     "quote": "Findings in patients with diabetes were similar to those in patients without diabetes.",
+     "block": 2
+    },
+    {
+     "heading": "Safety and Adverse Events",
+     "text": "Safety evaluations examined specific predefined adverse events associated with SGLT2 inhibitor therapy. The trial measured the frequency of adverse events related to volume depletion, renal dysfunction, and hypoglycemia. The frequency of these adverse events did not differ between the dapagliflozin and placebo treatment groups during the follow-up period.",
+     "quote": "The frequency of adverse events related to volume depletion, renal dysfunction, and hypoglycemia did not differ between treatment groups.",
+     "block": 2
+    },
+    {
+     "heading": "Conclusion",
+     "text": "Among patients presenting with heart failure and a reduced ejection fraction, treatment with dapagliflozin led to a lower risk of worsening heart failure or death from cardiovascular causes compared with placebo. This benefit was observed regardless of whether patients had diabetes. The DAPA-HF trial was funded by AstraZeneca and is registered under ClinicalTrials.gov number NCT03036124.",
+     "quote": "Among patients with heart failure and a reduced ejection fraction, the risk of worsening heart failure or death from cardiovascular causes was lower among those who received dapagliflozin than among those who received placebo, regardless of the presence or absence of diabetes.",
+     "block": 3
+    }
+   ],
+   "training_suitable": "yes",
+   "training_reason": "The publication contains empirical data from a phase 3 randomized controlled trial evaluating the efficacy and safety of dapagliflozin in patients with heart failure and reduced ejection fraction."
+  },
+  "model": "Jeradin Evidence Engine",
+  "generated_at": "2026-12-18T13:20:31.730Z",
+  "discarded": 3,
+  "passages": [],
+  "error": null,
+  "study_scope": "biomedical",
+  "scope_removed": 0
+ }
+}

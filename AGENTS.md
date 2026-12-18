@@ -40,5 +40,5 @@ Keep the Atlassian Forge app self-contained in atlassian-forge/ (own package.jso
 Keep the Forge Rovo agent read-only with a separately exported action and dependency-injected Europe PMC retrieval; only returned abstract excerpts support citations, so research assistance never implies clinical verification or changes Jira/Confluence content.
 Cache successful publication analyses in publication_analyses (service-role only, keyed by evidence id) and serve them before calling the engine, so each paper is analysed once; failed analyses are never cached.
 Store dataset baskets as account-owned publication references with RLS; export only authenticated saved IDs using canonical sources and cached analyses, never regenerate during export, and require suitable analyses, permitted reuse terms and literal quote validation so saved papers do not imply training rights or verified findings.
-Pass every fresh and cached analysis through applyScopeGuard (teaching is never a drug or trial result); keep the benchmarks/pilot-j01-j10 test green.
-Pasted PMID/PMCID/DOI open /evidence/$id read-only; abstract-only records are never exported.
+Run all analyses, cached too, through applyScopeGuard; keep the benchmarks/pilot-j01-j10 test green.
+Pasted PMID/DOI lookups are read-only; abstract-only records are never exported.

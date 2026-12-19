@@ -1,9 +1,17 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+
+/** Reduced-motion preference that stays false until after hydration, so server and first client markup match. */
+export function useSafeReducedMotion() {
+  const reduced = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  return mounted && !!reduced;
+}
 
 export function ScrollStatement() {
   const ref = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 45%"] });
   const words = "Health information is everywhere. Understanding is what moves us forward.".split(" ");
   return <div ref={ref} className="landing-manifesto"><p className="landing-kicker">THE REASON WE EXIST</p><h2>{words.map((word, i) => <StatementWord key={i} word={word} progress={scrollYProgress} start={i / words.length} reduced={!!reduced} />)}</h2><p className="manifesto-caption">Connecting health evidence to human understanding.</p></div>;

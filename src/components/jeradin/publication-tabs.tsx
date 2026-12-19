@@ -10,6 +10,8 @@ import { isTrainingSuitable, type AnalysisResult } from '@/lib/publication-analy
 import { validateTrainingRecords, type ValidationReport } from '@/lib/training-validation';
 import type { EvidenceEntry } from '@/lib/health-evidence';
 import { OrganIllustration, PathogenIllustration } from './publication-illustrations';
+import { MoleculeViewer } from './molecule-viewer';
+import { BODY_REGIONS, bodyRegion } from '@/lib/body-regions';
 
 export function usePublicationAnalysis(id: string, enabled: boolean) {
   const run = useServerFn(getPublicationAnalysis);
@@ -33,14 +35,17 @@ export function AnalysisGate({ query, children }: { query: ReturnType<typeof use
 
 export function BodyAnatomyPanel({ r }: { r: AnalysisResult & { analysis: NonNullable<AnalysisResult['analysis']> } }) {
   const a = r.analysis;
+  const grouped = BODY_REGIONS.map(([id, label]) => ({ id, label, items: a.anatomy.filter(s => bodyRegion(s.structure, s.system) === id) })).filter(g => g.items.length);
+  const on = (id: string) => grouped.some(g => g.id === id) ? 'is-on' : '';
   return <>
+    {grouped.length > 0 && <><h3 className="pub-h">Body regions in this publication</h3><div className="pub-regions" data-testid="body-regions"><svg viewBox="0 0 100 150" role="img" aria-label={`Body outline highlighting: ${grouped.map(g => g.label).join(', ')}`}><g className={on('limbs')}><rect x="17" y="32" width="10" height="50" rx="5" /><rect x="73" y="32" width="10" height="50" rx="5" /><rect x="34" y="92" width="13" height="54" rx="6" /><rect x="53" y="92" width="13" height="54" rx="6" /></g><g className={on('head')}><circle cx="50" cy="13" r="10" /><rect x="45" y="22" width="10" height="7" /></g><rect className={on('chest')} x="30" y="29" width="40" height="24" rx="7" /><rect className={on('abdomen')} x="32" y="54" width="36" height="20" rx="3" /><rect className={on('pelvis')} x="32" y="75" width="36" height="16" rx="6" /></svg><ul>{grouped.map(g => <li key={g.id}><strong>{g.label}</strong><span>{[...new Set(g.items.map(s => s.structure))].join(', ')}</span></li>)}</ul></div></>}
     <h3 className="pub-h">Structures named in this publication</h3>
-    {a.anatomy.length ? <div className="pub-grid">{a.anatomy.map((s, i) => <article key={i} className="pub-card"><OrganIllustration name={`${s.structure} ${s.system}`} /><div><small>{[s.level, s.system].filter(stated).join(' · ')}</small><h4>{s.structure}</h4><dl className="pub-dl"><Field label="Role here" value={s.role} /><Field label="Stated effect" value={s.effect} /></dl><Cite block={s.block} quote={s.quote} /></div></article>)}</div> : <Empty>The publication does not name specific body structures.</Empty>}
+    {a.anatomy.length ? <div className="pub-grid">{grouped.flatMap(g => g.items).map((s, i) => <article key={i} className="pub-card"><OrganIllustration name={`${s.structure} ${s.system}`} /><div><small>{[BODY_REGIONS.find(([id]) => id === bodyRegion(s.structure, s.system))?.[1], s.level, s.system].filter(stated).join(' · ')}</small><h4>{s.structure}</h4><dl className="pub-dl"><Field label="Role here" value={s.role} /><Field label="Stated effect" value={s.effect} /></dl><Cite block={s.block} quote={s.quote} /></div></article>)}</div> : <Empty>The publication does not name specific body structures.</Empty>}
     <h3 className="pub-h">Pathogens</h3>
     {a.pathogens.length ? <div className="pub-grid">{a.pathogens.map((p, i) => <article key={i} className="pub-card"><PathogenIllustration kind={p.kind} name={p.name} /><div><small>{p.kind}</small><h4>{p.name}</h4><dl className="pub-dl"><Field label="Structure" value={p.morphology} /><Field label="Entry route" value={p.entry_route} /><Field label="Target / receptor" value={p.target} /></dl><Cite block={p.block} quote={p.quote} /></div></article>)}</div> : <Empty>No pathogen is described in this publication.</Empty>}
     <h3 className="pub-h">How it develops</h3>
     {a.mechanism.length ? <ol className="pub-steps">{a.mechanism.map((s, i) => <li key={i}><span>{i + 1}</span><div><h4>{s.step}</h4><p>{s.description}</p><Cite block={s.block} quote={s.quote} /></div></li>)}</ol> : <Empty>The publication does not describe a step-by-step mechanism.</Empty>}
-    <p className="jd-a-note">Illustrations are educational. Every label above is taken from the publication text.</p>
+    <p className="jd-a-note">Illustrations are educational. Every label above is taken from the publication text; body regions are grouped automatically from those names.</p>
   </>;
 }
 export function CasesPanel({ r, title = '' }: { r: AnalysisResult & { analysis: NonNullable<AnalysisResult['analysis']> }; title?: string }) {
@@ -76,7 +81,7 @@ export function DrugsPanel({ r }: { r: AnalysisResult & { analysis: NonNullable<
   const d = r.analysis.drugs;
   if (!d.length) return <Empty>No drugs, vaccines or interventions are evaluated in this publication.</Empty>;
   return <><h3 className="pub-h">Comparison</h3><div className="pub-table"><table><thead><tr><th>Intervention</th><th>Class</th><th>Mechanism</th><th>Stage</th><th>Outcome</th><th>Compared with</th><th>Adverse effects</th></tr></thead><tbody>{d.map((x, i) => <tr key={i}><td><strong>{x.name}</strong></td><td>{stated(x.drug_class) ?? '—'}</td><td>{stated(x.mechanism) ?? '—'}</td><td>{stated(x.stage) ?? '—'}</td><td>{stated(x.outcome) ?? '—'}</td><td>{stated(x.comparator) ?? '—'}</td><td>{stated(x.adverse_effects) ?? '—'}</td></tr>)}</tbody></table></div>
-    <h3 className="pub-h">Evidence for each intervention</h3>{d.map((x, i) => <div key={i} className="pub-evidence"><h4>{x.name}</h4><Cite block={x.block} quote={x.quote} /></div>)}<p className="jd-a-note">Only results reported in this publication are shown. Not medical advice.</p></>;
+    <h3 className="pub-h">Evidence for each intervention</h3>{d.map((x, i) => <div key={i} className="pub-evidence"><h4>{x.name}</h4><Cite block={x.block} quote={x.quote} />{d.findIndex(y => y.name.toLowerCase() === x.name.toLowerCase()) === i && <MoleculeViewer name={x.name} />}</div>)}<p className="jd-a-note">Only results reported in this publication are shown. Not medical advice.</p></>;
 }
 
 function download(name: string, text: string, type: string) {

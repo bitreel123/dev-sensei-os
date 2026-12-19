@@ -837,3 +837,25 @@
 .jd-assistant-message-assistant{display:block}.jd-assistant-message-assistant .jd-assistant-actions{grid-column:auto;margin-top:6px}.jd-assistant-message-assistant .jd-assistant-message-content h2,.jd-assistant-message-assistant .jd-assistant-message-content h3{font-weight:700;margin-top:12px}
 .jd-assistant-sources{margin-top:12px;border-top:1px solid var(--jd-line);padding-top:10px}.jd-assistant-sources h3{font-size:12px;font-weight:700;margin-bottom:6px}.jd-assistant-sources ol{display:grid;gap:6px;font-size:12px;line-height:1.5}.jd-assistant-sources li span{font-weight:700}.jd-assistant-sources a{text-decoration:underline;text-underline-offset:2px}.jd-assistant-sources small{display:block;color:var(--muted-foreground);font-size:11px}
 .jd-assistant-thinking{font-size:13px;color:var(--muted-foreground);animation:pulse 1.6s ease-in-out infinite}
+
+/* Publication body-region map, molecule viewer and saved searches */
+.pub-regions { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 1.25rem; align-items: center; border: 1px solid var(--border); border-radius: .75rem; padding: 1rem; background: var(--card); }
+.pub-regions svg { width: 100%; height: auto; }
+.pub-regions svg rect, .pub-regions svg circle { fill: var(--muted); stroke: var(--border); stroke-width: 1; }
+.pub-regions svg .is-on, .pub-regions svg .is-on rect, .pub-regions svg .is-on circle { fill: color-mix(in oklab, var(--destructive) 55%, transparent); stroke: var(--foreground); }
+.pub-regions ul { display: grid; gap: .6rem; }
+.pub-regions li { display: grid; gap: .1rem; font-size: .9rem; }
+.pub-regions li span { color: var(--muted-foreground); overflow-wrap: anywhere; }
+.pub-molecule { margin-top: .75rem; }
+.pub-molecule figure { border: 1px solid var(--border); border-radius: .75rem; overflow: hidden; background: var(--card); }
+.pub-molecule-stage { height: 300px; background: var(--muted); }
+.pub-molecule-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding: .4rem .75rem; border-top: 1px solid var(--border); }
+.pub-molecule-bar ul { display: flex; flex-wrap: wrap; gap: .75rem; font-size: .8rem; }
+.pub-molecule-bar li { display: inline-flex; align-items: center; gap: .3rem; }
+.pub-molecule-bar i { width: .7rem; height: .7rem; border-radius: 999px; border: 1px solid var(--border); }
+.pub-molecule figcaption { padding: .6rem .75rem; font-size: .8rem; color: var(--muted-foreground); border-top: 1px solid var(--border); }
+.pub-molecule figcaption a { text-decoration: underline; }
+.je-saved { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; padding: .75rem 1rem 0; font-size: .875rem; }
+.je-saved ul { display: flex; flex-wrap: wrap; gap: .1rem .6rem; min-width: 0; }
+.je-saved li { display: inline-flex; align-items: center; min-width: 0; }
+@media (max-width: 480px) { .pub-regions { grid-template-columns: 72px minmax(0, 1fr); gap: .85rem; } .pub-molecule-stage { height: 240px; } }

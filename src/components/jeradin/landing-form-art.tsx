@@ -1,5 +1,6 @@
 import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import { useSafeReducedMotion } from "./landing-motion";
 
 const Scene = lazy(() => import("./landing-form-scene"));
 
@@ -40,13 +41,13 @@ export function LandingFormArt({ url, alt, width, height }: { url: string; alt: 
 /** Words rise in one after another when the line scrolls into view. */
 const tags = { h2: motion.h2, h3: motion.h3, p: motion.p };
 export function FormWords({ text, as = "h3", className = "" }: { text: string; as?: "h2" | "h3" | "p"; className?: string }) {
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
   const Tag = tags[as];
   const words = text.split(" ");
-  return <Tag className={className} aria-label={text} initial={reduced ? false : "hidden"} whileInView="shown" viewport={{ once: true, amount: 0.5 }} variants={{ hidden: {}, shown: { transition: { staggerChildren: 0.07 } } }}>{words.map((word, i) => <span key={i} className="form-word" aria-hidden="true"><motion.span variants={{ hidden: { y: "105%", opacity: 0 }, shown: { y: 0, opacity: 1, transition: { duration: 0.65, ease: [0.2, 0.7, 0.2, 1] } } }}>{word}</motion.span>{i < words.length - 1 ? " " : ""}</span>)}</Tag>;
+  return <Tag className={className} aria-label={text} initial="hidden" whileInView="shown" viewport={{ once: true, amount: 0.5 }} variants={{ hidden: {}, shown: { transition: { staggerChildren: reduced ? 0 : 0.07 } } }}>{words.map((word, i) => <span key={i} className="form-word" aria-hidden="true"><motion.span variants={{ hidden: { y: "105%", opacity: 0 }, shown: { y: 0, opacity: 1, transition: { duration: reduced ? 0 : 0.65, ease: [0.2, 0.7, 0.2, 1] } } }}>{word}</motion.span>{i < words.length - 1 ? " " : ""}</span>)}</Tag>;
 }
 
 export function FormList({ items, className = "" }: { items: string[]; className?: string }) {
-  const reduced = useReducedMotion();
-  return <ul className={className}>{items.map((item, i) => <motion.li key={item} initial={reduced ? false : { opacity: 0, x: -18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.8 }} transition={{ duration: 0.55, delay: 0.25 + i * 0.14 }}>{item}</motion.li>)}</ul>;
+  const reduced = useSafeReducedMotion();
+  return <ul className={className}>{items.map((item, i) => <motion.li key={item} initial={{ opacity: 0, x: -18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.8 }} transition={reduced ? { duration: 0 } : { duration: 0.55, delay: 0.25 + i * 0.14 }}>{item}</motion.li>)}</ul>;
 }

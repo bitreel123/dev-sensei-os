@@ -1,6 +1,6 @@
 import type { EvidenceEntry } from './health-evidence';
 import { reusableLicense, type ArticleContent } from './health-article';
-import { ENGINE_NAME, isTrainingSuitable, LIST_KEYS, type AnalysisResult } from './publication-analysis';
+import { applyScopeGuard, ENGINE_NAME, isTrainingSuitable, LIST_KEYS, trainingGate, type AnalysisResult } from './publication-analysis';
 import { validateTrainingRecords, type TrainingRecord } from './training-validation';
 
 export type BundlePaper = { entry: EvidenceEntry; content: ArticleContent | null; result: AnalysisResult | null };
@@ -36,4 +36,20 @@ export function serializeDatasetBundle(records: TrainingRecord[], format: 'jsonl
   if (format === 'jsonl') return records.map(record => JSON.stringify(record)).join('\n');
   const columns = [...new Set(records.flatMap(record => Object.keys(record)))];
   return [columns.map(csvCell).join(','), ...records.map(record => columns.map(key => csvCell(record[key])).join(','))].join('\r\n');
+}
+// Dataset builder: the record types a user can keep in an export.
+export const RECORD_TYPES: Record<typeof LIST_KEYS[number], string> = { findings: 'Key findings', triples: 'Knowledge triples', drugs: 'Drugs & interventions', pathogens: 'Pathogens', anatomy: 'Body structures', mechanism: 'Mechanism steps', cases: 'Cases', molecular: 'Molecular data', biotech: 'Biotech methods', overview: 'Overview sections' };
+export function filterRecordTypes<T extends { task: string }>(records: T[], types: readonly string[]): T[] {
+  const allowed = new Set(types);
+  return records.filter(record => allowed.has(record.task));
+}
+// Side-by-side comparison of saved papers, built only from their saved, scope-guarded analyses.
+export type ComparisonRow = { id: string; title: string; analysed: boolean; gate: string; interventions: string[]; pathogens: string[]; structures: string[]; findings: number; triples: number; topFinding: string };
+const distinct = (names: string[]) => names.map(n => n.trim()).filter((n, i, all) => n && all.findIndex(other => other.toLowerCase() === n.toLowerCase()) === i).slice(0, 6);
+export function comparePapers(papers: { id: string; title: string; result: AnalysisResult | null }[]): ComparisonRow[] {
+  return papers.map(({ id, title, result }) => {
+    const guarded = result ? applyScopeGuard(result) : null;
+    const a = guarded?.analysis ?? null;
+    return { id, title, analysed: !!a, gate: (guarded && trainingGate(guarded)?.label) || 'Not analysed yet', interventions: distinct(a?.drugs.map(d => d.name) ?? []), pathogens: distinct(a?.pathogens.map(x => x.name) ?? []), structures: distinct(a?.anatomy.map(x => x.structure) ?? []), findings: a?.findings.length ?? 0, triples: a?.triples.length ?? 0, topFinding: a?.findings[0]?.finding ?? '' };
+  });
 }

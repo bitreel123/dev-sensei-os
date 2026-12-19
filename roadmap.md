@@ -1,5 +1,10 @@
 # Jeradin presentation
 
+## Dec 19 follow-up
+- [x] Landing wording: exports are live, anatomy is a preview, monitoring in development.
+- [x] Phone-size and reduced-motion check of the landing formation section; fixed reduced-motion hydration mismatch.
+- [ ] Basket export under Ayomide's own account: she has no Jeradin account yet (needs her to sign up).
+
 ## Landing formation section
 - [x] Add three supplied ink illustrations after the preview note, each forming from Three.js particles, with animated copy and world-regions text.
 
@@ -83,9 +88,9 @@
 - [x] Training gate badge on every publication page (suitable / excluded with reason).
 - [x] Clinical-scope guard plus the J01–J10 blind-pilot benchmark in the automated tests (`bun run test`, live rerun `bun run benchmark:pilot`).
 - [ ] Gemini schema extraction (pathogen, cases, organs, mechanisms, treatments) on each ingested report
-- [ ] Saved searches, collections and account-saved work
-- [ ] Cross-report comparison table per pathogen/topic
-- [ ] Dataset builder: pick reports → filter fields → export JSONL/CSV/Parquet
+- [x] Saved searches in Search Explorer (account-private, verified with a test account). Collections beyond the basket not built.
+- [x] Side-by-side comparison of saved papers on Datasets (from saved analyses only).
+- [x] Dataset builder: pick saved papers and record types, export JSONL/CSV. Parquet not built.
 - [x] Connect AI Assistant to open research with citations
 - [x] Move pricing/account/login pages to white theme
 
@@ -93,7 +98,8 @@
 - [x] Hide AI provider names; in-depth grounded overview; centered reader; publication details on overview; training suitability gate, charts and data test.
 - [x] Save each publication's analysis so it runs once.
 - [x] Cases: add linked official outbreak news reports (WHO).
-- [ ] Body anatomy: separated body regions and generated educational clinical-imaging illustrations.
+- [x] Body anatomy: structures grouped by body region with a highlighted outline. Generated clinical-imaging illustrations not built (would not be evidence-grounded).
+- [x] Drug development: rotating 3D reference structure for named small-molecule drugs.
 - [ ] Search: Google/Bing-style topic report built from many sources (incl. Wikipedia) with feature image and training report.
 
 ## Codegeist: Jeradin for Atlassian (one step at a time)

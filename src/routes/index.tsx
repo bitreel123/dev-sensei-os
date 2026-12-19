@@ -1,12 +1,12 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Activity, FileText, Globe2, Menu, Plus, Minus, X, MoveUpRight } from "lucide-react";
-import { motion, useReducedMotion, useScroll } from "motion/react";
+import { motion, useScroll } from "motion/react";
 import { Button } from "@/components/ui/button";
 import biomedicalImage from "@/assets/biomedical-sand.jpg";
 import anatomyImage from "@/assets/anatomy-research.jpg";
 import grain from "@/assets/jeradin-grain.png.asset.json";
-import { ScrollStatement, EvidenceAnimation } from "@/components/jeradin/landing-motion";
+import { ScrollStatement, EvidenceAnimation, useSafeReducedMotion } from "@/components/jeradin/landing-motion";
 import { LandingImageArt } from "@/components/jeradin/landing-image-art";
 import neuralPortrait from "@/assets/research-neural-portrait.jpg.asset.json";
 import platformDna from "@/assets/platform-glass-dna.jpg.asset.json";
@@ -33,8 +33,8 @@ export const Route = createFileRoute("/")({
 });
 
 function Reveal({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  const reduced = useReducedMotion();
-  return <motion.div className={className} initial={reduced ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.7 }}>{children}</motion.div>;
+  const reduced = useSafeReducedMotion();
+  return <motion.div className={className} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: reduced ? 0 : 0.7 }}>{children}</motion.div>;
 }
 function Brand() { return <Link to="/" className="landing-brand" aria-label="Jeradin home"><span className="brand-symbol"><Activity size={22} strokeWidth={1.5} /></span>jeradin<span className="brand-dot">®</span></Link>; }
 function LandingHeader() {
@@ -100,12 +100,12 @@ function Platform() {
     <div className="landing-structured-image">
       <LandingImageArt url={neuralPortrait.url} alt="Translucent human profile with intricate golden neural connections" portrait />
       <div className="landing-container"><ScrollStatement /></div>
-      <div className="landing-container structured-image-content"><Reveal className="structured-glass"><p className="landing-kicker">HEALTH EVIDENCE / STRUCTURED INTELLIGENCE</p><h2>From research.<br /><em>To model-ready data.</em></h2><p>Turning health research and information into structured, traceable datasets for AI training and evaluation.</p><span className="structured-image-footnote">Our vision. Dataset creation and exports are in development.</span></Reveal></div>
+      <div className="landing-container structured-image-content"><Reveal className="structured-glass"><p className="landing-kicker">HEALTH EVIDENCE / STRUCTURED INTELLIGENCE</p><h2>From research.<br /><em>To model-ready data.</em></h2><p>Turning health research and information into structured, traceable datasets for AI training and evaluation.</p><span className="structured-image-footnote">Save papers and export quote-checked records today. Automated checks are not expert review.</span></Reveal></div>
     </div>
     <div className="landing-platform-image">
       <LandingImageArt url={platformDna.url} alt="Glass-like DNA double helix" />
       <div className="landing-container"><Reveal className="platform-story"><p className="landing-kicker">THE JERADIN PLATFORM</p><h2>Research with context.<br /><em>Anatomy with meaning.</em></h2><p>One workspace for health evidence and the human body. Built for researchers, students and life-science teams.</p><a href="#intelligence" className="story-link">Discover the intelligence <ArrowUpRight size={18} /></a></Reveal></div>
-    </div><div className="landing-container"><div className="landing-development-note"><span className="announcement-dot" /><p>The workspace and anatomy are previews. Automated intelligence, monitoring and research exports are in development.</p></div></div></section>;
+    </div><div className="landing-container"><div className="landing-development-note"><span className="announcement-dot" /><p>Research search, structured reports and dataset exports are live. Anatomy is an educational preview; monitoring is in development.</p></div></div></section>;
 }
 function Formation() {
   return <section className="landing-section landing-formation" aria-labelledby="formation-title"><div className="landing-container">
@@ -137,7 +137,7 @@ function ResearchStory() {
 }
 const faqs = [
   ["Who is Jeradin for?", "Researchers, students, educators and life-science teams."],
-  ["What can I use today?", "Explore the workspace and anatomy preview; automated search, monitoring and exports are still in development."],
+  ["What can I use today?", "Search open research, read structured reports with source quotes, save papers and export datasets. Anatomy is an educational preview; monitoring is still in development."],
   ["Does Jeradin diagnose or suggest treatment?", "No—Jeradin supports education and research, not diagnosis, treatment or clinical decisions."],
   ["How does Jeradin handle uncertainty?", "Our evidence tools are being designed to show conflicting findings, limitations and source context."],
   ["Can I download datasets and reports?", "PDF, CSV and JSON exports are planned, with usage and reuse terms published when available."],

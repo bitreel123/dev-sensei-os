@@ -36,6 +36,20 @@
       "when": 1796541396505,
       "tag": "0004_create_dataset_papers",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797695652641,
+      "tag": "0005_create_saved_searches",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797695716321,
+      "tag": "0006_saved_searches_policy_speed",
+      "breakpoints": true
     }
   ]
 }

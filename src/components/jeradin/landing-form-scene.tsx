@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { BufferAttribute, BufferGeometry, Color, ShaderMaterial } from "three";
+import { BufferAttribute, BufferGeometry, Color, type Group, MeshBasicMaterial, ShaderMaterial, SRGBColorSpace, Texture } from "three";
 
 const GRID = 250;
 const vertexShader = `
@@ -32,7 +32,7 @@ void main() {
   #include <colorspace_fragment>
 }`;
 
-type Sample = { geometry: BufferGeometry; width: number; height: number };
+type Sample = { geometry: BufferGeometry; texture: Texture; width: number; height: number };
 
 // Turn the dark strokes of the illustration into particle targets.
 function sampleImage(image: HTMLImageElement, limit: number): Sample | null {
@@ -48,7 +48,8 @@ function sampleImage(image: HTMLImageElement, limit: number): Sample | null {
   const found: number[] = [];
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const i = (y * w + x) * 4;
-    const dark = 1 - ((pixels[i] ?? 255) + (pixels[i + 1] ?? 255) + (pixels[i + 2] ?? 255)) / 765;
+    // The artwork has no background: ink is whatever is opaque and dark.
+    const dark = ((pixels[i + 3] ?? 0) / 255) * (1 - ((pixels[i] ?? 255) + (pixels[i + 1] ?? 255) + (pixels[i + 2] ?? 255)) / 765);
     if (dark > 0.2 && Math.random() < dark * 1.15) found.push(x, y, dark);
   }
   const total = found.length / 3;
@@ -59,9 +60,10 @@ function sampleImage(image: HTMLImageElement, limit: number): Sample | null {
   for (let n = 0; n < total; n++) {
     if (Math.random() > keep) continue;
     const x = found[n * 3] ?? 0, y = found[n * 3 + 1] ?? 0, dark = found[n * 3 + 2] ?? 0;
-    position.push((x / w - 0.5) * width, (0.5 - y / h) * height, 0);
+    // Darker ink sits closer to the viewer, so the drawing has depth when it turns.
+    position.push((x / w - 0.5) * width, (0.5 - y / h) * height, 0.015 + dark * 0.07 * Math.random());
     const angle = Math.random() * Math.PI * 2, radius = 0.35 + Math.random() * 0.75;
-    start.push(Math.cos(angle) * radius, Math.sin(angle) * radius, 0);
+    start.push(Math.cos(angle) * radius, Math.sin(angle) * radius, (Math.random() - 0.5) * 1.4);
     seed.push(Math.random()); alpha.push(Math.min(1, 0.35 + dark));
   }
   const geometry = new BufferGeometry();
@@ -69,16 +71,23 @@ function sampleImage(image: HTMLImageElement, limit: number): Sample | null {
   geometry.setAttribute("aStart", new BufferAttribute(new Float32Array(start), 3));
   geometry.setAttribute("aSeed", new BufferAttribute(new Float32Array(seed), 1));
   geometry.setAttribute("aAlpha", new BufferAttribute(new Float32Array(alpha), 1));
-  return { geometry, width, height };
+  const texture = new Texture(image);
+  texture.colorSpace = SRGBColorSpace;
+  texture.needsUpdate = true;
+  return { geometry, texture, width, height };
 }
 
-type Props = { url: string; active: boolean; reduced: boolean; onReady: () => void; onFormed: () => void };
+type Props = { url: string; active: boolean; reduced: boolean; cover: boolean; onReady: () => void; onFormed: () => void };
 
-function Particles({ url, active, reduced, onReady, onFormed }: Props) {
+function Particles({ url, active, reduced, cover, onReady, onFormed }: Props) {
   const { viewport, size, gl, invalidate } = useThree();
   const [sample, setSample] = useState<Sample | null>(null);
   const progress = useRef(0);
   const formed = useRef(false);
+  const group = useRef<Group>(null);
+  const pointer = useRef({ x: 0, y: 0 });
+  const clock = useRef(0);
+  const plate = useMemo(() => new MeshBasicMaterial({ transparent: true, opacity: 0, depthTest: false, depthWrite: false }), []);
   const material = useMemo(() => new ShaderMaterial({
     vertexShader, fragmentShader, transparent: true, depthTest: false,
     uniforms: { uProgress: { value: 0 }, uTime: { value: 0 }, uSize: { value: 2 }, uFade: { value: 1 }, uColor: { value: new Color() } },
@@ -94,8 +103,23 @@ function Particles({ url, active, reduced, onReady, onFormed }: Props) {
     image.src = url;
     return () => { cancelled = true; };
   }, [url, onReady]);
-  useEffect(() => () => { sample?.geometry.dispose(); }, [sample]);
-  useEffect(() => () => material.dispose(), [material]);
+  useEffect(() => {
+    if (sample) { plate.map = sample.texture; plate.needsUpdate = true; }
+    return () => { sample?.geometry.dispose(); sample?.texture.dispose(); };
+  }, [sample, plate]);
+  useEffect(() => () => { material.dispose(); plate.dispose(); }, [material, plate]);
+  // The drawing leans toward the pointer; on touch screens it leans as the page scrolls.
+  useEffect(() => {
+    if (reduced) return;
+    const move = (event: PointerEvent) => {
+      if (event.pointerType === "touch") return;
+      const box = gl.domElement.getBoundingClientRect();
+      pointer.current.x = Math.max(-1, Math.min(1, (event.clientX - (box.left + box.width / 2)) / (window.innerWidth / 2)));
+      pointer.current.y = Math.max(-1, Math.min(1, (event.clientY - (box.top + box.height / 2)) / (window.innerHeight / 2)));
+    };
+    window.addEventListener("pointermove", move, { passive: true });
+    return () => window.removeEventListener("pointermove", move);
+  }, [gl, reduced]);
   useEffect(() => {
     const probe = document.createElement("canvas").getContext("2d");
     if (probe) {
@@ -107,7 +131,7 @@ function Particles({ url, active, reduced, onReady, onFormed }: Props) {
     }
   }, [gl, material]);
   // The canvas overhangs its frame by 8% a side so gathering particles are not clipped.
-  const fit = sample ? Math.min(viewport.width / sample.width, viewport.height / sample.height) / 1.16 : 1;
+  const fit = sample ? (cover ? Math.max : Math.min)(viewport.width / sample.width, viewport.height / sample.height) / 1.16 : 1;
   useEffect(() => {
     const longSide = fit * (size.width / viewport.width);
     if (material.uniforms["uSize"]) material.uniforms["uSize"].value = Math.max(1.4, (longSide / GRID) * 1.25) * gl.getPixelRatio();
@@ -123,15 +147,29 @@ function Particles({ url, active, reduced, onReady, onFormed }: Props) {
     if (progress.current >= 1) {
       if (!formed.current) { formed.current = true; onFormed(); }
       // The crisp illustration takes over; particles stay as a faint shimmer.
-      if (u["uFade"]) u["uFade"].value = Math.max(0.3, u["uFade"].value - step * 0.5);
+      if (u["uFade"]) u["uFade"].value = Math.max(0.4, u["uFade"].value - step * 0.5);
+      plate.opacity = Math.min(1, plate.opacity + step * 0.7);
+    }
+    const body = group.current;
+    if (body && !reduced && active) {
+      clock.current += step;
+      const box = gl.domElement.getBoundingClientRect();
+      const scroll = Math.max(-1, Math.min(1, (box.top + box.height / 2 - window.innerHeight / 2) / window.innerHeight));
+      const targetY = pointer.current.x * 0.3 + Math.sin(clock.current * 0.45) * 0.07;
+      const targetX = pointer.current.y * 0.16 + scroll * 0.22 + Math.cos(clock.current * 0.35) * 0.025;
+      body.rotation.y += (targetY - body.rotation.y) * Math.min(1, step * 3);
+      body.rotation.x += (targetX - body.rotation.x) * Math.min(1, step * 3);
     }
   });
   if (!sample) return null;
-  return <points geometry={sample.geometry} material={material} scale={[fit, fit, 1]} frustumCulled={false} />;
+  return <group ref={group} scale={[fit, fit, fit]}>
+    <mesh material={plate} renderOrder={0}><planeGeometry args={[sample.width, sample.height]} /></mesh>
+    <points geometry={sample.geometry} material={material} frustumCulled={false} renderOrder={1} />
+  </group>;
 }
 
 export default function LandingFormScene(props: Props) {
-  return <Canvas aria-hidden="true" flat dpr={[1, 1.5]} frameloop={props.active || props.reduced ? "always" : "demand"} orthographic camera={{ position: [0, 0, 5], zoom: 100 }} gl={{ alpha: true, antialias: false }}>
+  return <Canvas aria-hidden="true" flat dpr={[1, 1.5]} frameloop={props.active || props.reduced ? "always" : "demand"} camera={{ position: [0, 0, 5], fov: 28 }} gl={{ alpha: true, antialias: false }}>
     <Particles {...props} />
   </Canvas>;
 }

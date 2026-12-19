@@ -11,9 +11,9 @@ import { LandingImageArt } from "@/components/jeradin/landing-image-art";
 import neuralPortrait from "@/assets/research-neural-portrait.jpg.asset.json";
 import platformDna from "@/assets/platform-glass-dna.jpg.asset.json";
 import { LandingFormArt, FormWords, FormList } from "@/components/jeradin/landing-form-art";
-import formDna from "@/assets/form-dna.jpg.asset.json";
-import formNeurons from "@/assets/form-neurons.jpg.asset.json";
-import formHead from "@/assets/form-head.jpg.asset.json";
+import formDna from "@/assets/form-dna.png.asset.json";
+import formNeurons from "@/assets/form-neurons.png.asset.json";
+import formHead from "@/assets/form-head.png.asset.json";
 
 const AnatomyWalkthrough = lazy(() => import("@/components/jeradin/anatomy-walkthrough"));
 const Typography = lazy(() => import("@/components/jeradin/landing-typography"));
@@ -109,16 +109,16 @@ function Platform() {
 }
 function Formation() {
   return <section className="landing-section landing-formation" aria-labelledby="formation-title"><div className="landing-container">
-    <div className="formation-intro"><p className="landing-kicker">WHAT JERADIN BRINGS TOGETHER</p><FormWords as="h2" text="Scattered research in. One clear picture out." /><Reveal><p>Three things happen when you open a publication on Jeradin.</p></Reveal></div>
-    <div className="formation-row">
+    <div className="formation-stage is-dna">
       <LandingFormArt url={formDna.url} alt="Ink illustration of a DNA double helix" width={420} height={846} />
+      <div className="formation-intro"><p className="landing-kicker">WHAT JERADIN BRINGS TOGETHER</p><FormWords as="h2" text="Scattered research in. One clear picture out." /><Reveal><p>Three things happen when you open a publication on Jeradin.</p></Reveal></div>
       <div className="formation-copy"><p className="landing-kicker">01 / STRUCTURED EVIDENCE</p><FormWords text="Every finding, traced to its sentence." /><Reveal><p>Jeradin reads the paper and pulls out what matters. Each item stays tied to the exact words it came from.</p></Reveal><FormList className="formation-tags" items={["Genes", "Pathogens", "Treatments", "Outcomes"]} /></div>
     </div>
-    <div className="formation-row is-reversed">
-      <LandingFormArt url={formNeurons.url} alt="Ink illustration of a network of connected neurons" width={736} height={736} />
+    <div className="formation-stage is-neurons">
+      <LandingFormArt cover url={formNeurons.url} alt="Ink illustration of a network of connected neurons" width={736} height={736} />
       <div className="formation-copy"><p className="landing-kicker">02 / A WORLD OF HEALTH KNOWLEDGE</p><FormWords text="Health knowledge has no borders." /><Reveal><p>Studies and outbreak reports are published on every continent. Jeradin connects them in one searchable place.</p></Reveal><FormList className="formation-regions" items={["Africa", "Asia", "Europe", "The Americas", "Middle East", "Oceania"]} /><FormList className="formation-tags" items={["Publications", "Outbreak reports", "Clinical studies", "Case reports"]} /></div>
     </div>
-    <div className="formation-row">
+    <div className="formation-stage is-head">
       <LandingFormArt url={formHead.url} alt="Ink anatomical illustration of a human head in profile showing the brain, muscles and nerves" width={736} height={846} />
       <div className="formation-copy"><p className="landing-kicker">03 / ANATOMY IN CONTEXT</p><FormWords text="See where the science points." /><Reveal><p>When a paper names an organ, Jeradin shows it on the body, so the research is easier to picture.</p><span className="formation-footnote">Educational anatomy. Not a diagnosis.</span></Reveal><Link to="/app" className="story-link">Search the evidence <ArrowUpRight size={18} /></Link></div>
     </div>

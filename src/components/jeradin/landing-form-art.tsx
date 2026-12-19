@@ -12,7 +12,7 @@ class SceneBoundary extends Component<{ children: ReactNode; onError: () => void
 }
 
 /** Illustration that assembles itself from particles, then settles into the still image. */
-export function LandingFormArt({ url, alt, width, height }: { url: string; alt: string; width: number; height: number }) {
+export function LandingFormArt({ url, alt, width, height, cover = false }: { url: string; alt: string; width: number; height: number; cover?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);
   const [active, setActive] = useState(false);
@@ -27,14 +27,15 @@ export function LandingFormArt({ url, alt, width, height }: { url: string; alt: 
     setMounted(true);
     const element = ref.current;
     if (!element) return;
-    const observer = new IntersectionObserver(([entry]) => setActive(entry?.isIntersecting ?? false), { threshold: 0.2 });
+    const observer = new IntersectionObserver(([entry]) => setActive(entry?.isIntersecting ?? false), { threshold: 0.12 });
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
-  const still = formed || failed || reduced || !mounted;
-  return <div ref={ref} className="landing-form-art" style={{ aspectRatio: `${width} / ${height}` }} data-scene-ready={ready ? "true" : undefined} data-formed={still ? "true" : undefined}>
+  // The still image only stands in when the 3D scene cannot run.
+  const fallback = failed || reduced || !mounted;
+  return <div ref={ref} className={cover ? "landing-form-art is-cover" : "landing-form-art"} style={{ aspectRatio: `${width} / ${height}` }} data-scene-ready={ready ? "true" : undefined} data-formed={formed || fallback ? "true" : undefined} data-static={fallback ? "true" : undefined}>
     <img src={url} alt={alt} loading="lazy" width={width} height={height} />
-    {mounted && !failed && <div className="landing-form-canvas"><SceneBoundary onError={onError}><Suspense fallback={null}><Scene url={url} active={active} reduced={reduced} onReady={onReady} onFormed={onFormed} /></Suspense></SceneBoundary></div>}
+    {mounted && !failed && !reduced && <div className="landing-form-canvas"><SceneBoundary onError={onError}><Suspense fallback={null}><Scene url={url} active={active} reduced={reduced} cover={cover} onReady={onReady} onFormed={onFormed} /></Suspense></SceneBoundary></div>}
   </div>;
 }
 

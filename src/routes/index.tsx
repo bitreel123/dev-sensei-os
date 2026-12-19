@@ -10,6 +10,10 @@ import { ScrollStatement, EvidenceAnimation } from "@/components/jeradin/landing
 import { LandingImageArt } from "@/components/jeradin/landing-image-art";
 import neuralPortrait from "@/assets/research-neural-portrait.jpg.asset.json";
 import platformDna from "@/assets/platform-glass-dna.jpg.asset.json";
+import { LandingFormArt, FormWords, FormList } from "@/components/jeradin/landing-form-art";
+import formDna from "@/assets/form-dna.jpg.asset.json";
+import formNeurons from "@/assets/form-neurons.jpg.asset.json";
+import formHead from "@/assets/form-head.jpg.asset.json";
 
 const AnatomyWalkthrough = lazy(() => import("@/components/jeradin/anatomy-walkthrough"));
 const Typography = lazy(() => import("@/components/jeradin/landing-typography"));
@@ -103,6 +107,23 @@ function Platform() {
       <div className="landing-container"><Reveal className="platform-story"><p className="landing-kicker">THE JERADIN PLATFORM</p><h2>Research with context.<br /><em>Anatomy with meaning.</em></h2><p>One workspace for health evidence and the human body. Built for researchers, students and life-science teams.</p><a href="#intelligence" className="story-link">Discover the intelligence <ArrowUpRight size={18} /></a></Reveal></div>
     </div><div className="landing-container"><div className="landing-development-note"><span className="announcement-dot" /><p>The workspace and anatomy are previews. Automated intelligence, monitoring and research exports are in development.</p></div></div></section>;
 }
+function Formation() {
+  return <section className="landing-section landing-formation" aria-labelledby="formation-title"><div className="landing-container">
+    <div className="formation-intro"><p className="landing-kicker">WHAT JERADIN BRINGS TOGETHER</p><FormWords as="h2" text="Scattered research in. One clear picture out." /><Reveal><p>Three things happen when you open a publication on Jeradin.</p></Reveal></div>
+    <div className="formation-row">
+      <LandingFormArt url={formDna.url} alt="Ink illustration of a DNA double helix" width={420} height={846} />
+      <div className="formation-copy"><p className="landing-kicker">01 / STRUCTURED EVIDENCE</p><FormWords text="Every finding, traced to its sentence." /><Reveal><p>Jeradin reads the paper and pulls out what matters. Each item stays tied to the exact words it came from.</p></Reveal><FormList className="formation-tags" items={["Genes", "Pathogens", "Treatments", "Outcomes"]} /></div>
+    </div>
+    <div className="formation-row is-reversed">
+      <LandingFormArt url={formNeurons.url} alt="Ink illustration of a network of connected neurons" width={736} height={736} />
+      <div className="formation-copy"><p className="landing-kicker">02 / A WORLD OF HEALTH KNOWLEDGE</p><FormWords text="Health knowledge has no borders." /><Reveal><p>Studies and outbreak reports are published on every continent. Jeradin connects them in one searchable place.</p></Reveal><FormList className="formation-regions" items={["Africa", "Asia", "Europe", "The Americas", "Middle East", "Oceania"]} /><FormList className="formation-tags" items={["Publications", "Outbreak reports", "Clinical studies", "Case reports"]} /></div>
+    </div>
+    <div className="formation-row">
+      <LandingFormArt url={formHead.url} alt="Ink anatomical illustration of a human head in profile showing the brain, muscles and nerves" width={736} height={846} />
+      <div className="formation-copy"><p className="landing-kicker">03 / ANATOMY IN CONTEXT</p><FormWords text="See where the science points." /><Reveal><p>When a paper names an organ, Jeradin shows it on the body, so the research is easier to picture.</p><span className="formation-footnote">Educational anatomy. Not a diagnosis.</span></Reveal><Link to="/app" className="story-link">Search the evidence <ArrowUpRight size={18} /></Link></div>
+    </div>
+  </div></section>;
+}
 function Pipeline() {
   const chapters = [
     ["01", "Information. Connected.", "Planned annotated datasets connect conditions, interventions and health events—with traceable evidence."],
@@ -124,4 +145,4 @@ const faqs = [
 function Questions() { const [open, setOpen] = useState<number | null>(0); return <section className="landing-section"><div className="landing-container landing-faq-layout"><Reveal><p className="landing-kicker">A LITTLE MORE CLARITY</p><h2>Good questions.<br /><em>Clear answers.</em></h2></Reveal><div>{faqs.map(([q, a], i) => <article className="landing-faq-item" key={q}><Button variant="ghost" onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i} aria-controls={`faq-${i}`}><span>{q}</span>{open === i ? <Minus /> : <Plus />}</Button>{open === i && <p id={`faq-${i}`}>{a}</p>}</article>)}</div></div></section>; }
 function Closing() { return <section className="landing-closing"><img src={biomedicalImage} alt="" loading="lazy" width={1920} height={1088} /><Reveal><p className="landing-kicker">A CLEARER PICTURE STARTS HERE</p><h2>Jeradin.<br /><em>For a healthier understanding.</em></h2><Button asChild size="lg"><Link to="/app">Explore the workspace <ArrowUpRight /></Link></Button></Reveal></section>; }
 function Footer() { return <footer className="landing-footer"><div className="landing-container"><div className="landing-footer-top"><div><Brand /><p>Health evidence. Human anatomy.<br />Connected understanding.</p></div><div><span>EXPLORE</span><a href="#intelligence">Evidence intelligence</a><a href="#anatomy">Human anatomy</a><Link to="/pricing">Pricing</Link></div><div><span>JERADIN</span><Link to="/support">Contact & support</Link><Link to="/privacy">Privacy policy</Link><Link to="/terms">Terms of service</Link></div></div><div className="landing-footer-bottom"><span>© 2026 Jeradin Labs</span><span>For education and research. Not clinical decision-making.</span><a href="#top">Back to top ↑</a></div></div></footer>; }
-function Landing() { const { scrollYProgress } = useScroll(); return <div id="top" className="jeradin-landing"><div className="landing-grain" style={{ backgroundImage: `url(${grain.url})` }} aria-hidden="true" /><motion.div className="landing-scroll-progress" style={{ scaleX: scrollYProgress }} /><LandingHeader /><main><Hero /><Platform /><Intelligence /><Anatomy /><ResearchStory /><Pipeline /><Questions /><Closing /></main><Footer /></div>; }
+function Landing() { const { scrollYProgress } = useScroll(); return <div id="top" className="jeradin-landing"><div className="landing-grain" style={{ backgroundImage: `url(${grain.url})` }} aria-hidden="true" /><motion.div className="landing-scroll-progress" style={{ scaleX: scrollYProgress }} /><LandingHeader /><main><Hero /><Platform /><Formation /><Intelligence /><Anatomy /><ResearchStory /><Pipeline /><Questions /><Closing /></main><Footer /></div>; }

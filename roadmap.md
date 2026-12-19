@@ -1,5 +1,8 @@
 # Jeradin presentation
 
+## Landing formation section
+- [x] Add three supplied ink illustrations after the preview note, each forming from Three.js particles, with animated copy and world-regions text.
+
 ## Selected security fixes
 - [x] Prevent selected-section knowledge requests from bypassing credit charges; verify payment before delivery (71 tests pass).
 - [ ] Protect new publication analyses and assistant answers from anonymous paid usage (waiting for approval to require sign-in).

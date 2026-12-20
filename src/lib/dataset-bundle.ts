@@ -28,7 +28,7 @@ export function buildDatasetBundle(papers: BundlePaper[]) {
   });
   return { records, skipped, paperCount: unique.length - skipped.length };
 }
-const csvCell = (value: unknown) => {
+export const csvCell = (value: unknown) => {
   const text = typeof value === 'object' ? JSON.stringify(value) : String(value ?? '');
   return `"${(/^[\s]*[=+\-@]/.test(text) ? `'${text}` : text).replace(/"/g, '""')}"`;
 };

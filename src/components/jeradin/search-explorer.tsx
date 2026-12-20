@@ -12,6 +12,7 @@ import type { EvidenceEntry } from '@/lib/health-evidence';
 import { EvidenceVisual, evidenceTopic } from './evidence-visual';
 import { EvidenceFeatured } from './evidence-featured';
 import { BingSearch } from './bing-search';
+import { SearchDossier } from './search-dossier';
 import searchWallpaper from '@/assets/question-silhouette-landscape.jpg.asset.json';
 
 export function evidenceDate(value: string | null) {
@@ -73,7 +74,8 @@ export function SearchExplorer() {
     {results.isError && <p role="alert" className="je-status">Results could not be loaded. Try refreshing.</p>}
     {first && <>
       {(!first.research.available || !first.newsAvailable) && <p role="status" className="jd-preview-notice">Some results are temporarily unavailable.</p>}
-      <div className="je-results je-results-full"><div className="bs-results-head"><span>{query ? `Results for “${query}”` : 'Latest reports'}</span><div className="flex flex-wrap items-center justify-end gap-1">{query && !saved.loading && (saved.user ? <Button variant="outline" size="sm" disabled={isSaved || saved.save.isPending} onClick={() => saved.save.mutate(query)}>{isSaved ? <BookmarkCheck /> : <BookmarkPlus />}{isSaved ? 'Search saved' : 'Save this search'}</Button> : <Button asChild variant="outline" size="sm"><Link to="/login"><BookmarkPlus />Sign in to save this search</Link></Button>)}<Button variant="ghost" size="icon" onClick={() => void results.refetch()} disabled={results.isFetching} title="Refresh" aria-label="Refresh"><RefreshCw className={results.isFetching ? 'animate-spin' : ''} /></Button></div></div>
+      {query && research.length > 0 && <SearchDossier key={query} query={query} entries={research} />}
+      <div className="je-results je-results-full"><div className="bs-results-head"><span>{query ? `All results for “${query}”` : 'Latest reports'}</span><div className="flex flex-wrap items-center justify-end gap-1">{query && !saved.loading && (saved.user ? <Button variant="outline" size="sm" disabled={isSaved || saved.save.isPending} onClick={() => saved.save.mutate(query)}>{isSaved ? <BookmarkCheck /> : <BookmarkPlus />}{isSaved ? 'Search saved' : 'Save this search'}</Button> : <Button asChild variant="outline" size="sm"><Link to="/login"><BookmarkPlus />Sign in to save this search</Link></Button>)}<Button variant="ghost" size="icon" onClick={() => void results.refetch()} disabled={results.isFetching} title="Refresh" aria-label="Refresh"><RefreshCw className={results.isFetching ? 'animate-spin' : ''} /></Button></div></div>
         <div className="bs-grid">{posts.map((entry, i) => <EvidenceRow key={entry.id} entry={entry} index={i} />)}</div>{!posts.length && <p className="je-empty">No results. Try a broader health topic.</p>}<div className="bs-more">{news.length > newsLimit && <Button variant="outline" onClick={() => setNewsLimit(n => n + 15)}>Show more <ArrowRight /></Button>}{results.hasNextPage && <Button variant="outline" onClick={() => void results.fetchNextPage()} disabled={results.isFetchingNextPage}>{results.isFetchingNextPage ? <Loader2 className="animate-spin" /> : <FileText />} Load more</Button>}</div>
       </div>
     </>}

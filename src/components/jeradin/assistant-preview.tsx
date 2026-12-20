@@ -40,6 +40,7 @@ import robot from "@/assets/assistant-robot.png.asset.json";
 import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@tanstack/react-router";
 import { askResearchAssistant } from "@/lib/assistant.functions";
+import { useAuth } from "@/hooks/use-auth";
 import type { AssistantSource } from "@/lib/assistant";
 
 type AssistantChat = {
@@ -74,6 +75,8 @@ function promptTitle(text: string) {
   return clean.length > 52 ? `${clean.slice(0, 52)}…` : clean;
 }
 
+const SIGN_IN_TO_ASK = "Sign in to ask the research assistant.";
+
 export function AssistantPreview() {
   const [chats, setChats] = useState<AssistantChat[]>(() => [createChat()]);
   const [activeId, setActiveId] = useState(chats[0]?.id ?? "");
@@ -85,6 +88,7 @@ export function AssistantPreview() {
   const [renameValue, setRenameValue] = useState("");
   const [pendingChat, setPendingChat] = useState("");
   const ask = useServerFn(askResearchAssistant);
+  const auth = useAuth();
   const textarea = useRef<HTMLTextAreaElement>(null);
   const activeChat = chats.find(chat => chat.id === activeId) ?? chats[0];
 
@@ -153,8 +157,8 @@ export function AssistantPreview() {
       if (reply.error || !reply.answer) { setNotice(reply.error ?? "The assistant could not answer right now."); return; }
       const message: UIMessage = { id: nanoid(12), role: "assistant", parts: [{ type: "text", text: reply.answer }] };
       updateChat(chatId, chat => ({ ...chat, updatedAt: Date.now(), messages: [...chat.messages, message], sources: { ...chat.sources, [message.id]: reply.sources } }));
-    } catch {
-      setNotice("The assistant could not answer right now. Please try again.");
+    } catch (error) {
+      setNotice(error instanceof Error && /unauthorized/i.test(error.message) ? SIGN_IN_TO_ASK : "The assistant could not answer right now. Please try again.");
     } finally {
       setPendingChat("");
     }
@@ -162,6 +166,7 @@ export function AssistantPreview() {
   const sendPrompt = () => {
     const text = draft.trim();
     if (!text || !activeChat || pendingChat) return;
+    if (!auth.loading && !auth.user) { setNotice(SIGN_IN_TO_ASK); return; }
     let base: UIMessage[];
     if (editingMessageId) {
       const index = activeChat.messages.findIndex(message => message.id === editingMessageId);
@@ -226,7 +231,7 @@ export function AssistantPreview() {
             <PromptInputTextarea ref={textarea} value={draft} onChange={event => setDraft(event.target.value)} placeholder="Ask an in-depth question about evidence, diseases or the human body…" aria-label="Ask Jeradin AI" />
             <PromptInputFooter><span><ShieldCheck />Research and education only</span><div className="jd-assistant-submit-actions">{editingMessageId && <Button type="button" variant="ghost" size="sm" onClick={() => { setEditingMessageId(""); setDraft(""); setNotice(""); }}>Cancel edit</Button>}<PromptInputSubmit aria-label={editingMessageId ? "Save edited prompt" : "Send question"} disabled={!draft.trim() || !!pendingChat}><Send /></PromptInputSubmit></div></PromptInputFooter>
           </PromptInput>
-          {notice && <p className="jd-assistant-notice" role="status">{notice}</p>}
+          {notice && <p className="jd-assistant-notice" role="status">{notice}{notice === SIGN_IN_TO_ASK && <> <Link to="/login" className="underline">Sign in</Link></>}</p>}
           <p className="jd-assistant-disclaimer">Answers are drawn from open-access research and cite their sources. Chats clear on reload. For research and education, not medical advice.</p>
         </div>
       </section>

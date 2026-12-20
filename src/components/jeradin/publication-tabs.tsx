@@ -2,7 +2,9 @@ import { useQuery } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
 import { Download, Loader2, RefreshCw, FileText, Printer, ShieldCheck, CheckCircle2, XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { getPublicationAnalysis } from '@/lib/publication-analysis.functions';
+import { Link } from '@tanstack/react-router';
+import { getPublicationAnalysis, getSavedPublicationAnalysis } from '@/lib/publication-analysis.functions';
+import { useAuth } from '@/hooks/use-auth';
 import { getCaseNews } from '@/lib/case-news.functions';
 import { caseNewsTerms } from '@/lib/case-news';
 import { useState } from 'react';
@@ -13,9 +15,18 @@ import { OrganIllustration, PathogenIllustration } from './publication-illustrat
 import { MoleculeViewer } from './molecule-viewer';
 import { BODY_REGIONS, bodyRegion } from '@/lib/body-regions';
 
+export const SIGN_IN_TO_ANALYSE = 'This publication has not been read yet. Sign in and Jeradin reads it for you.';
+// Visitors see analyses that are already saved; only signed-in readers start a new one.
 export function usePublicationAnalysis(id: string, enabled: boolean) {
   const run = useServerFn(getPublicationAnalysis);
-  return useQuery({ queryKey: ['publication-analysis', id], queryFn: () => run({ data: { id } }), enabled, staleTime: Infinity, gcTime: Infinity, retry: false });
+  const saved = useServerFn(getSavedPublicationAnalysis);
+  const auth = useAuth();
+  const signedIn = Boolean(auth.user);
+  return useQuery<AnalysisResult>({
+    queryKey: signedIn ? ['publication-analysis', id] : ['publication-analysis', id, 'visitor'],
+    queryFn: async () => signedIn ? run({ data: { id } }) : (await saved({ data: { id } })) ?? { analysis: null, model: null, generated_at: new Date().toISOString(), discarded: 0, passages: [], error: SIGN_IN_TO_ANALYSE },
+    enabled: enabled && !auth.loading, staleTime: Infinity, gcTime: Infinity, retry: false,
+  });
 }
 const stated = (v: string | undefined) => v && !/^not stated$/i.test(v.trim()) ? v : null;
 function Cite({ block, quote }: { block: number; quote: string }) {
@@ -29,6 +40,7 @@ function Empty({ children }: { children: string }) { return <p className="pub-em
 export function AnalysisGate({ query, children }: { query: ReturnType<typeof usePublicationAnalysis>; children: (r: AnalysisResult & { analysis: NonNullable<AnalysisResult['analysis']> }) => React.ReactNode }) {
   if (query.isPending) return <p role="status" className="je-loading"><Loader2 className="animate-spin" />Reading the publication and building the structured report…</p>;
   const r = query.data;
+  if (r?.error === SIGN_IN_TO_ANALYSE) return <div className="je-availability"><strong>{r.error}</strong><Button asChild variant="outline" size="sm"><Link to="/login">Sign in</Link></Button></div>;
   if (!r?.analysis) return <div className="je-availability"><strong>{r?.error ?? 'The analysis could not be generated right now.'}</strong><Button variant="ghost" size="sm" onClick={() => void query.refetch()} disabled={query.isFetching}><RefreshCw />Try again</Button></div>;
   return <>{children({ ...r, analysis: r.analysis })}</>;
 }

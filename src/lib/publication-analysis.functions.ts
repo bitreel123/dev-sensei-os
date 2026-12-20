@@ -1,8 +1,21 @@
 import { createServerFn } from '@tanstack/react-start';
 import { z } from 'zod';
+import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 
+const idInput = z.object({ id: z.string().regex(/^(news-[a-f0-9]{24}|research-[A-Z]{3}-[a-zA-Z0-9._-]{1,80})$/) });
+
+// Open to visitors: returns an analysis that is already saved and never starts the engine.
+export const getSavedPublicationAnalysis = createServerFn({ method: 'POST' })
+  .inputValidator(idInput)
+  .handler(async ({ data }) => {
+    const { readCachedAnalysis } = await import('./publication-cache.server');
+    return readCachedAnalysis(data.id);
+  });
+
+// Starting a new analysis uses the paid engine, so it needs a signed-in account.
 export const getPublicationAnalysis = createServerFn({ method: 'POST' })
-  .inputValidator(z.object({ id: z.string().regex(/^(news-[a-f0-9]{24}|research-[A-Z]{3}-[a-zA-Z0-9._-]{1,80})$/) }))
+  .middleware([requireSupabaseAuth])
+  .inputValidator(idInput)
   .handler(async ({ data }) => {
     const { loadEvidence, loadFullText } = await import('./health-evidence.server');
     const { analyzePublication } = await import('./publication-analysis.server');

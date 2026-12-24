@@ -4,8 +4,9 @@ import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 
 const idInput = z.object({ id: z.string().regex(/^(news-[a-f0-9]{24}|research-[A-Z]{3}-[a-zA-Z0-9._-]{1,80})$/) });
 
-// Open to visitors: returns an analysis that is already saved and never starts the engine.
+// Signed-in accounts only: returns an analysis that is already saved and never starts the engine.
 export const getSavedPublicationAnalysis = createServerFn({ method: 'POST' })
+  .middleware([requireSupabaseAuth])
   .inputValidator(idInput)
   .handler(async ({ data }) => {
     const { readCachedAnalysis } = await import('./publication-cache.server');

@@ -3,7 +3,7 @@ import { HealthDashboard } from "@/components/jeradin/health-dashboard";
 import { datasetRecordsQuery } from "@/lib/health-evidence.queries";
 import { DatasetsPage } from "@/components/jeradin/datasets-page";
 
-export const Route = createFileRoute("/datasets")({
+export const Route = createFileRoute("/_authenticated/datasets")({
   loader: ({ context }) => context.queryClient.ensureQueryData(datasetRecordsQuery()),
   head: () => ({ meta: [
     { title: "Biomedical Datasets · Jeradin" },

@@ -5,8 +5,8 @@ Keep the health overview presentation separate from clinical processing; anatomi
 Keep the public landing page's sand theme scoped to `.jeradin-landing`; dynamically import its Three.js typography after mounting so the rest of the website retains its theme and server rendering.
 Keep landing motion illustrations separate from research processing; animated evidence and anatomy are educational presentation, not generated clinical results.
 Use LandingImageArt for uploaded landing storytelling images: lazy-load its Three.js image-plane animation, preserve a static-image fallback, and pause offscreen or for reduced motion so presentation stays accessible without implying data processing.
-Keep the reason statement and structured-intelligence copy within one LandingImageArt wrapper so they share a continuous animated background.
-Bridge older hardcoded dark presentation classes to semantic light tokens under the root white-page scope, excluding the already token-based landing and health dashboard, so legacy pages remain readable without changing their behavior.
+Keep the reason statement and structured-intelligence copy in one LandingImageArt wrapper to share one animated background.
+Bridge older hardcoded dark classes to semantic light tokens under the root white-page scope (not landing or health dashboard) so legacy pages stay readable.
 The hero exposes dev-only window.__jeradinHero.setTime(seconds) to inspect sequential message fades at a fixed scene time; data-scene-ready signals the loaded skull.
 Use AnatomyWalkthrough for landing Three.js overlays and DashboardAnatomy for autonomous ten-second report tours; both use the same uncropped educational atlas instead of procedural stand-ins so organ indicators align with the artwork.
 Render the hero's network-human artwork (background removed, edge-faded) as a Three.js plane that forms from sampled particles and streams data from the hand autonomously, with no pointer input; derive its top from the unchanged copy's measured height and suspend motion offscreen or for reduced motion.
@@ -35,10 +35,11 @@ Publication analysis (Overview report, Body anatomy, Cases, Molecular lab, Biote
 Publication pages accept ?tab=; Pathogen Mapping links open the Body anatomy tab and Search Explorer links open Overview. Sources for all AI sections are listed under Publication details.
 The /assistant chat answers through askResearchAssistant: it retrieves open-access Europe PMC abstracts first and the model may only cite those numbered sources, so answers stay grounded; chats remain temporary and the engine name stays hidden.
 Publication Cases append official WHO Disease Outbreak News reports matched from extracted pathogen names or the title, kept visually separate from publication-quoted cases so outside reports are never presented as the paper's findings.
-Pricing, login, signup, account and password pages use semantic background/foreground tokens instead of hardcoded black/white so they follow the white site theme.
+Pricing, account and auth pages use semantic tokens, not hardcoded black/white, to follow the white theme.
 Keep the Atlassian Forge app self-contained in atlassian-forge/ (own package.json, excluded from the web app build); deploy with forge CLI using FORGE_EMAIL plus the ATLASSIAN_API_TOKEN secret so no browser login is needed.
 Keep the Forge Rovo agent read-only with a separately exported action and dependency-injected Europe PMC retrieval; only returned abstract excerpts support citations, so research assistance never implies clinical verification or changes Jira/Confluence content.
 Cache successful publication analyses in publication_analyses (service-role only, keyed by evidence id) and serve them before calling the engine, so each paper is analysed once; failed analyses are never cached.
 Store dataset baskets as account-owned publication references with RLS; export only authenticated saved IDs using canonical sources and cached analyses, never regenerate during export, and require suitable analyses, permitted reuse terms and literal quote validation so saved papers do not imply training rights or verified findings.
 Run all analyses, cached too, through applyScopeGuard; keep the benchmarks/pilot-j01-j10 test green.
 PMID/DOI lookups are read-only; abstract-only records never export.
+Workspace pages live under src/routes/_authenticated/; every health server function uses requireSupabaseAuth (page gates do not protect data).

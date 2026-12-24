@@ -3,7 +3,7 @@ import { HealthDashboard } from "@/components/jeradin/health-dashboard";
 import { ReportArticlePage } from "@/components/jeradin/report-article-page";
 import { reportArticles, type ReportKind } from "@/components/jeradin/report-articles";
 
-export const Route = createFileRoute("/reports/$kind")({
+export const Route = createFileRoute("/_authenticated/reports/$kind")({
   loader: ({ params }) => {
     const article = reportArticles[params.kind as ReportKind];
     if (!article) throw notFound();

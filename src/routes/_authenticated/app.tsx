@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { HealthDashboard } from "@/components/jeradin/health-dashboard";
 import { explorerQuery } from "@/lib/health-evidence.queries";
 
-export const Route = createFileRoute("/app")({
+export const Route = createFileRoute("/_authenticated/app")({
   loader: ({ context }) => context.queryClient.ensureQueryData(explorerQuery()),
   head: () => ({
     meta: [

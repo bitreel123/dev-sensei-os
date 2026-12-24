@@ -1,9 +1,11 @@
 import { createServerFn } from '@tanstack/react-start';
 import { z } from 'zod';
 import { parseCompound } from './molecule';
+import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 
 // Read-only lookup of a public reference structure; nothing is stored and no model is called.
 export const getMolecule = createServerFn({ method: 'GET' })
+  .middleware([requireSupabaseAuth])
   .inputValidator(z.object({ name: z.string().trim().min(3).max(60).regex(/^[A-Za-z][A-Za-z0-9 '-]+$/) }))
   .handler(async ({ data }) => {
     for (const dimension of [3, 2] as const) {

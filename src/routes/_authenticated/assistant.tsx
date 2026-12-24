@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { HealthDashboard } from "@/components/jeradin/health-dashboard";
 import { AssistantPreview } from "@/components/jeradin/assistant-preview";
 
-export const Route = createFileRoute("/assistant")({
+export const Route = createFileRoute("/_authenticated/assistant")({
   head: () => ({
     meta: [
       { title: "AI Research Assistant · Jeradin" },

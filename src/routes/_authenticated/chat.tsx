@@ -28,7 +28,7 @@ import { HealthDashboard } from "@/components/jeradin/health-dashboard";
 
 
 
-export const Route = createFileRoute("/chat")({
+export const Route = createFileRoute("/_authenticated/chat")({
   validateSearch: (s: Record<string, unknown>): { id?: string; view?: "assistant"; q?: string } => {
     const id = typeof s.id === "string" ? s.id : undefined;
     const view = s.view === "assistant" ? "assistant" as const : undefined;

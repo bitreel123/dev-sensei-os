@@ -10,18 +10,14 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AccountRouteImport } from './routes/account'
-import { Route as AppRouteImport } from './routes/app'
-import { Route as AssistantRouteImport } from './routes/assistant'
-import { Route as ChatRouteImport } from './routes/chat'
-import { Route as DatasetsRouteImport } from './routes/datasets'
 import { Route as DocsRouteImport } from './routes/docs'
 import { Route as DownloadRouteImport } from './routes/download'
 import { Route as ExtensionRouteImport } from './routes/extension'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as McpRouteImport } from './routes/mcp'
-import { Route as PathogenRouteImport } from './routes/pathogen'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProductRouteImport } from './routes/product'
@@ -33,10 +29,15 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WorkflowRouteImport } from './routes/workflow'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
-import { Route as EvidenceIdRouteImport } from './routes/evidence.$id'
-import { Route as ReportsKindRouteImport } from './routes/reports.$kind'
+import { Route as AuthenticatedAppRouteImport } from './routes/_authenticated/app'
+import { Route as AuthenticatedAssistantRouteImport } from './routes/_authenticated/assistant'
+import { Route as AuthenticatedChatRouteImport } from './routes/_authenticated/chat'
+import { Route as AuthenticatedDatasetsRouteImport } from './routes/_authenticated/datasets'
+import { Route as AuthenticatedPathogenRouteImport } from './routes/_authenticated/pathogen'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
+import { Route as AuthenticatedEvidenceIdRouteImport } from './routes/_authenticated/evidence.$id'
+import { Route as AuthenticatedReportsKindRouteImport } from './routes/_authenticated/reports.$kind'
 import { Route as ApiPublicHealthRefreshRouteImport } from './routes/api/public/health-refresh'
 import { Route as ApiIntelGithubStreamRouteImport } from './routes/api/intel/github.stream'
 import { Route as ApiIntelKnowledgeStreamRouteImport } from './routes/api/intel/knowledge.stream'
@@ -55,29 +56,13 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AccountRoute = AccountRouteImport.update({
   id: '/account',
   path: '/account',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AppRoute = AppRouteImport.update({
-  id: '/app',
-  path: '/app',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AssistantRoute = AssistantRouteImport.update({
-  id: '/assistant',
-  path: '/assistant',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ChatRoute = ChatRouteImport.update({
-  id: '/chat',
-  path: '/chat',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DatasetsRoute = DatasetsRouteImport.update({
-  id: '/datasets',
-  path: '/datasets',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocsRoute = DocsRouteImport.update({
@@ -108,11 +93,6 @@ const LoginRoute = LoginRouteImport.update({
 const McpRoute = McpRouteImport.update({
   id: '/mcp',
   path: '/mcp',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PathogenRoute = PathogenRouteImport.update({
-  id: '/pathogen',
-  path: '/pathogen',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricingRoute = PricingRouteImport.update({
@@ -172,15 +152,30 @@ const Char91DotwellKnownChar93OauthProtectedResourceRoute =
     path: '/.well-known/oauth-protected-resource',
     getParentRoute: () => rootRouteImport,
   } as any)
-const EvidenceIdRoute = EvidenceIdRouteImport.update({
-  id: '/evidence/$id',
-  path: '/evidence/$id',
-  getParentRoute: () => rootRouteImport,
+const AuthenticatedAppRoute = AuthenticatedAppRouteImport.update({
+  id: '/app',
+  path: '/app',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const ReportsKindRoute = ReportsKindRouteImport.update({
-  id: '/reports/$kind',
-  path: '/reports/$kind',
-  getParentRoute: () => rootRouteImport,
+const AuthenticatedAssistantRoute = AuthenticatedAssistantRouteImport.update({
+  id: '/assistant',
+  path: '/assistant',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedChatRoute = AuthenticatedChatRouteImport.update({
+  id: '/chat',
+  path: '/chat',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedDatasetsRoute = AuthenticatedDatasetsRouteImport.update({
+  id: '/datasets',
+  path: '/datasets',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPathogenRoute = AuthenticatedPathogenRouteImport.update({
+  id: '/pathogen',
+  path: '/pathogen',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
   id: '/.lovable/oauth/consent',
@@ -192,6 +187,17 @@ const Char91DotmcpChar93InvokeToolToolRoute =
     id: '/.mcp/invoke-tool/$tool',
     path: '/.mcp/invoke-tool/$tool',
     getParentRoute: () => rootRouteImport,
+  } as any)
+const AuthenticatedEvidenceIdRoute = AuthenticatedEvidenceIdRouteImport.update({
+  id: '/evidence/$id',
+  path: '/evidence/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedReportsKindRoute =
+  AuthenticatedReportsKindRouteImport.update({
+    id: '/reports/$kind',
+    path: '/reports/$kind',
+    getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const ApiPublicHealthRefreshRoute = ApiPublicHealthRefreshRouteImport.update({
   id: '/api/public/health-refresh',
@@ -262,17 +268,12 @@ const LovableEmailQueueProcessRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
-  '/app': typeof AppRoute
-  '/assistant': typeof AssistantRoute
-  '/chat': typeof ChatRoute
-  '/datasets': typeof DatasetsRoute
   '/docs': typeof DocsRoute
   '/download': typeof DownloadRoute
   '/extension': typeof ExtensionRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
-  '/pathogen': typeof PathogenRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/product': typeof ProductRoute
@@ -284,10 +285,15 @@ export interface FileRoutesByFullPath {
   '/workflow': typeof WorkflowRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
-  '/evidence/$id': typeof EvidenceIdRoute
-  '/reports/$kind': typeof ReportsKindRoute
+  '/app': typeof AuthenticatedAppRoute
+  '/assistant': typeof AuthenticatedAssistantRoute
+  '/chat': typeof AuthenticatedChatRoute
+  '/datasets': typeof AuthenticatedDatasetsRoute
+  '/pathogen': typeof AuthenticatedPathogenRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/evidence/$id': typeof AuthenticatedEvidenceIdRoute
+  '/reports/$kind': typeof AuthenticatedReportsKindRoute
   '/api/public/health-refresh': typeof ApiPublicHealthRefreshRoute
   '/api/intel/github/stream': typeof ApiIntelGithubStreamRoute
   '/api/intel/knowledge/stream': typeof ApiIntelKnowledgeStreamRoute
@@ -304,17 +310,12 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
-  '/app': typeof AppRoute
-  '/assistant': typeof AssistantRoute
-  '/chat': typeof ChatRoute
-  '/datasets': typeof DatasetsRoute
   '/docs': typeof DocsRoute
   '/download': typeof DownloadRoute
   '/extension': typeof ExtensionRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
-  '/pathogen': typeof PathogenRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/product': typeof ProductRoute
@@ -326,10 +327,15 @@ export interface FileRoutesByTo {
   '/workflow': typeof WorkflowRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
-  '/evidence/$id': typeof EvidenceIdRoute
-  '/reports/$kind': typeof ReportsKindRoute
+  '/app': typeof AuthenticatedAppRoute
+  '/assistant': typeof AuthenticatedAssistantRoute
+  '/chat': typeof AuthenticatedChatRoute
+  '/datasets': typeof AuthenticatedDatasetsRoute
+  '/pathogen': typeof AuthenticatedPathogenRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/evidence/$id': typeof AuthenticatedEvidenceIdRoute
+  '/reports/$kind': typeof AuthenticatedReportsKindRoute
   '/api/public/health-refresh': typeof ApiPublicHealthRefreshRoute
   '/api/intel/github/stream': typeof ApiIntelGithubStreamRoute
   '/api/intel/knowledge/stream': typeof ApiIntelKnowledgeStreamRoute
@@ -346,18 +352,14 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/account': typeof AccountRoute
-  '/app': typeof AppRoute
-  '/assistant': typeof AssistantRoute
-  '/chat': typeof ChatRoute
-  '/datasets': typeof DatasetsRoute
   '/docs': typeof DocsRoute
   '/download': typeof DownloadRoute
   '/extension': typeof ExtensionRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
-  '/pathogen': typeof PathogenRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/product': typeof ProductRoute
@@ -369,10 +371,15 @@ export interface FileRoutesById {
   '/workflow': typeof WorkflowRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
-  '/evidence/$id': typeof EvidenceIdRoute
-  '/reports/$kind': typeof ReportsKindRoute
+  '/_authenticated/app': typeof AuthenticatedAppRoute
+  '/_authenticated/assistant': typeof AuthenticatedAssistantRoute
+  '/_authenticated/chat': typeof AuthenticatedChatRoute
+  '/_authenticated/datasets': typeof AuthenticatedDatasetsRoute
+  '/_authenticated/pathogen': typeof AuthenticatedPathogenRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/_authenticated/evidence/$id': typeof AuthenticatedEvidenceIdRoute
+  '/_authenticated/reports/$kind': typeof AuthenticatedReportsKindRoute
   '/api/public/health-refresh': typeof ApiPublicHealthRefreshRoute
   '/api/intel/github/stream': typeof ApiIntelGithubStreamRoute
   '/api/intel/knowledge/stream': typeof ApiIntelKnowledgeStreamRoute
@@ -391,17 +398,12 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/account'
-    | '/app'
-    | '/assistant'
-    | '/chat'
-    | '/datasets'
     | '/docs'
     | '/download'
     | '/extension'
     | '/forgot-password'
     | '/login'
     | '/mcp'
-    | '/pathogen'
     | '/pricing'
     | '/privacy'
     | '/product'
@@ -413,10 +415,15 @@ export interface FileRouteTypes {
     | '/workflow'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
-    | '/evidence/$id'
-    | '/reports/$kind'
+    | '/app'
+    | '/assistant'
+    | '/chat'
+    | '/datasets'
+    | '/pathogen'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
+    | '/evidence/$id'
+    | '/reports/$kind'
     | '/api/public/health-refresh'
     | '/api/intel/github/stream'
     | '/api/intel/knowledge/stream'
@@ -433,17 +440,12 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/account'
-    | '/app'
-    | '/assistant'
-    | '/chat'
-    | '/datasets'
     | '/docs'
     | '/download'
     | '/extension'
     | '/forgot-password'
     | '/login'
     | '/mcp'
-    | '/pathogen'
     | '/pricing'
     | '/privacy'
     | '/product'
@@ -455,10 +457,15 @@ export interface FileRouteTypes {
     | '/workflow'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
-    | '/evidence/$id'
-    | '/reports/$kind'
+    | '/app'
+    | '/assistant'
+    | '/chat'
+    | '/datasets'
+    | '/pathogen'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
+    | '/evidence/$id'
+    | '/reports/$kind'
     | '/api/public/health-refresh'
     | '/api/intel/github/stream'
     | '/api/intel/knowledge/stream'
@@ -474,18 +481,14 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/account'
-    | '/app'
-    | '/assistant'
-    | '/chat'
-    | '/datasets'
     | '/docs'
     | '/download'
     | '/extension'
     | '/forgot-password'
     | '/login'
     | '/mcp'
-    | '/pathogen'
     | '/pricing'
     | '/privacy'
     | '/product'
@@ -497,10 +500,15 @@ export interface FileRouteTypes {
     | '/workflow'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
-    | '/evidence/$id'
-    | '/reports/$kind'
+    | '/_authenticated/app'
+    | '/_authenticated/assistant'
+    | '/_authenticated/chat'
+    | '/_authenticated/datasets'
+    | '/_authenticated/pathogen'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
+    | '/_authenticated/evidence/$id'
+    | '/_authenticated/reports/$kind'
     | '/api/public/health-refresh'
     | '/api/intel/github/stream'
     | '/api/intel/knowledge/stream'
@@ -517,18 +525,14 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AccountRoute: typeof AccountRoute
-  AppRoute: typeof AppRoute
-  AssistantRoute: typeof AssistantRoute
-  ChatRoute: typeof ChatRoute
-  DatasetsRoute: typeof DatasetsRoute
   DocsRoute: typeof DocsRoute
   DownloadRoute: typeof DownloadRoute
   ExtensionRoute: typeof ExtensionRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   LoginRoute: typeof LoginRoute
   McpRoute: typeof McpRoute
-  PathogenRoute: typeof PathogenRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   ProductRoute: typeof ProductRoute
@@ -540,8 +544,6 @@ export interface RootRouteChildren {
   WorkflowRoute: typeof WorkflowRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
-  EvidenceIdRoute: typeof EvidenceIdRoute
-  ReportsKindRoute: typeof ReportsKindRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
   ApiPublicHealthRefreshRoute: typeof ApiPublicHealthRefreshRoute
@@ -567,39 +569,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/account': {
       id: '/account'
       path: '/account'
       fullPath: '/account'
       preLoaderRoute: typeof AccountRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/app': {
-      id: '/app'
-      path: '/app'
-      fullPath: '/app'
-      preLoaderRoute: typeof AppRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/assistant': {
-      id: '/assistant'
-      path: '/assistant'
-      fullPath: '/assistant'
-      preLoaderRoute: typeof AssistantRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/chat': {
-      id: '/chat'
-      path: '/chat'
-      fullPath: '/chat'
-      preLoaderRoute: typeof ChatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/datasets': {
-      id: '/datasets'
-      path: '/datasets'
-      fullPath: '/datasets'
-      preLoaderRoute: typeof DatasetsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/docs': {
@@ -642,13 +623,6 @@ declare module '@tanstack/react-router' {
       path: '/mcp'
       fullPath: '/mcp'
       preLoaderRoute: typeof McpRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pathogen': {
-      id: '/pathogen'
-      path: '/pathogen'
-      fullPath: '/pathogen'
-      preLoaderRoute: typeof PathogenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pricing': {
@@ -728,19 +702,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/evidence/$id': {
-      id: '/evidence/$id'
-      path: '/evidence/$id'
-      fullPath: '/evidence/$id'
-      preLoaderRoute: typeof EvidenceIdRouteImport
-      parentRoute: typeof rootRouteImport
+    '/_authenticated/app': {
+      id: '/_authenticated/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AuthenticatedAppRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/reports/$kind': {
-      id: '/reports/$kind'
-      path: '/reports/$kind'
-      fullPath: '/reports/$kind'
-      preLoaderRoute: typeof ReportsKindRouteImport
-      parentRoute: typeof rootRouteImport
+    '/_authenticated/assistant': {
+      id: '/_authenticated/assistant'
+      path: '/assistant'
+      fullPath: '/assistant'
+      preLoaderRoute: typeof AuthenticatedAssistantRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/chat': {
+      id: '/_authenticated/chat'
+      path: '/chat'
+      fullPath: '/chat'
+      preLoaderRoute: typeof AuthenticatedChatRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/datasets': {
+      id: '/_authenticated/datasets'
+      path: '/datasets'
+      fullPath: '/datasets'
+      preLoaderRoute: typeof AuthenticatedDatasetsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/pathogen': {
+      id: '/_authenticated/pathogen'
+      path: '/pathogen'
+      fullPath: '/pathogen'
+      preLoaderRoute: typeof AuthenticatedPathogenRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/.lovable/oauth/consent': {
       id: '/.lovable/oauth/consent'
@@ -755,6 +750,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/.mcp/invoke-tool/$tool'
       preLoaderRoute: typeof Char91DotmcpChar93InvokeToolToolRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/evidence/$id': {
+      id: '/_authenticated/evidence/$id'
+      path: '/evidence/$id'
+      fullPath: '/evidence/$id'
+      preLoaderRoute: typeof AuthenticatedEvidenceIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/reports/$kind': {
+      id: '/_authenticated/reports/$kind'
+      path: '/reports/$kind'
+      fullPath: '/reports/$kind'
+      preLoaderRoute: typeof AuthenticatedReportsKindRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/api/public/health-refresh': {
       id: '/api/public/health-refresh'
@@ -843,20 +852,39 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAppRoute: typeof AuthenticatedAppRoute
+  AuthenticatedAssistantRoute: typeof AuthenticatedAssistantRoute
+  AuthenticatedChatRoute: typeof AuthenticatedChatRoute
+  AuthenticatedDatasetsRoute: typeof AuthenticatedDatasetsRoute
+  AuthenticatedPathogenRoute: typeof AuthenticatedPathogenRoute
+  AuthenticatedEvidenceIdRoute: typeof AuthenticatedEvidenceIdRoute
+  AuthenticatedReportsKindRoute: typeof AuthenticatedReportsKindRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAppRoute: AuthenticatedAppRoute,
+  AuthenticatedAssistantRoute: AuthenticatedAssistantRoute,
+  AuthenticatedChatRoute: AuthenticatedChatRoute,
+  AuthenticatedDatasetsRoute: AuthenticatedDatasetsRoute,
+  AuthenticatedPathogenRoute: AuthenticatedPathogenRoute,
+  AuthenticatedEvidenceIdRoute: AuthenticatedEvidenceIdRoute,
+  AuthenticatedReportsKindRoute: AuthenticatedReportsKindRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AccountRoute: AccountRoute,
-  AppRoute: AppRoute,
-  AssistantRoute: AssistantRoute,
-  ChatRoute: ChatRoute,
-  DatasetsRoute: DatasetsRoute,
   DocsRoute: DocsRoute,
   DownloadRoute: DownloadRoute,
   ExtensionRoute: ExtensionRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   LoginRoute: LoginRoute,
   McpRoute: McpRoute,
-  PathogenRoute: PathogenRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   ProductRoute: ProductRoute,
@@ -869,8 +897,6 @@ const rootRouteChildren: RootRouteChildren = {
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
-  EvidenceIdRoute: EvidenceIdRoute,
-  ReportsKindRoute: ReportsKindRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
   ApiPublicHealthRefreshRoute: ApiPublicHealthRefreshRoute,

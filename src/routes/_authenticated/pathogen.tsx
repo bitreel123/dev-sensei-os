@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { HealthDashboard } from "@/components/jeradin/health-dashboard";
 
-export const Route = createFileRoute("/pathogen")({
+export const Route = createFileRoute("/_authenticated/pathogen")({
   head: () => ({
     meta: [
       { title: "Pathogen Mapping · Jeradin" },

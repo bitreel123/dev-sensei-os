@@ -4,7 +4,7 @@ import { HealthDashboard } from '@/components/jeradin/health-dashboard';
 import { EvidenceArticlePage } from '@/components/jeradin/evidence-article-page';
 import { evidenceQuery } from '@/lib/health-evidence.queries';
 
-export const Route = createFileRoute('/evidence/$id')({
+export const Route = createFileRoute('/_authenticated/evidence/$id')({
   validateSearch: (s: Record<string, unknown>): { tab?: string } => typeof s['tab'] === 'string' ? { tab: s['tab'] } : {},
   loader: ({ context, params }) => context.queryClient.ensureQueryData(evidenceQuery(params.id)),
   head: ({ loaderData }) => {

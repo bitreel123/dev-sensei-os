@@ -1,3 +1,15 @@
+# Next builds (agreed Dec 25, one at a time)
+- [x] 1. Separate measured results from authors' conclusions (J03): own field, wording check, page sections, tests, live J03 rerun.
+- [ ] 2. Two-part claim check per item (quote matches word for word / quote alone supports the claim) plus an "insufficient evidence" outcome.
+- [ ] 3. Search Explorer: strip filler words, medical synonyms, recent vs older grouping, "Has verified dataset" dropdown.
+- [ ] 4. Reviewer/Benchmark page for Round 2 (paste abstracts, hidden metadata, fixed engine version, review time, one result file).
+- [ ] 5. Body anatomy: no slideshow, larger images, all organs at once, 250-300 word explanations with quotes.
+- [ ] 6. Pathogen Mapping: Africa CDC, WHO regions, India IDSP, region filter, deeper disease biology.
+- [ ] 7. Datasets: curated collections, field search, sample table, named collections, Parquet.
+- [ ] 8. AI Assistant: fallback for broad questions, structured sections, per-paper links.
+- [ ] 9. Round 2 blind benchmark (waiting for Xiaofan's 12 abstracts).
+- [ ] Saved analyses made before item 1 only get the automatic correction; authors' conclusions the engine did not extract then appear after a re-analysis.
+
 # Jeradin presentation
 
 ## Dec 19 follow-up
@@ -10,7 +22,7 @@
 
 ## Selected security fixes
 - [x] Prevent selected-section knowledge requests from bypassing credit charges; verify payment before delivery (71 tests pass).
-- [ ] Protect new publication analyses and assistant answers from anonymous paid usage (waiting for approval to require sign-in).
+- [x] Sign-in required for every workspace page, search, report, dataset and assistant answer.
 
 ## Full-content data intelligence
 - [x] Exclude teaser-only feeds and verify reusable complete articles before listing them.
@@ -107,4 +119,4 @@
 - [x] 2. Confluence research dossier macro (installed, development version).
 - [x] 3. Rovo agent research action: implemented, six tests passed, live evidence retrieval checked, development deployment and both installations confirmed up-to-date.
 - [ ] 3a. Confirm a cited answer in the Rovo chat on the user's site (requires the user's Atlassian login and Rovo availability).
-- [ ] 4. Production deploy, Devpost write-up and demo video script.
+- [x] 4. Production deploy, Marketplace listing and Devpost write-up done; demo video script not written.

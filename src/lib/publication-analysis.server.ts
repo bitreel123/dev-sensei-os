@@ -19,10 +19,11 @@ const schema = {
     drugs: obj(['name', 'drug_class', 'mechanism', 'stage', 'outcome', 'comparator', 'adverse_effects']),
     triples: obj(['subject', 'relation', 'object', 'evidence_type']),
     overview: obj(['heading', 'text']),
+    conclusions: obj(['conclusion']),
     training_suitable: S,
     training_reason: S,
   },
-  required: ['headline', 'findings', 'anatomy', 'pathogens', 'mechanism', 'cases', 'molecular', 'biotech', 'drugs', 'triples', 'overview', 'training_suitable', 'training_reason'],
+  required: ['headline', 'findings', 'anatomy', 'pathogens', 'mechanism', 'cases', 'molecular', 'biotech', 'drugs', 'triples', 'overview', 'conclusions', 'training_suitable', 'training_reason'],
 };
 const SYSTEM = `You are a biomedical evidence extractor. You read ONE publication split into numbered passages and return structured records.
 Rules:
@@ -38,7 +39,10 @@ Rules:
 - drugs: only therapeutic agents given to patients or study subjects (small-molecule drugs, biologics, vaccines, antibodies, gene or cell therapies); stage = trial phase or use status as stated; comparator = what it was compared with. NEVER list teaching methods, curricula, simulations, lectures, training programmes, software, surveys, policies or care-delivery/management changes as drugs, even when the publication is about pharmacology or medicine.
 - Educational and non-clinical outcomes (exam or test scores, knowledge retention, learner confidence, satisfaction, attendance, workflow metrics) are NOT treatment efficacy: never describe them as efficacy, clinical benefit or a trial_result about a drug, and never write triples linking them to efficacy, treatment or patient outcomes.
 - triples: subject-relation-object facts suitable for AI training (e.g. "remdesivir" "reduced" "time to recovery"); evidence_type is one of observation|trial_result|association|recommendation|definition.
-- findings: the key findings of the publication, 3-8 items. headline: one neutral sentence summarising the publication.
+- findings: the key MEASURED or observed results of the publication, 3-8 items. headline: one neutral sentence summarising the publication.
+- Measured results versus authors' conclusions: findings and triples state only what their quote alone establishes, never more strongly than the quote. A result of "no (statistically) significant difference" must be written as exactly that; never as equivalent, comparable, similar, the same or "as effective as". Never quote the authors' concluding or interpretive sentences in findings or triples.
+- conclusions: what the AUTHORS conclude, interpret or recommend (typically the Conclusions or Discussion text, or sentences such as "these data suggest", "was found to be as effective as"). Each has "conclusion" (a faithful restatement attributed to the authors) and a verbatim quote. Empty when the passages contain none.
+- In headline and overview, report measured results in the same strength as the passages and attribute interpretation explicitly ("the authors conclude that ...").
 - overview: an in-depth report of the publication written as 6-10 sections (e.g. Background, What was studied, Methods, Main results, Body and disease impact, Interventions, Limitations, Implications). Each "text" is 90-160 words of plain explanatory prose using ONLY facts stated in the passages; the whole overview must total at least 600 words when the passages contain enough material, otherwise as long as the material honestly allows. Each section carries one supporting verbatim quote.
 - training_suitable: "yes" only if the publication contains concrete empirical, clinical or mechanistic facts that yield reliable training records; "no" for medical-education, teaching, curriculum or survey-of-learners studies, opinion, editorials, announcements, very short notices or text with too few verifiable facts. training_reason: one sentence explaining the decision.
 Return empty arrays where nothing applies.`;

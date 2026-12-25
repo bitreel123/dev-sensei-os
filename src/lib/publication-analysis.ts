@@ -11,11 +11,14 @@ export type BiotechItem = Grounded & { technology: string; application: string }
 export type DrugItem = Grounded & { name: string; drug_class: string; mechanism: string; stage: string; outcome: string; comparator: string; adverse_effects: string };
 export type FindingItem = Grounded & { finding: string };
 export type OverviewSection = Grounded & { heading: string; text: string };
+// What the authors themselves conclude or recommend; kept apart from the measured results in findings and triples.
+export type ConclusionItem = Grounded & { conclusion: string };
 export type TripleItem = Grounded & { subject: string; relation: string; object: string; evidence_type: string };
 export type PublicationAnalysis = {
   headline: string; findings: FindingItem[]; anatomy: AnatomyItem[]; pathogens: PathogenItem[]; mechanism: StepItem[]; cases: CaseItem[];
   molecular: MolecularItem[]; biotech: BiotechItem[]; drugs: DrugItem[]; triples: TripleItem[];
   overview: OverviewSection[]; training_suitable: string; training_reason: string;
+  conclusions?: ConclusionItem[];
 };
 export type StudyScope = 'educational' | 'biomedical';
 export type AnalysisResult = { analysis: PublicationAnalysis | null; model: string | null; generated_at: string; discarded: number; passages: string[]; error: string | null; study_scope?: StudyScope; scope_removed?: number };
@@ -44,6 +47,7 @@ export function groundAnalysis(raw: PublicationAnalysis, passages: string[]): { 
   });
   const analysis: PublicationAnalysis = { ...raw, headline: raw.headline ?? '', training_suitable: raw.training_suitable ?? 'no', training_reason: raw.training_reason ?? '' };
   for (const key of LIST_KEYS) (analysis as Record<string, unknown>)[key] = keep(raw[key] as Grounded[]);
+  if (raw.conclusions) analysis.conclusions = keep(raw.conclusions);
   return { analysis, discarded };
 }
 
@@ -78,7 +82,48 @@ export function enforceClinicalScope(raw: PublicationAnalysis, passages: string[
 export function applyScopeGuard(result: AnalysisResult): AnalysisResult {
   if (!result.analysis) return result;
   const { analysis, scope, removed } = enforceClinicalScope(result.analysis, result.passages, result.study_scope);
-  return { ...result, analysis, study_scope: scope, scope_removed: (result.scope_removed ?? 0) + removed };
+  return { ...result, analysis: separateConclusions(analysis, result.passages), study_scope: scope, scope_removed: (result.scope_removed ?? 0) + removed };
+}
+
+// Measured results versus authors' conclusions. Deterministic, so it also corrects saved analyses:
+// findings and triples hold only what a quoted result establishes; the authors' interpretation moves to `conclusions`.
+const CONCLUSION_PASSAGE = /^\W*(?:conclusions?|interpretations?|implications?)\b\s*[:.\-–]/i;
+const INTERPRETIVE = /\b(?:suggest(?:s|ed|ing)?|conclude[sd]? that|(?:we|authors) conclude[sd]?|in conclusion|in summary|taken together|(?:these|our|the) (?:data|findings|results) (?:indicate|support|imply)|we (?:believe|propose|recommend)|(?:should|may|might|could) be|appears? to|warrants?|is recommended)\b/i;
+const NULL_RESULT = /\b(?:no|not|without)\b[^.;]{0,40}\bsignifican(?:t|tly|ce)\b|\b(?:did|does|do) not differ\b|\bno (?:\w+ )?differences?\b/i;
+const EQUIVALENCE = /\b(?:equivalen(?:t|ce|tly)|as (?:effective|efficacious|good|safe|well) as|equally (?:effective|efficacious|good|safe)|non-?inferior(?:ity)?|comparabl[ey]|the same as|just as \w+ as)\b/i;
+const STRONG_EQUIVALENCE = /\b(?:equivalen(?:t|ce|tly)|as (?:effective|efficacious|good|safe|well) as|equally (?:effective|efficacious|good|safe)|just as \w+ as)\b/i;
+const MEASURED_NULL_RELATION = 'showed no statistically significant difference from';
+// True when the wording claims sameness that the quote, a "no significant difference" result, does not itself state.
+export const overstatesNullResult = (wording: string, quote: string) => NULL_RESULT.test(quote) && EQUIVALENCE.test(wording) && !EQUIVALENCE.test(quote);
+export function separateConclusions(raw: PublicationAnalysis, passages: string[]): PublicationAnalysis {
+  const hasNullResult = [...raw.findings, ...raw.triples].some(item => NULL_RESULT.test(item.quote));
+  // An item is the authors' interpretation when its quote sits in a Conclusions passage, uses interpretive wording,
+  // or asserts equivalence without numbers in a study whose measured result was only "no significant difference".
+  const interpretive = (item: Grounded) => CONCLUSION_PASSAGE.test(passages[item.block] ?? '') || INTERPRETIVE.test(item.quote)
+    || (hasNullResult && STRONG_EQUIVALENCE.test(item.quote) && !/\d/.test(item.quote));
+  const conclusions = [...(raw.conclusions ?? [])];
+  const moved = (conclusion: string, item: Grounded) => {
+    if (!conclusions.some(c => norm(c.quote) === norm(item.quote))) conclusions.push({ conclusion, quote: item.quote, block: item.block });
+  };
+  const findings = raw.findings.flatMap((f): FindingItem[] => {
+    if (interpretive(f)) { moved(f.finding, f); return []; }
+    // A measured result may not be worded more strongly than its quote: fall back to the quote itself.
+    return [overstatesNullResult(f.finding, f.quote) ? { ...f, finding: f.quote } : f];
+  });
+  const triples = raw.triples.flatMap((t): TripleItem[] => {
+    if (interpretive(t)) { moved(`${t.subject} ${t.relation} ${t.object}`, t); return []; }
+    if (!overstatesNullResult(`${t.relation} ${t.object}`, t.quote)) return [t];
+    return EQUIVALENCE.test(t.object) ? [] : [{ ...t, relation: MEASURED_NULL_RELATION }];
+  });
+  const changed = conclusions.length > 0 || raw.conclusions !== undefined;
+  return { ...raw, findings, triples, ...(changed ? { conclusions } : {}) };
+}
+// Shown beside prose summaries when a study measured "no significant difference" but the summary reads as equivalence.
+export function nullResultNote(a: PublicationAnalysis): string | null {
+  const quotes = [...a.findings, ...a.triples, ...a.overview, ...(a.conclusions ?? [])].map(item => item.quote);
+  if (!quotes.some(q => NULL_RESULT.test(q))) return null;
+  const prose = [a.headline, ...a.overview.map(o => o.text), ...(a.conclusions ?? []).flatMap(c => [c.conclusion, c.quote])].join(' ');
+  return EQUIVALENCE.test(prose) ? 'Measured result: no statistically significant difference was detected. That is not proof that the options are equivalent; any wording such as "comparable" or "as effective as" is interpretation, not a measured result.' : null;
 }
 // What the publication page and exports tell users about the training gate.
 export function trainingGate(result: AnalysisResult): { suitable: boolean; label: string; detail: string } | null {

@@ -315,11 +315,6 @@
      "block": 2
     },
     {
-     "finding": "High-fidelity simulation was demonstrated to be as effective as case-based tutorials regarding student retention of pharmacology knowledge.",
-     "quote": "High-fidelity simulation was found to be as effective as case-based tutorial sessions in terms of students' retention of knowledge.",
-     "block": 3
-    },
-    {
      "finding": "The study evaluated 49 undergraduate Year 2 medical students randomly assigned to high-fidelity simulation and case-based tutorial groups during a 16-week pharmacology course.",
      "quote": "Forty-nine medical students were randomly assigned to one of two groups during the 16-week pharmacology course.",
      "block": 1
@@ -408,7 +403,14 @@
     }
    ],
    "training_suitable": "no",
-   "training_reason": "This publication is a medical-education study evaluating teaching modalities and student knowledge retention rather than empirical clinical or mechanistic biomedical data."
+   "training_reason": "This publication is a medical-education study evaluating teaching modalities and student knowledge retention rather than empirical clinical or mechanistic biomedical data.",
+   "conclusions": [
+    {
+     "conclusion": "High-fidelity simulation was demonstrated to be as effective as case-based tutorials regarding student retention of pharmacology knowledge.",
+     "quote": "High-fidelity simulation was found to be as effective as case-based tutorial sessions in terms of students' retention of knowledge.",
+     "block": 3
+    }
+   ]
   },
   "model": "Jeradin Evidence Engine",
   "generated_at": "2026-12-18T13:17:58.105Z",
@@ -592,11 +594,6 @@
      "block": 0
     },
     {
-     "finding": "High-fidelity simulation resulted in significantly higher post-simulation test performance compared to low-fidelity or sham simulation.",
-     "quote": "These data suggest that advanced medical simulation teaching applied to pharmacology is associated with more effective learning and long-lasting retention compared to lecture alone.",
-     "block": 0
-    },
-    {
      "finding": "Long-term knowledge retention after 3 months was maintained in the high-fidelity simulation group, whereas performance significantly decreased in the sham and low-fidelity groups.",
      "quote": "The purpose of the study was to determine whether low-high fidelity medical simulation improves learning and long-lasting retention of pharmacology knowledge, compared to lecture alone, in undergraduate medical students.",
      "block": 0
@@ -622,16 +619,7 @@
     }
    ],
    "drugs": [],
-   "triples": [
-    {
-     "subject": "high fidelity medical simulation",
-     "relation": "associated with",
-     "object": "more effective learning and long-lasting retention of pharmacology knowledge",
-     "evidence_type": "observation",
-     "quote": "These data suggest that advanced medical simulation teaching applied to pharmacology is associated with more effective learning and long-lasting retention compared to lecture alone.",
-     "block": 0
-    }
-   ],
+   "triples": [],
    "overview": [
     {
      "heading": "Background",
@@ -665,7 +653,14 @@
     }
    ],
    "training_suitable": "no",
-   "training_reason": "This publication describes a medical education study evaluating simulation teaching methods and student test performance rather than empirical clinical or biological research."
+   "training_reason": "This publication describes a medical education study evaluating simulation teaching methods and student test performance rather than empirical clinical or biological research.",
+   "conclusions": [
+    {
+     "conclusion": "High-fidelity simulation resulted in significantly higher post-simulation test performance compared to low-fidelity or sham simulation.",
+     "quote": "These data suggest that advanced medical simulation teaching applied to pharmacology is associated with more effective learning and long-lasting retention compared to lecture alone.",
+     "block": 0
+    }
+   ]
   },
   "model": "Jeradin Evidence Engine",
   "generated_at": "2026-12-18T13:19:01.154Z",

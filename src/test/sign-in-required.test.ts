@@ -3,7 +3,7 @@ import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
 
 // Rule: nobody reads, searches, saves or exports anything on Jeradin without an account.
-const files = ['health-evidence', 'publication-analysis', 'search-dossier', 'case-news', 'molecule', 'dataset-basket', 'assistant'];
+const files = ['health-evidence', 'publication-analysis', 'search-dossier', 'case-news', 'molecule', 'dataset-basket', 'assistant', 'review-run'];
 
 for (const name of files) {
   test(`${name}: every server action checks the signed-in account`, () => {

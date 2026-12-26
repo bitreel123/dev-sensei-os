@@ -17,7 +17,7 @@ export const getExplorer = createServerFn({ method: 'GET' })
   .inputValidator(explorerInput)
   .handler(async ({ data }) => {
     const { loadExplorer } = await import('./health-evidence.server');
-    return loadExplorer(data.query, data.cursor);
+    return loadExplorer(data.query, data.cursor, data.dataset);
   });
 export const getEvidence = createServerFn({ method: 'GET' })
   .middleware([requireSupabaseAuth])

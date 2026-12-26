@@ -14,7 +14,7 @@ test('RSS ingestion deduplicates source links and rejects non-HTTPS or foreign d
 });
 test('health research searches target requested biomedical terms without injected API operators', () => {
   assert.equal(buildResearchQuery('lung cancer'), '(TITLE_ABS:"lung" AND TITLE_ABS:"cancer") AND OPEN_ACCESS:Y');
-  assert.equal(buildResearchQuery('" OR SRC:MED'), '(TITLE_ABS:"OR" AND TITLE_ABS:"SRC" AND TITLE_ABS:"MED") AND OPEN_ACCESS:Y');
+  assert.equal(buildResearchQuery('" OR SRC:MED'), '(TITLE_ABS:"src" AND TITLE_ABS:"med") AND OPEN_ACCESS:Y');
 });
 test('automatic research updates cover a bounded recent publication window', () => {
   assert.equal(buildResearchQuery('', new Date('2026-11-24T00:00:00Z')), '(TITLE_ABS:health OR TITLE_ABS:disease OR TITLE_ABS:medicine) FIRST_PDATE:[2026-10-25 TO 2026-11-24] AND OPEN_ACCESS:Y sort_date:y');

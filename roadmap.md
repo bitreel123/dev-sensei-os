@@ -1,7 +1,7 @@
 # Next builds (agreed Dec 25, one at a time)
 - [x] 1. Separate measured results from authors' conclusions (J03): own field, wording check, page sections, tests, live J03 rerun.
 - [ ] 2. Two-part claim check per item (quote matches word for word / quote alone supports the claim) plus an "insufficient evidence" outcome.
-- [ ] 3. Search Explorer: strip filler words, medical synonyms, recent vs older grouping, "Has verified dataset" dropdown.
+- [x] 3. Search Explorer: strip filler words, medical synonyms, recent vs older grouping, "Has verified dataset" dropdown. Synonym list is curated in search-terms.ts (about 50 conditions); extend it as users search.
 - [ ] 4. Reviewer/Benchmark page for Round 2 (paste abstracts, hidden metadata, fixed engine version, review time, one result file).
 - [ ] 5. Body anatomy: no slideshow, larger images, all organs at once, 250-300 word explanations with quotes.
 - [ ] 6. Pathogen Mapping: Africa CDC, WHO regions, India IDSP, region filter, deeper disease biology.

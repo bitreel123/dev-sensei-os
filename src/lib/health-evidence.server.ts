@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from '@/integrations/supabase/types';
+import { searchGroups } from './search-terms';
 import { NEWS_SOURCES, buildResearchQuery, newsMatches, normalizeResearch, parseNewsFeed, researchResponse } from './health-evidence';
 import type { EvidenceEntry } from './health-evidence';
 import { unzipSync } from 'fflate';
@@ -49,13 +50,49 @@ async function providerFetch(url: string) {
   return response;
 }
 export async function searchResearch(query: string, cursor = '*') {
-  const params = new URLSearchParams({ query: buildResearchQuery(query), format: 'json', resultType: 'core', pageSize: '12', cursorMark: cursor });
-  const result = researchResponse.parse(await (await providerFetch(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?${params}`)).json());
+  // A "wide:" cursor keeps later pages on the same full-text fallback the first page used.
+  let wide = cursor.startsWith('wide:');
+  const mark = wide ? cursor.slice(5) : cursor;
+  const run = async (w: boolean) => {
+    const params = new URLSearchParams({ query: buildResearchQuery(query, new Date(), w), format: 'json', resultType: 'core', pageSize: '12', cursorMark: mark });
+    return researchResponse.parse(await (await providerFetch(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?${params}`)).json());
+  };
+  let result = await run(wide);
+  if (!wide && mark === '*' && result.hitCount === 0 && query) { wide = true; result = await run(true); }
   const entries = result.resultList.result.map(r => normalizeResearch(r, new Date().toISOString())).filter((r): r is EvidenceEntry => r !== null);
-  return { entries, total: result.hitCount, nextCursor: entries.length && result.nextCursorMark !== cursor ? result.nextCursorMark ?? null : null };
+  const next = entries.length && result.nextCursorMark && result.nextCursorMark !== mark ? result.nextCursorMark : null;
+  return { entries, total: result.hitCount, nextCursor: next ? `${wide ? 'wide:' : ''}${next}` : null };
 }
-export async function loadExplorer(query: string, cursor: string) {
+const chunks = <T,>(items: T[], size: number) => Array.from({ length: Math.ceil(items.length / size) }, (_, i) => items.slice(i * size, i * size + size));
+// Publications already analysed and saved that pass the quote-checked training gate and match the search.
+async function verifiedDatasetEntries(query: string): Promise<EvidenceEntry[]> {
+  const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+  const { readDatasetStatuses } = await import('./publication-cache.server');
+  const flagged = await supabaseAdmin.from('publication_analyses').select('evidence_id').filter('result->analysis->>training_suitable', 'ilike', 'yes').order('generated_at', { ascending: false }).limit(200);
+  if (flagged.error) throw flagged.error;
+  const ids = (flagged.data ?? []).map(r => r.evidence_id);
   const client = publicClient();
+  const stored = (await Promise.all(chunks(ids, 80).map(async part => (await client.from('health_feed_entries').select(listingColumns).in('id', part)).data ?? []))).flat() as EvidenceEntry[];
+  const have = new Set(stored.map(e => e.id));
+  const fetched = await Promise.all(ids.filter(id => !have.has(id)).slice(0, 24).map(id => loadEvidence(id).catch(() => null)));
+  const matching = [...stored, ...fetched.filter((e): e is EvidenceEntry => e !== null)].filter(e => e.kind === 'news' || e.kind === 'research').filter(e => newsMatches(e, query)).slice(0, 60);
+  const statuses = await readDatasetStatuses(matching.map(e => e.id));
+  return matching.filter(e => statuses.get(e.id) === 'verified').map(e => ({ ...e, dataset: 'verified' as const })).sort((a, b) => (b.published_at ?? '').localeCompare(a.published_at ?? ''));
+}
+async function withDatasetStatus<T extends EvidenceEntry>(entries: T[]): Promise<T[]> {
+  if (!entries.length) return entries;
+  const { readDatasetStatuses } = await import('./publication-cache.server');
+  const statuses = await readDatasetStatuses(entries.map(e => e.id));
+  return entries.map(e => { const dataset = statuses.get(e.id); return dataset ? { ...e, dataset } : e; });
+}
+export async function loadExplorer(query: string, cursor: string, dataset: 'all' | 'verified' = 'all') {
+  const client = publicClient();
+  const terms = query ? searchGroups(query) : [];
+  if (dataset === 'verified') {
+    const statuses = await client.from('health_feed_status').select('*').in('source', ['CDC MMWR', 'Europe PMC']);
+    const found = await verifiedDatasetEntries(query).then(entries => ({ entries, available: true })).catch(error => { console.error('Dataset listing unavailable', error); return { entries: [] as EvidenceEntry[], available: false }; });
+    return { news: [], research: { entries: await hydrateListings(found.entries), total: found.entries.length, nextCursor: null, available: found.available }, statuses: statuses.data ?? [], newsAvailable: true, checkedAt: new Date().toISOString(), terms };
+  }
   const [newsResult, statuses, research] = await Promise.all([
     client.from('health_feed_entries').select(listingColumns).eq('kind', 'news').eq('source', 'CDC MMWR').eq('content_access', 'complete').order('published_at', { ascending: false, nullsFirst: false }).limit(250),
     client.from('health_feed_status').select('*').in('source', ['CDC MMWR', 'Europe PMC']),
@@ -90,7 +127,7 @@ export async function loadExplorer(query: string, cursor: string) {
     }));
     research.entries = verified.filter((e): e is EvidenceEntry => e !== null);
   }
-  return { news: await hydrateListings(news), research: { ...research, entries: await hydrateListings(research.entries) }, statuses: statuses.data ?? [], newsAvailable: !newsResult.error, checkedAt: new Date().toISOString() };
+  return { news: await withDatasetStatus(await hydrateListings(news)), research: { ...research, entries: await withDatasetStatus(await hydrateListings(research.entries)) }, statuses: statuses.data ?? [], newsAvailable: !newsResult.error, checkedAt: new Date().toISOString(), terms };
 }
 export async function loadDatasetRecords() {
   const result = await publicClient().from('health_feed_entries').select('*').eq('content_access', 'complete').in('source', ['CDC MMWR', 'Europe PMC']).order('published_at', { ascending: false }).limit(50);
@@ -134,7 +171,7 @@ export async function ingestHealthSources() {
       const previous = await supabaseAdmin.from('health_feed_entries').select('id,content_access').in('id', entries.map(e => e.id));
       const existingAccess = new Map((previous.data ?? []).map(e => [e.id, e.content_access]));
       const saved = await supabaseAdmin.from('health_feed_entries').upsert(entries.map(e => {
-        const { mentions, ...row } = e;
+        const { mentions, dataset, ...row } = e;
         return { ...row, content_access: existingAccess.get(e.id) === 'complete' ? 'complete' : e.content_access ?? 'summary' };
       }), { onConflict: 'id' });
       if (saved.error) throw saved.error;

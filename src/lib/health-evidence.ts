@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { XMLParser } from 'fast-xml-parser';
 import type { ArticleContent } from './health-article';
 import type { EvidenceMention } from './evidence-intelligence';
+import { matchesSearch, searchGroups } from './search-terms';
 
 export type EvidenceEntry = {
   id: string; kind: 'news' | 'research'; title: string; summary: string;
@@ -9,6 +10,8 @@ export type EvidenceEntry = {
   authors: string; doi: string | null; fetched_at: string;
   pmcid?: string | null; content_access?: string; featured_image?: string | null; article_content?: ArticleContent | null;
   mentions?: EvidenceMention[];
+  // Set only for publications already analysed: whether the quote-checked training gate passed.
+  dataset?: 'verified' | 'excluded';
 };
 export const NEWS_SOURCES = [
   { name: 'CDC MMWR', url: 'https://tools.cdc.gov/api/v2/resources/media/342778.rss', hosts: ['tools.cdc.gov', 'www.cdc.gov'] },
@@ -16,6 +19,7 @@ export const NEWS_SOURCES = [
 export const explorerInput = z.object({
   query: z.string().trim().max(160).default(''),
   cursor: z.string().max(600).default('*'),
+  dataset: z.enum(['all', 'verified']).default('all'),
 });
 export function plainText(value: string): string {
   return value.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '')
@@ -29,17 +33,17 @@ export function safeDate(value: string | undefined | null): string | null {
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? null : date.toISOString();
 }
-export function buildResearchQuery(query: string, now = new Date()): string {
-  const tokens = query.match(/[\p{L}\p{N}]+/gu)?.slice(0, 24) ?? [];
-  if (tokens.length) return `(${tokens.map(token => `TITLE_ABS:"${token}"`).join(' AND ')}) AND OPEN_ACCESS:Y`;
+// `wide` drops the title/abstract restriction; used only when the strict search finds nothing.
+export function buildResearchQuery(query: string, now = new Date(), wide = false): string {
+  const groups = searchGroups(query);
+  const field = wide ? '' : 'TITLE_ABS:';
+  if (groups.length) return `(${groups.map(g => g.length > 1 ? `(${g.map(p => `${field}"${p}"`).join(' OR ')})` : `${field}"${g[0] ?? ''}"`).join(' AND ')}) AND OPEN_ACCESS:Y`;
   const since = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
   const until = now.toISOString().slice(0, 10);
   return `(TITLE_ABS:health OR TITLE_ABS:disease OR TITLE_ABS:medicine) FIRST_PDATE:[${since} TO ${until}] AND OPEN_ACCESS:Y sort_date:y`;
 }
 export function newsMatches(entry: EvidenceEntry, query: string): boolean {
-  const tokens = query.toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
-  const content = `${entry.title} ${entry.summary}`.toLocaleLowerCase();
-  return tokens.every(token => content.includes(token));
+  return matchesSearch(`${entry.title} ${entry.summary}`, query);
 }
 const rssItem = z.object({ title: z.string(), link: z.string(), description: z.string().optional(), pubDate: z.string().optional() }).passthrough();
 export async function parseNewsFeed(xml: string, source: typeof NEWS_SOURCES[number], now: string): Promise<EvidenceEntry[]> {
